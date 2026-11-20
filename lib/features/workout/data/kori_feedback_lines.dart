@@ -279,7 +279,7 @@ const List<KoriFeedbackLine> _lines = [
     key: 'row_leg_drive',
     kind: KoriFeedbackKind.warning,
     ko: '다리 반동 쓰지 마!',
-    en: 'Don't drive with your legs!',
+    en: "Don't drive with your legs!",
   ),
   KoriFeedbackLine(
     key: 'row_bar_path',

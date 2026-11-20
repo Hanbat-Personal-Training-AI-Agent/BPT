@@ -791,7 +791,7 @@ final class CameraPoseViewModel: ObservableObject {
         let tracker = formTracker
         let worstJoint = tracker.flatMap {
             FeedbackJoint.worst(setCounts: $0.endSet(), enabled: $0.common.enabledFeedbackKeys,
-                                ruleOrder: (FormWarningTracker.rules[$0.exercise] ?? []).map(\.key))
+                                ruleOrder: FormWarningTracker.ruleOrder($0.exercise))
         }
         for event in tracker?.drainEvents() ?? [] {
             guard let log = VideoRunLog.shared else { bridge?.sendFeedback(event); continue }

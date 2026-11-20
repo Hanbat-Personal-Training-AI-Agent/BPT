@@ -72,7 +72,7 @@ def main(tune_path, out):
             c = cams.setdefault(k[1], [0, 0]); c[0] += fi; c[1] += tot
         g['det_by_cam'] = cams
         ref = XS if key in PT else X
-        names = [n for n in ref if idx[n]['subject'] in TEST_SUBJ]
+        names = [n for n in ref if idx[n]['subject'] in TEST_SUBJ and idx[n]['exercise'] == {**EXN, 'deadlift': 'deadlift'}[ex]]
         g['mocap_test'] = kappa_same(ref, HX, names, key, f, {n: qmap(ref[n]['reps'], ex) for n in names},
                                      {n: qmap(HX[n]['reps'], ex) for n in HX})
         if ex != 'deadlift':

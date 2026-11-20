@@ -147,7 +147,7 @@ final class FormWarningsTests: XCTestCase {
         // Default: every key with a Flutter line is sent (bench press / deadlift keys wait for theirs),
         // except the high-false-alarm keys (D-M-04).
         let delivered = FormWarningTracker.allKeys.subtracting(FormWarningTracker.keysWithoutFlutterLines)
-            .subtracting(FormWarningTracker.quietByDefault)
+            .subtracting(FormWarningTracker.quietByDefault).subtracting(FormWarningTracker.expansionOffKeys)
         XCTAssertEqual(FormWarningTracker.quietByDefault.subtracting(FormWarningTracker.allKeys), [], "real key names")
         XCTAssertTrue(delivered.isDisjoint(with: ["squat_no_lockout", "squat_knee_valgus", "pushup_no_lockout",
                                                   "pushup_hip_pike", "pushup_shallow", "pushup_head_up"]))
@@ -430,7 +430,9 @@ final class FormWarningsTests: XCTestCase {
         XCTAssertEqual(FormStrictness(flutterValue: "tuned"), .standard, "candidate stays off in the app")
         for mode in [FormStrictness.strict, .standard, .relaxed] {
             let t = FormWarningTracker(exercise: .squat); mode.apply(to: t)
-            XCTAssertEqual(t.common.viewFreeKeys, []); XCTAssertEqual(t.common.lockoutTopWindowFrames, 0)
+            // strict: only the fault-expansion view-free keys (fault_expansion_20261120), all of them withheld.
+            XCTAssertEqual(t.common.viewFreeKeys, mode == .strict ? FormStrictness.strictViewFreeKeys : [])
+            XCTAssertEqual(t.common.lockoutTopWindowFrames, 0)
         }
         let tuned = FormWarningTracker(exercise: .squat); FormStrictness.tuned.apply(to: tuned)
         XCTAssertEqual(tuned.common.viewFreeKeys, FormStrictness.tunedViewFreeKeys)

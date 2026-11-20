@@ -62,6 +62,7 @@ struct FormCommonConfig {
     var enabledFeedbackKeys: Set<String> = FormWarningTracker.allKeys
         .subtracting(FormWarningTracker.keysWithoutFlutterLines)
         .subtracting(FormWarningTracker.quietByDefault)
+        .subtracting(FormWarningTracker.expansionOffKeys)
     /// Side-view gate (row, push-up): once decided, the side flips only past the exercise's cutoff ± this. 임시값 — 테스트 영상으로 조정
     var sideViewHysteresis = 0.03
     /// Side-view gate: rolling window (frames, ~5 s) / frames needed before the first decision (nil until then).
@@ -569,19 +570,15 @@ final class FormWarningTracker {
             ("setup_side_view", .setup), ("pushup_hip_sag", .priority), ("pushup_hip_pike", .improve),
             ("pushup_shallow", .improve), ("pushup_no_lockout", .reference), ("pushup_head_drop", .reference),
             ("pushup_head_up", .reference), ("pushup_hand_position", .setup), ("pushup_depth_fade", .reference),
-            ("pushup_elbow_flare", .improve), ("pushup_hand_width", .setup), ("pushup_hand_under_shoulder", .setup),
         ],
         .squat: [
             ("squat_hips_first", .priority), ("squat_knee_valgus", .priority), ("squat_shallow", .improve),
             ("squat_heel_rise", .improve), ("squat_no_lockout", .reference), ("squat_lean_drift", .reference),
             ("squat_depth_fade", .reference),
-            ("squat_stance_width", .setup), ("squat_above_parallel", .improve), ("squat_torso_shin", .improve),
         ],
         .barbellRow: [
             ("setup_side_view", .setup), ("row_torso_swing", .priority), ("row_standing_up", .improve),
             ("row_short_pull", .improve), ("row_shrug", .improve), ("row_head_up", .reference),
-            ("row_setup_upright", .improve), ("row_leg_drive", .improve), ("row_bar_path", .improve),
-            ("row_grip_width", .setup), ("row_stance_width", .setup),
         ],
         .benchPress: [
             ("setup_side_view", .setup), ("bench_hips_up", .priority), ("bench_shallow", .improve),
@@ -590,12 +587,28 @@ final class FormWarningTracker {
         .deadlift: [
             ("setup_side_view", .setup), ("deadlift_hips_first", .priority), ("deadlift_no_lockout", .reference),
             ("deadlift_lean_back", .reference),
-            ("deadlift_bar_path", .improve), ("deadlift_grip_width", .setup), ("deadlift_stance_width", .setup),
         ],
     ]
 
+    /// Fault-expansion keys (judged only with `FormCommonConfig.faultExpansion`, i.e. strict), after `rules` in rule order.
+    /// Kept apart from `rules` so the legacy rule audits (FormFaultEvidence fixtures) stay about the legacy rules.
+    static let expansionRules: [FormExercise: [(key: String, grade: FormGrade)]] = [
+        .pushUp: [("pushup_elbow_flare", .improve), ("pushup_hand_width", .setup), ("pushup_hand_under_shoulder", .setup)],
+        .squat: [("squat_stance_width", .setup), ("squat_above_parallel", .improve), ("squat_torso_shin", .improve)],
+        .barbellRow: [("row_setup_upright", .improve), ("row_leg_drive", .improve), ("row_bar_path", .improve),
+                      ("row_grip_width", .setup), ("row_stance_width", .setup)],
+        .deadlift: [("deadlift_bar_path", .improve), ("deadlift_grip_width", .setup), ("deadlift_stance_width", .setup)],
+    ]
+    /// Rule order used for reporting and worstJoint: legacy rules, then expansion rules.
+    static func ruleOrder(_ exercise: FormExercise) -> [String] {
+        ((rules[exercise] ?? []) + (expansionRules[exercise] ?? [])).map(\.key)
+    }
+    /// Deadlift expansion keys stay off like the other deadlift keys (no wrong-form deadlift footage).
+    static let expansionOffKeys: Set<String> = ["deadlift_bar_path", "deadlift_grip_width", "deadlift_stance_width"]
+
     /// Every key the tracker can send: the rules plus praise_fixed, setup_full_body, tracking_lost.
-    static let allKeys = Set(rules.values.flatMap { $0.map(\.key) } + ["praise_fixed", "praise_good", "setup_full_body", "tracking_lost"])
+    static let allKeys = Set((rules.values.flatMap { $0 } + expansionRules.values.flatMap { $0 }).map(\.key)
+                             + ["praise_fixed", "praise_good", "setup_full_body", "tracking_lost"])
 
     /// Rep metrics every praise needs: without them "no warning" may only mean "could not measure" (never praise that).
     static let praiseMetrics: [FormExercise: [String]] = [
@@ -609,7 +622,6 @@ final class FormWarningTracker {
     static let keysWithoutFlutterLines: Set<String> = [
         "bench_hips_up", "bench_shallow", "bench_no_lockout",
         "deadlift_hips_first", "deadlift_no_lockout", "deadlift_lean_back",
-        "deadlift_bar_path", "deadlift_grip_width", "deadlift_stance_width",
     ]
 
     /// Keys with a Flutter line that stay off by default (D-M-04, 2026-10-22, user: "추천대로 진행"): on
@@ -620,7 +632,7 @@ final class FormWarningTracker {
     ]
 
     static func grade(of key: String) -> FormGrade {
-        for list in rules.values { if let rule = list.first(where: { $0.key == key }) { return rule.grade } }
+        for list in Array(rules.values) + Array(expansionRules.values) { if let rule = list.first(where: { $0.key == key }) { return rule.grade } }
         return .setup  // setup_full_body, tracking_lost
     }
 
@@ -1738,7 +1750,7 @@ final class FormWarningTracker {
             }
         }
         assessed?(evaluated)
-        return (Self.rules[exercise] ?? []).map(\.key).filter(fired.contains)
+        return Self.ruleOrder(exercise).filter(fired.contains)
     }
 }
 
