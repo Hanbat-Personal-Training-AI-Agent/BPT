@@ -36,6 +36,11 @@
 // from the 3D judgement (--form-source 2d = old 2D judgement); every rep also logs warnings_2d / warnings_3d.
 // Works with --keypoints-csv/-dir too (image size from --image-size WxH or the JSON next to the CSV).
 // Also writes <base>_3d.csv: per frame state, window row, constraint sizes, raw and constrained H36M17.
+// --gt3d-dir DIR (evaluation only): no lifter; frame i gets the H36M17 3D of row frame=i in DIR/<video>_gt3d.csv
+// (columns frame,j0_x,j0_y,j0_z..j16_z; XS frame convention x right, y down, z away) as state ok, missing rows as
+// tracking_lost — the form rules judge reference 3D (e.g. mocap) with the same 2D / rep counting. Not an app path.
+// --front-view-ratio R (evaluation only): common.frontViewShoulderRatio instead of 0.5 (99 = every rep side view,
+// 0 = every rep front view), to judge rules the camera angle would gate out.
 // --bone-targets PATH: the person's bone lengths for Pose3DConstraints (calibration result / boneLengthData JSON, as
 // BoneLengthConstraint.loadTargets), or {"byClip": {"<video name prefix>": <that JSON>}} — the longest prefix of the video
 // name picks the entry (one run over clips of several people). Without it: session median / population prior (the app).
@@ -91,6 +96,8 @@ var captureRotation = CaptureRotation.up
 var personCrop = true
 var cropEdgeRefit = true
 var boneTargetsPath: String?
+var gt3DDir: String?
+var frontViewRatio: Double?
 var faultTraceDirectory: URL?
 var faultBindingPath: String?
 var videos: [URL] = []
@@ -207,6 +214,13 @@ while let argument = arguments.next() {
     case "--keypoints-dir":
         guard let path = arguments.next() else { exit(2) }
         keypointsDir = path
+    case "--front-view-ratio":
+        guard let v = arguments.next().flatMap(Double.init) else { exit(2) }
+        frontViewRatio = v
+    case "--gt3d-dir":
+        guard let path = arguments.next() else { exit(2) }
+        gt3DDir = path
+        motion3DPath = nil
     case "--bone-targets":
         guard let path = arguments.next() else { exit(2) }
         boneTargetsPath = path
@@ -599,6 +613,7 @@ for (videoOrdinal, video) in videos.enumerated() {
         step = { i, k, p, s, _ in let r = evaluator.evaluate(frameIndex: i, coco17: k, pose3D: p, pose3DState: s); return (r.status.rawValue, r.rep) }
     }
     tracker.faultEvidence = evidence
+    if let frontViewRatio { tracker.common.frontViewShoulderRatio = frontViewRatio }
     // Every key on (the app sends none by default) so `spoken` and `events` show what would be said.
     strictness.apply(to: tracker)
     tracker.common.enabledFeedbackKeys = FormWarningTracker.allKeys
@@ -609,7 +624,17 @@ for (videoOrdinal, video) in videos.enumerated() {
     var events: [[String: Any]] = []
     var rep = 0
     var repEndFrames: [Int] = []
-    tracker.common.form3DRequired = lifter != nil && formSource3D
+    var gt3D: [Int: [SIMD3<Double>]] = [:]
+    if let gt3DDir {
+        let path = "\(gt3DDir)/\(name)_gt3d.csv"
+        guard let text = try? String(contentsOfFile: path, encoding: .utf8) else { print("no gt3d: \(path)"); continue }
+        for line in text.split(whereSeparator: \.isNewline).dropFirst() {
+            let v = line.split(separator: ",").compactMap { Double($0) }
+            guard v.count == 52 else { continue }
+            gt3D[Int(v[0])] = (0..<17).map { SIMD3(v[1 + $0 * 3], v[2 + $0 * 3], v[3 + $0 * 3]) }
+        }
+    }
+    tracker.common.form3DRequired = (lifter != nil || gt3DDir != nil) && formSource3D
     var states3D: [String: Int] = [:]
     var csv3D = "frame,state,row,filled,bone_corr,angle_corr," + (0..<17).map { "r\($0)_x,r\($0)_y,r\($0)_z" }.joined(separator: ",")
         + "," + (0..<17).map { "c\($0)_x,c\($0)_y,c\($0)_z" }.joined(separator: ",")
@@ -657,6 +682,12 @@ for (videoOrdinal, video) in videos.enumerated() {
         if wristAnchor != nil, let r = wristAnchor?.update(coco17Frames[i], active: rep >= 1) {
             coco17Frames[i] = r.keypoints
             for (_, st) in r.states { wristAnchorStates[st.rawValue, default: 0] += 1 }
+        }
+        if gt3DDir != nil {
+            let p = gt3D[i]
+            evaluateFrame(i, Lifted3DFrame(frameIndex: i, state: p == nil ? .trackingLost : .ok, filled: p == nil ? 0 : 27,
+                                           raw: p, pose3D: p, constraints: nil, row: nil))
+            continue
         }
         guard lifter != nil else { evaluateFrame(i, nil); continue }
         let start = Date()
@@ -709,7 +740,7 @@ for (videoOrdinal, video) in videos.enumerated() {
         "video": video.path,
         "exercise": exercise.rawValue,
         "model": "\(poseModel)",
-        "motion3d": motion3DPath.map { $0 as Any } ?? NSNull(),
+        "motion3d": gt3DDir.map { "gt3d:\($0)" as Any } ?? motion3DPath.map { $0 as Any } ?? NSNull(),
         "lookahead": lookahead,
         "cadence": cadence,
         "constraints": constraintsOn,
