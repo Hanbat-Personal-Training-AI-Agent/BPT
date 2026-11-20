@@ -1,0 +1,9127 @@
+{
+ "clips": 192,
+ "views": [
+  54.4,
+  55.9,
+  56.0,
+  56.3,
+  56.6,
+  57.8,
+  57.9,
+  57.9,
+  58.0,
+  58.2,
+  58.4,
+  58.5,
+  58.5,
+  58.5,
+  58.8,
+  59.5,
+  59.9,
+  59.9,
+  60.1,
+  60.5,
+  60.5,
+  60.5,
+  60.6,
+  60.8,
+  60.8,
+  61.0,
+  61.0,
+  61.2,
+  61.2,
+  61.2,
+  61.3,
+  61.4,
+  61.4,
+  61.4,
+  61.5,
+  61.6,
+  61.6,
+  61.8,
+  61.9,
+  61.9,
+  62.0,
+  62.0,
+  62.2,
+  62.4,
+  62.4,
+  62.5,
+  62.7,
+  62.7,
+  62.7,
+  62.8,
+  62.8,
+  62.8,
+  62.9,
+  63.0,
+  63.0,
+  63.1,
+  63.2,
+  63.2,
+  63.3,
+  63.3,
+  63.3,
+  63.3,
+  63.4,
+  63.5,
+  63.7,
+  63.8,
+  64.0,
+  64.1,
+  64.1,
+  64.1,
+  64.3,
+  64.4,
+  64.4,
+  64.5,
+  64.7,
+  64.8,
+  64.8,
+  64.9,
+  64.9,
+  65.2,
+  65.3,
+  65.4,
+  65.4,
+  65.5,
+  65.5,
+  65.7,
+  65.7,
+  65.7,
+  65.7,
+  65.8,
+  65.8,
+  65.8,
+  65.8,
+  65.9,
+  66.2,
+  66.2,
+  66.2,
+  66.2,
+  66.3,
+  66.4,
+  66.6,
+  66.6,
+  66.8,
+  66.8,
+  67.1,
+  67.2,
+  67.2,
+  67.2,
+  67.3,
+  67.5,
+  67.5,
+  67.5,
+  67.5,
+  67.6,
+  67.6,
+  67.7,
+  67.7,
+  67.8,
+  67.9,
+  67.9,
+  67.9,
+  68.1,
+  68.2,
+  68.3,
+  68.3,
+  68.5,
+  68.5,
+  68.7,
+  68.9,
+  68.9,
+  68.9,
+  69.0,
+  69.1,
+  69.3,
+  69.3,
+  69.3,
+  69.3,
+  69.4,
+  69.4,
+  69.5,
+  69.6,
+  69.6,
+  69.8,
+  69.8,
+  69.8,
+  69.9,
+  70.3,
+  70.3,
+  70.3,
+  70.3,
+  70.4,
+  70.5,
+  70.5,
+  70.7,
+  70.7,
+  70.9,
+  71.0,
+  71.0,
+  71.0,
+  71.2,
+  71.2,
+  71.2,
+  71.2,
+  71.2,
+  71.3,
+  71.4,
+  71.4,
+  71.6,
+  71.8,
+  71.8,
+  71.9,
+  72.0,
+  72.4,
+  72.6,
+  72.6,
+  72.8,
+  73.0,
+  73.1,
+  73.1,
+  73.2,
+  73.6,
+  73.8,
+  74.0,
+  74.5,
+  74.6,
+  74.8,
+  74.8,
+  75.4,
+  75.5,
+  76.2,
+  76.9,
+  78.0
+ ],
+ "runs": {
+  "P_relaxed": 192,
+  "P_side": 192,
+  "G_front": 192,
+  "H_side": 192,
+  "P_strict": 192,
+  "G_relaxed": 192,
+  "P_on": 192,
+  "H_on": 192,
+  "P_standard": 192,
+  "H_front": 192,
+  "G_side": 192,
+  "P_front": 192,
+  "G_strict": 192,
+  "G_on": 192
+ },
+ "rep_count": {
+  "P_on/squat": {
+   "clips": 32,
+   "exact": 20,
+   "mae": 0.5,
+   "counted": 176,
+   "truth": 160,
+   "truth_matched": 160
+  },
+  "P_on/pushup": {
+   "clips": 32,
+   "exact": 19,
+   "mae": 0.41,
+   "counted": 169,
+   "truth": 160,
+   "truth_matched": 155
+  },
+  "P_on/diamond_pushup": {
+   "clips": 32,
+   "exact": 18,
+   "mae": 0.53,
+   "counted": 171,
+   "truth": 164,
+   "truth_matched": 163
+  },
+  "P_on/barbell_row": {
+   "clips": 32,
+   "exact": 26,
+   "mae": 0.47,
+   "counted": 155,
+   "truth": 168,
+   "truth_matched": 159
+  },
+  "P_on/barbell_dead_row": {
+   "clips": 32,
+   "exact": 28,
+   "mae": 0.41,
+   "counted": 151,
+   "truth": 164,
+   "truth_matched": 147
+  },
+  "P_on/deadlift": {
+   "clips": 32,
+   "exact": 16,
+   "mae": 0.62,
+   "counted": 154,
+   "truth": 164,
+   "truth_matched": 154
+  },
+  "G_on/squat": {
+   "clips": 32,
+   "exact": 28,
+   "mae": 0.12,
+   "counted": 164,
+   "truth": 160,
+   "truth_matched": 160
+  },
+  "G_on/pushup": {
+   "clips": 32,
+   "exact": 18,
+   "mae": 0.59,
+   "counted": 159,
+   "truth": 160,
+   "truth_matched": 152
+  },
+  "G_on/diamond_pushup": {
+   "clips": 32,
+   "exact": 17,
+   "mae": 0.53,
+   "counted": 163,
+   "truth": 164,
+   "truth_matched": 153
+  },
+  "G_on/barbell_row": {
+   "clips": 32,
+   "exact": 29,
+   "mae": 0.12,
+   "counted": 164,
+   "truth": 168,
+   "truth_matched": 167
+  },
+  "G_on/barbell_dead_row": {
+   "clips": 32,
+   "exact": 30,
+   "mae": 0.25,
+   "counted": 156,
+   "truth": 164,
+   "truth_matched": 152
+  },
+  "G_on/deadlift": {
+   "clips": 32,
+   "exact": 10,
+   "mae": 1.88,
+   "counted": 112,
+   "truth": 164,
+   "truth_matched": 104
+  }
+ },
+ "A": {
+  "A1/on/squat/squat_hips_first": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/squat/squat_hips_first": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/squat/squat_knee_valgus": {
+   "n": 176,
+   "ref_fire": 84,
+   "test_fire": 84,
+   "agree": 0.636,
+   "kappa": 0.271,
+   "precision": 0.619,
+   "recall": 0.619,
+   "tp": 52,
+   "fp": 32,
+   "fn": 32,
+   "tn": 60
+  },
+  "A2/on/squat/squat_knee_valgus": {
+   "n": 159,
+   "ref_fire": 73,
+   "test_fire": 76,
+   "agree": 0.642,
+   "kappa": 0.28,
+   "precision": 0.605,
+   "recall": 0.63,
+   "tp": 46,
+   "fp": 30,
+   "fn": 27,
+   "tn": 56
+  },
+  "A1/on/squat/squat_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/squat/squat_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/squat/squat_heel_rise": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/squat/squat_heel_rise": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/squat/squat_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/squat/squat_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/squat/squat_lean_drift": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/squat/squat_lean_drift": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/squat/squat_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/squat/squat_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/squat/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/squat/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/squat/_pairs": 176,
+  "A2/on/squat/_pairs": 160,
+  "A1/on/pushup/pushup_hip_sag": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/pushup/pushup_hip_sag": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/pushup/pushup_hip_pike": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/pushup/pushup_hip_pike": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/pushup/pushup_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/pushup/pushup_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/pushup/pushup_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/pushup/pushup_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/pushup/pushup_head_drop": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/pushup/pushup_head_drop": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/pushup/pushup_head_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/pushup/pushup_head_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/pushup/pushup_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/pushup/pushup_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/pushup/_pairs": 169,
+  "A2/on/pushup/_pairs": 147,
+  "A1/on/diamond_pushup/pushup_hip_sag": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/diamond_pushup/pushup_hip_sag": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/diamond_pushup/pushup_hip_pike": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/diamond_pushup/pushup_hip_pike": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/diamond_pushup/pushup_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/diamond_pushup/pushup_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/diamond_pushup/pushup_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/diamond_pushup/pushup_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/diamond_pushup/pushup_head_drop": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/diamond_pushup/pushup_head_drop": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/diamond_pushup/pushup_head_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/diamond_pushup/pushup_head_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/diamond_pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/diamond_pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/diamond_pushup/pushup_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/diamond_pushup/pushup_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/diamond_pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/diamond_pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/diamond_pushup/_pairs": 171,
+  "A2/on/diamond_pushup/_pairs": 152,
+  "A1/on/barbell_row/row_torso_swing": {
+   "n": 23,
+   "ref_fire": 3,
+   "test_fire": 3,
+   "agree": 1.0,
+   "kappa": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "tn": 20
+  },
+  "A2/on/barbell_row/row_torso_swing": {
+   "n": 23,
+   "ref_fire": 3,
+   "test_fire": 3,
+   "agree": 1.0,
+   "kappa": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "tn": 20
+  },
+  "A1/on/barbell_row/row_standing_up": {
+   "n": 11,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 11
+  },
+  "A2/on/barbell_row/row_standing_up": {
+   "n": 11,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 11
+  },
+  "A1/on/barbell_row/row_short_pull": {
+   "n": 11,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 11
+  },
+  "A2/on/barbell_row/row_short_pull": {
+   "n": 11,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 11
+  },
+  "A1/on/barbell_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/barbell_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/barbell_row/row_head_up": {
+   "n": 16,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 16
+  },
+  "A2/on/barbell_row/row_head_up": {
+   "n": 15,
+   "ref_fire": 2,
+   "test_fire": 0,
+   "agree": 0.867,
+   "kappa": 0.0,
+   "precision": null,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "tn": 13
+  },
+  "A1/on/barbell_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/barbell_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/barbell_row/_pairs": 155,
+  "A2/on/barbell_row/_pairs": 158,
+  "A1/on/barbell_dead_row/row_torso_swing": {
+   "n": 4,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4
+  },
+  "A2/on/barbell_dead_row/row_torso_swing": {
+   "n": 2,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2
+  },
+  "A1/on/barbell_dead_row/row_standing_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/barbell_dead_row/row_standing_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/barbell_dead_row/row_short_pull": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/barbell_dead_row/row_short_pull": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/barbell_dead_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/barbell_dead_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/barbell_dead_row/row_head_up": {
+   "n": 4,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4
+  },
+  "A2/on/barbell_dead_row/row_head_up": {
+   "n": 2,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2
+  },
+  "A1/on/barbell_dead_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/barbell_dead_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/barbell_dead_row/_pairs": 151,
+  "A2/on/barbell_dead_row/_pairs": 147,
+  "A1/on/deadlift/deadlift_hips_first": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/deadlift/deadlift_hips_first": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/deadlift/deadlift_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/deadlift/deadlift_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/deadlift/deadlift_lean_back": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/deadlift/deadlift_lean_back": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/deadlift/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/on/deadlift/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/on/deadlift/_pairs": 151,
+  "A2/on/deadlift/_pairs": 102,
+  "A1/side/squat/squat_hips_first": {
+   "n": 175,
+   "ref_fire": 0,
+   "test_fire": 1,
+   "agree": 0.994,
+   "kappa": 0.0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 174
+  },
+  "A2/side/squat/squat_hips_first": {
+   "n": 160,
+   "ref_fire": 0,
+   "test_fire": 1,
+   "agree": 0.994,
+   "kappa": 0.0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 159
+  },
+  "A1/side/squat/squat_knee_valgus": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/squat/squat_knee_valgus": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/squat/squat_shallow": {
+   "n": 80,
+   "ref_fire": 5,
+   "test_fire": 6,
+   "agree": 0.988,
+   "kappa": 0.902,
+   "precision": 0.833,
+   "recall": 1.0,
+   "tp": 5,
+   "fp": 1,
+   "fn": 0,
+   "tn": 74
+  },
+  "A2/side/squat/squat_shallow": {
+   "n": 68,
+   "ref_fire": 0,
+   "test_fire": 1,
+   "agree": 0.985,
+   "kappa": 0.0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 67
+  },
+  "A1/side/squat/squat_heel_rise": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/squat/squat_heel_rise": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/squat/squat_no_lockout": {
+   "n": 176,
+   "ref_fire": 34,
+   "test_fire": 42,
+   "agree": 0.83,
+   "kappa": 0.498,
+   "precision": 0.548,
+   "recall": 0.676,
+   "tp": 23,
+   "fp": 19,
+   "fn": 11,
+   "tn": 123
+  },
+  "A2/side/squat/squat_no_lockout": {
+   "n": 160,
+   "ref_fire": 31,
+   "test_fire": 38,
+   "agree": 0.719,
+   "kappa": 0.171,
+   "precision": 0.316,
+   "recall": 0.387,
+   "tp": 12,
+   "fp": 26,
+   "fn": 19,
+   "tn": 103
+  },
+  "A1/side/squat/squat_lean_drift": {
+   "n": 16,
+   "ref_fire": 1,
+   "test_fire": 2,
+   "agree": 0.938,
+   "kappa": 0.636,
+   "precision": 0.5,
+   "recall": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "fn": 0,
+   "tn": 14
+  },
+  "A2/side/squat/squat_lean_drift": {
+   "n": 4,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4
+  },
+  "A1/side/squat/squat_depth_fade": {
+   "n": 16,
+   "ref_fire": 2,
+   "test_fire": 3,
+   "agree": 0.938,
+   "kappa": 0.765,
+   "precision": 0.667,
+   "recall": 1.0,
+   "tp": 2,
+   "fp": 1,
+   "fn": 0,
+   "tn": 13
+  },
+  "A2/side/squat/squat_depth_fade": {
+   "n": 4,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4
+  },
+  "A1/side/squat/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/squat/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/squat/_pairs": 176,
+  "A2/side/squat/_pairs": 160,
+  "A1/side/pushup/pushup_hip_sag": {
+   "n": 176,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 176
+  },
+  "A2/side/pushup/pushup_hip_sag": {
+   "n": 157,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 157
+  },
+  "A1/side/pushup/pushup_hip_pike": {
+   "n": 176,
+   "ref_fire": 42,
+   "test_fire": 126,
+   "agree": 0.523,
+   "kappa": 0.221,
+   "precision": 0.333,
+   "recall": 1.0,
+   "tp": 42,
+   "fp": 84,
+   "fn": 0,
+   "tn": 50
+  },
+  "A2/side/pushup/pushup_hip_pike": {
+   "n": 157,
+   "ref_fire": 34,
+   "test_fire": 107,
+   "agree": 0.51,
+   "kappa": 0.187,
+   "precision": 0.299,
+   "recall": 0.941,
+   "tp": 32,
+   "fp": 75,
+   "fn": 2,
+   "tn": 48
+  },
+  "A1/side/pushup/pushup_shallow": {
+   "n": 80,
+   "ref_fire": 1,
+   "test_fire": 1,
+   "agree": 1.0,
+   "kappa": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 79
+  },
+  "A2/side/pushup/pushup_shallow": {
+   "n": 64,
+   "ref_fire": 1,
+   "test_fire": 0,
+   "agree": 0.984,
+   "kappa": 0.0,
+   "precision": null,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "tn": 63
+  },
+  "A1/side/pushup/pushup_no_lockout": {
+   "n": 176,
+   "ref_fire": 90,
+   "test_fire": 100,
+   "agree": 0.898,
+   "kappa": 0.795,
+   "precision": 0.86,
+   "recall": 0.956,
+   "tp": 86,
+   "fp": 14,
+   "fn": 4,
+   "tn": 72
+  },
+  "A2/side/pushup/pushup_no_lockout": {
+   "n": 157,
+   "ref_fire": 92,
+   "test_fire": 99,
+   "agree": 0.777,
+   "kappa": 0.533,
+   "precision": 0.788,
+   "recall": 0.848,
+   "tp": 78,
+   "fp": 21,
+   "fn": 14,
+   "tn": 44
+  },
+  "A1/side/pushup/pushup_head_drop": {
+   "n": 176,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 176
+  },
+  "A2/side/pushup/pushup_head_drop": {
+   "n": 157,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 157
+  },
+  "A1/side/pushup/pushup_head_up": {
+   "n": 176,
+   "ref_fire": 8,
+   "test_fire": 21,
+   "agree": 0.892,
+   "kappa": 0.299,
+   "precision": 0.238,
+   "recall": 0.625,
+   "tp": 5,
+   "fp": 16,
+   "fn": 3,
+   "tn": 152
+  },
+  "A2/side/pushup/pushup_head_up": {
+   "n": 157,
+   "ref_fire": 6,
+   "test_fire": 16,
+   "agree": 0.885,
+   "kappa": 0.134,
+   "precision": 0.125,
+   "recall": 0.333,
+   "tp": 2,
+   "fp": 14,
+   "fn": 4,
+   "tn": 137
+  },
+  "A1/side/pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/pushup/pushup_depth_fade": {
+   "n": 16,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 16
+  },
+  "A2/side/pushup/pushup_depth_fade": {
+   "n": 5,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 5
+  },
+  "A1/side/pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/pushup/_pairs": 176,
+  "A2/side/pushup/_pairs": 157,
+  "A1/side/diamond_pushup/pushup_hip_sag": {
+   "n": 180,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 180
+  },
+  "A2/side/diamond_pushup/pushup_hip_sag": {
+   "n": 160,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 160
+  },
+  "A1/side/diamond_pushup/pushup_hip_pike": {
+   "n": 180,
+   "ref_fire": 50,
+   "test_fire": 120,
+   "agree": 0.611,
+   "kappa": 0.323,
+   "precision": 0.417,
+   "recall": 1.0,
+   "tp": 50,
+   "fp": 70,
+   "fn": 0,
+   "tn": 60
+  },
+  "A2/side/diamond_pushup/pushup_hip_pike": {
+   "n": 160,
+   "ref_fire": 44,
+   "test_fire": 100,
+   "agree": 0.562,
+   "kappa": 0.213,
+   "precision": 0.37,
+   "recall": 0.841,
+   "tp": 37,
+   "fp": 63,
+   "fn": 7,
+   "tn": 53
+  },
+  "A1/side/diamond_pushup/pushup_shallow": {
+   "n": 85,
+   "ref_fire": 3,
+   "test_fire": 4,
+   "agree": 0.965,
+   "kappa": 0.553,
+   "precision": 0.5,
+   "recall": 0.667,
+   "tp": 2,
+   "fp": 2,
+   "fn": 1,
+   "tn": 80
+  },
+  "A2/side/diamond_pushup/pushup_shallow": {
+   "n": 67,
+   "ref_fire": 0,
+   "test_fire": 1,
+   "agree": 0.985,
+   "kappa": 0.0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 66
+  },
+  "A1/side/diamond_pushup/pushup_no_lockout": {
+   "n": 181,
+   "ref_fire": 102,
+   "test_fire": 114,
+   "agree": 0.845,
+   "kappa": 0.68,
+   "precision": 0.825,
+   "recall": 0.922,
+   "tp": 94,
+   "fp": 20,
+   "fn": 8,
+   "tn": 59
+  },
+  "A2/side/diamond_pushup/pushup_no_lockout": {
+   "n": 160,
+   "ref_fire": 89,
+   "test_fire": 111,
+   "agree": 0.65,
+   "kappa": 0.268,
+   "precision": 0.649,
+   "recall": 0.809,
+   "tp": 72,
+   "fp": 39,
+   "fn": 17,
+   "tn": 32
+  },
+  "A1/side/diamond_pushup/pushup_head_drop": {
+   "n": 181,
+   "ref_fire": 4,
+   "test_fire": 2,
+   "agree": 0.967,
+   "kappa": -0.015,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 2,
+   "fn": 4,
+   "tn": 175
+  },
+  "A2/side/diamond_pushup/pushup_head_drop": {
+   "n": 160,
+   "ref_fire": 11,
+   "test_fire": 1,
+   "agree": 0.925,
+   "kappa": -0.012,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 1,
+   "fn": 11,
+   "tn": 148
+  },
+  "A1/side/diamond_pushup/pushup_head_up": {
+   "n": 181,
+   "ref_fire": 8,
+   "test_fire": 36,
+   "agree": 0.812,
+   "kappa": 0.167,
+   "precision": 0.139,
+   "recall": 0.625,
+   "tp": 5,
+   "fp": 31,
+   "fn": 3,
+   "tn": 142
+  },
+  "A2/side/diamond_pushup/pushup_head_up": {
+   "n": 160,
+   "ref_fire": 11,
+   "test_fire": 32,
+   "agree": 0.769,
+   "kappa": 0.041,
+   "precision": 0.094,
+   "recall": 0.273,
+   "tp": 3,
+   "fp": 29,
+   "fn": 8,
+   "tn": 120
+  },
+  "A1/side/diamond_pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/diamond_pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/diamond_pushup/pushup_depth_fade": {
+   "n": 22,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 22
+  },
+  "A2/side/diamond_pushup/pushup_depth_fade": {
+   "n": 10,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 10
+  },
+  "A1/side/diamond_pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/diamond_pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/diamond_pushup/_pairs": 181,
+  "A2/side/diamond_pushup/_pairs": 160,
+  "A1/side/barbell_row/row_torso_swing": {
+   "n": 155,
+   "ref_fire": 4,
+   "test_fire": 4,
+   "agree": 1.0,
+   "kappa": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 151
+  },
+  "A2/side/barbell_row/row_torso_swing": {
+   "n": 158,
+   "ref_fire": 7,
+   "test_fire": 4,
+   "agree": 0.981,
+   "kappa": 0.718,
+   "precision": 1.0,
+   "recall": 0.571,
+   "tp": 4,
+   "fp": 0,
+   "fn": 3,
+   "tn": 151
+  },
+  "A1/side/barbell_row/row_standing_up": {
+   "n": 65,
+   "ref_fire": 1,
+   "test_fire": 1,
+   "agree": 1.0,
+   "kappa": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 64
+  },
+  "A2/side/barbell_row/row_standing_up": {
+   "n": 63,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 63
+  },
+  "A1/side/barbell_row/row_short_pull": {
+   "n": 65,
+   "ref_fire": 1,
+   "test_fire": 2,
+   "agree": 0.985,
+   "kappa": 0.66,
+   "precision": 0.5,
+   "recall": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "fn": 0,
+   "tn": 63
+  },
+  "A2/side/barbell_row/row_short_pull": {
+   "n": 63,
+   "ref_fire": 0,
+   "test_fire": 1,
+   "agree": 0.984,
+   "kappa": 0.0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 62
+  },
+  "A1/side/barbell_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/barbell_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/barbell_row/row_head_up": {
+   "n": 147,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 147
+  },
+  "A2/side/barbell_row/row_head_up": {
+   "n": 148,
+   "ref_fire": 2,
+   "test_fire": 0,
+   "agree": 0.986,
+   "kappa": 0.0,
+   "precision": null,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "tn": 146
+  },
+  "A1/side/barbell_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/barbell_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/barbell_row/_pairs": 155,
+  "A2/side/barbell_row/_pairs": 158,
+  "A1/side/barbell_dead_row/row_torso_swing": {
+   "n": 151,
+   "ref_fire": 0,
+   "test_fire": 8,
+   "agree": 0.947,
+   "kappa": 0.0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 8,
+   "fn": 0,
+   "tn": 143
+  },
+  "A2/side/barbell_dead_row/row_torso_swing": {
+   "n": 147,
+   "ref_fire": 5,
+   "test_fire": 6,
+   "agree": 0.98,
+   "kappa": 0.717,
+   "precision": 0.667,
+   "recall": 0.8,
+   "tp": 4,
+   "fp": 2,
+   "fn": 1,
+   "tn": 140
+  },
+  "A1/side/barbell_dead_row/row_standing_up": {
+   "n": 61,
+   "ref_fire": 0,
+   "test_fire": 1,
+   "agree": 0.984,
+   "kappa": 0.0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 60
+  },
+  "A2/side/barbell_dead_row/row_standing_up": {
+   "n": 57,
+   "ref_fire": 0,
+   "test_fire": 1,
+   "agree": 0.982,
+   "kappa": 0.0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 56
+  },
+  "A1/side/barbell_dead_row/row_short_pull": {
+   "n": 61,
+   "ref_fire": 1,
+   "test_fire": 0,
+   "agree": 0.984,
+   "kappa": 0.0,
+   "precision": null,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "tn": 60
+  },
+  "A2/side/barbell_dead_row/row_short_pull": {
+   "n": 57,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 57
+  },
+  "A1/side/barbell_dead_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/barbell_dead_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/barbell_dead_row/row_head_up": {
+   "n": 151,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 151
+  },
+  "A2/side/barbell_dead_row/row_head_up": {
+   "n": 147,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 147
+  },
+  "A1/side/barbell_dead_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/barbell_dead_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/barbell_dead_row/_pairs": 151,
+  "A2/side/barbell_dead_row/_pairs": 147,
+  "A1/side/deadlift/deadlift_hips_first": {
+   "n": 153,
+   "ref_fire": 5,
+   "test_fire": 1,
+   "agree": 0.961,
+   "kappa": -0.011,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 1,
+   "fn": 5,
+   "tn": 147
+  },
+  "A2/side/deadlift/deadlift_hips_first": {
+   "n": 100,
+   "ref_fire": 8,
+   "test_fire": 0,
+   "agree": 0.92,
+   "kappa": 0.0,
+   "precision": null,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 8,
+   "tn": 92
+  },
+  "A1/side/deadlift/deadlift_no_lockout": {
+   "n": 154,
+   "ref_fire": 3,
+   "test_fire": 8,
+   "agree": 0.942,
+   "kappa": 0.158,
+   "precision": 0.125,
+   "recall": 0.333,
+   "tp": 1,
+   "fp": 7,
+   "fn": 2,
+   "tn": 144
+  },
+  "A2/side/deadlift/deadlift_no_lockout": {
+   "n": 102,
+   "ref_fire": 0,
+   "test_fire": 4,
+   "agree": 0.961,
+   "kappa": 0.0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 4,
+   "fn": 0,
+   "tn": 98
+  },
+  "A1/side/deadlift/deadlift_lean_back": {
+   "n": 154,
+   "ref_fire": 23,
+   "test_fire": 0,
+   "agree": 0.851,
+   "kappa": 0.0,
+   "precision": null,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 23,
+   "tn": 131
+  },
+  "A2/side/deadlift/deadlift_lean_back": {
+   "n": 102,
+   "ref_fire": 20,
+   "test_fire": 0,
+   "agree": 0.804,
+   "kappa": 0.0,
+   "precision": null,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 20,
+   "tn": 82
+  },
+  "A1/side/deadlift/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/side/deadlift/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/side/deadlift/_pairs": 154,
+  "A2/side/deadlift/_pairs": 102,
+  "A1/front/squat/squat_hips_first": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/squat/squat_hips_first": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/squat/squat_knee_valgus": {
+   "n": 176,
+   "ref_fire": 84,
+   "test_fire": 85,
+   "agree": 0.642,
+   "kappa": 0.283,
+   "precision": 0.624,
+   "recall": 0.631,
+   "tp": 53,
+   "fp": 32,
+   "fn": 31,
+   "tn": 60
+  },
+  "A2/front/squat/squat_knee_valgus": {
+   "n": 160,
+   "ref_fire": 74,
+   "test_fire": 77,
+   "agree": 0.644,
+   "kappa": 0.285,
+   "precision": 0.61,
+   "recall": 0.635,
+   "tp": 47,
+   "fp": 30,
+   "fn": 27,
+   "tn": 56
+  },
+  "A1/front/squat/squat_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/squat/squat_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/squat/squat_heel_rise": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/squat/squat_heel_rise": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/squat/squat_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/squat/squat_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/squat/squat_lean_drift": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/squat/squat_lean_drift": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/squat/squat_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/squat/squat_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/squat/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/squat/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/squat/_pairs": 176,
+  "A2/front/squat/_pairs": 160,
+  "A1/front/pushup/pushup_hip_sag": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/pushup/pushup_hip_sag": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/pushup/pushup_hip_pike": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/pushup/pushup_hip_pike": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/pushup/pushup_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/pushup/pushup_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/pushup/pushup_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/pushup/pushup_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/pushup/pushup_head_drop": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/pushup/pushup_head_drop": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/pushup/pushup_head_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/pushup/pushup_head_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/pushup/pushup_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/pushup/pushup_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/pushup/_pairs": 169,
+  "A2/front/pushup/_pairs": 147,
+  "A1/front/diamond_pushup/pushup_hip_sag": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/diamond_pushup/pushup_hip_sag": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/diamond_pushup/pushup_hip_pike": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/diamond_pushup/pushup_hip_pike": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/diamond_pushup/pushup_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/diamond_pushup/pushup_shallow": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/diamond_pushup/pushup_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/diamond_pushup/pushup_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/diamond_pushup/pushup_head_drop": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/diamond_pushup/pushup_head_drop": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/diamond_pushup/pushup_head_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/diamond_pushup/pushup_head_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/diamond_pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/diamond_pushup/pushup_hand_position": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/diamond_pushup/pushup_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/diamond_pushup/pushup_depth_fade": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/diamond_pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/diamond_pushup/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/diamond_pushup/_pairs": 171,
+  "A2/front/diamond_pushup/_pairs": 152,
+  "A1/front/barbell_row/row_torso_swing": {
+   "n": 23,
+   "ref_fire": 3,
+   "test_fire": 3,
+   "agree": 1.0,
+   "kappa": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "tn": 20
+  },
+  "A2/front/barbell_row/row_torso_swing": {
+   "n": 23,
+   "ref_fire": 3,
+   "test_fire": 3,
+   "agree": 1.0,
+   "kappa": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "tn": 20
+  },
+  "A1/front/barbell_row/row_standing_up": {
+   "n": 11,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 11
+  },
+  "A2/front/barbell_row/row_standing_up": {
+   "n": 11,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 11
+  },
+  "A1/front/barbell_row/row_short_pull": {
+   "n": 11,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 11
+  },
+  "A2/front/barbell_row/row_short_pull": {
+   "n": 11,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 11
+  },
+  "A1/front/barbell_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/barbell_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/barbell_row/row_head_up": {
+   "n": 16,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 16
+  },
+  "A2/front/barbell_row/row_head_up": {
+   "n": 15,
+   "ref_fire": 2,
+   "test_fire": 0,
+   "agree": 0.867,
+   "kappa": 0.0,
+   "precision": null,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "tn": 13
+  },
+  "A1/front/barbell_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/barbell_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/barbell_row/_pairs": 155,
+  "A2/front/barbell_row/_pairs": 158,
+  "A1/front/barbell_dead_row/row_torso_swing": {
+   "n": 4,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4
+  },
+  "A2/front/barbell_dead_row/row_torso_swing": {
+   "n": 2,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2
+  },
+  "A1/front/barbell_dead_row/row_standing_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/barbell_dead_row/row_standing_up": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/barbell_dead_row/row_short_pull": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/barbell_dead_row/row_short_pull": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/barbell_dead_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/barbell_dead_row/row_shrug": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/barbell_dead_row/row_head_up": {
+   "n": 4,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4
+  },
+  "A2/front/barbell_dead_row/row_head_up": {
+   "n": 2,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": 1.0,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2
+  },
+  "A1/front/barbell_dead_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/barbell_dead_row/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/barbell_dead_row/_pairs": 151,
+  "A2/front/barbell_dead_row/_pairs": 147,
+  "A1/front/deadlift/deadlift_hips_first": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/deadlift/deadlift_hips_first": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/deadlift/deadlift_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/deadlift/deadlift_no_lockout": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/deadlift/deadlift_lean_back": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/deadlift/deadlift_lean_back": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/deadlift/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A2/front/deadlift/setup_side_view": {
+   "n": 0,
+   "ref_fire": 0,
+   "test_fire": 0,
+   "agree": null,
+   "kappa": null,
+   "precision": null,
+   "recall": null,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0
+  },
+  "A1/front/deadlift/_pairs": 154,
+  "A2/front/deadlift/_pairs": 102
+ },
+ "A1_unpaired_P_reps": {
+  "on/squat": 0,
+  "on/pushup": 0,
+  "on/diamond_pushup": 0,
+  "on/barbell_row": 0,
+  "on/barbell_dead_row": 0,
+  "on/deadlift": 3,
+  "side/squat": 0,
+  "side/pushup": 0,
+  "side/diamond_pushup": 0,
+  "side/barbell_row": 0,
+  "side/barbell_dead_row": 0,
+  "side/deadlift": 0,
+  "front/squat": 0,
+  "front/pushup": 0,
+  "front/diamond_pushup": 0,
+  "front/barbell_row": 0,
+  "front/barbell_dead_row": 0,
+  "front/deadlift": 0
+ },
+ "B": {
+  "P_relaxed/squat/squat_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_relaxed/squat/squat_knee_valgus": {
+   "assessed": 176,
+   "fired": 0,
+   "reps": 176,
+   "rate": 0.0
+  },
+  "P_relaxed/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_relaxed/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_relaxed/squat/squat_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_relaxed/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_relaxed/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_relaxed/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_relaxed/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_relaxed/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_relaxed/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_relaxed/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_relaxed/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_relaxed/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_relaxed/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_relaxed/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_relaxed/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_relaxed/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_relaxed/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_relaxed/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_relaxed/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_relaxed/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_relaxed/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_relaxed/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_relaxed/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_relaxed/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_relaxed/barbell_row/row_torso_swing": {
+   "assessed": 23,
+   "fired": 3,
+   "reps": 155,
+   "rate": 0.13
+  },
+  "P_relaxed/barbell_row/row_standing_up": {
+   "assessed": 11,
+   "fired": 3,
+   "reps": 155,
+   "rate": 0.273
+  },
+  "P_relaxed/barbell_row/row_short_pull": {
+   "assessed": 11,
+   "fired": 6,
+   "reps": 155,
+   "rate": 0.545
+  },
+  "P_relaxed/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_relaxed/barbell_row/row_head_up": {
+   "assessed": 16,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_relaxed/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_relaxed/barbell_dead_row/row_torso_swing": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_relaxed/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_relaxed/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_relaxed/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_relaxed/barbell_dead_row/row_head_up": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_relaxed/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_relaxed/deadlift/deadlift_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_relaxed/deadlift/deadlift_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_relaxed/deadlift/deadlift_lean_back": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_relaxed/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_side/squat/squat_hips_first": {
+   "assessed": 176,
+   "fired": 1,
+   "reps": 176,
+   "rate": 0.006
+  },
+  "P_side/squat/squat_knee_valgus": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_side/squat/squat_shallow": {
+   "assessed": 80,
+   "fired": 6,
+   "reps": 176,
+   "rate": 0.075
+  },
+  "P_side/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_side/squat/squat_no_lockout": {
+   "assessed": 176,
+   "fired": 42,
+   "reps": 176,
+   "rate": 0.239
+  },
+  "P_side/squat/squat_lean_drift": {
+   "assessed": 16,
+   "fired": 2,
+   "reps": 176,
+   "rate": 0.125
+  },
+  "P_side/squat/squat_depth_fade": {
+   "assessed": 16,
+   "fired": 3,
+   "reps": 176,
+   "rate": 0.188
+  },
+  "P_side/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_side/pushup/pushup_hip_sag": {
+   "assessed": 176,
+   "fired": 0,
+   "reps": 176,
+   "rate": 0.0
+  },
+  "P_side/pushup/pushup_hip_pike": {
+   "assessed": 176,
+   "fired": 126,
+   "reps": 176,
+   "rate": 0.716
+  },
+  "P_side/pushup/pushup_shallow": {
+   "assessed": 80,
+   "fired": 1,
+   "reps": 176,
+   "rate": 0.013
+  },
+  "P_side/pushup/pushup_no_lockout": {
+   "assessed": 176,
+   "fired": 100,
+   "reps": 176,
+   "rate": 0.568
+  },
+  "P_side/pushup/pushup_head_drop": {
+   "assessed": 176,
+   "fired": 0,
+   "reps": 176,
+   "rate": 0.0
+  },
+  "P_side/pushup/pushup_head_up": {
+   "assessed": 176,
+   "fired": 21,
+   "reps": 176,
+   "rate": 0.119
+  },
+  "P_side/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_side/pushup/pushup_depth_fade": {
+   "assessed": 16,
+   "fired": 0,
+   "reps": 176,
+   "rate": 0.0
+  },
+  "P_side/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_side/diamond_pushup/pushup_hip_sag": {
+   "assessed": 180,
+   "fired": 0,
+   "reps": 181,
+   "rate": 0.0
+  },
+  "P_side/diamond_pushup/pushup_hip_pike": {
+   "assessed": 180,
+   "fired": 120,
+   "reps": 181,
+   "rate": 0.667
+  },
+  "P_side/diamond_pushup/pushup_shallow": {
+   "assessed": 85,
+   "fired": 4,
+   "reps": 181,
+   "rate": 0.047
+  },
+  "P_side/diamond_pushup/pushup_no_lockout": {
+   "assessed": 181,
+   "fired": 114,
+   "reps": 181,
+   "rate": 0.63
+  },
+  "P_side/diamond_pushup/pushup_head_drop": {
+   "assessed": 181,
+   "fired": 2,
+   "reps": 181,
+   "rate": 0.011
+  },
+  "P_side/diamond_pushup/pushup_head_up": {
+   "assessed": 181,
+   "fired": 36,
+   "reps": 181,
+   "rate": 0.199
+  },
+  "P_side/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 181,
+   "rate": null
+  },
+  "P_side/diamond_pushup/pushup_depth_fade": {
+   "assessed": 22,
+   "fired": 0,
+   "reps": 181,
+   "rate": 0.0
+  },
+  "P_side/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 181,
+   "rate": null
+  },
+  "P_side/barbell_row/row_torso_swing": {
+   "assessed": 155,
+   "fired": 4,
+   "reps": 155,
+   "rate": 0.026
+  },
+  "P_side/barbell_row/row_standing_up": {
+   "assessed": 65,
+   "fired": 1,
+   "reps": 155,
+   "rate": 0.015
+  },
+  "P_side/barbell_row/row_short_pull": {
+   "assessed": 65,
+   "fired": 2,
+   "reps": 155,
+   "rate": 0.031
+  },
+  "P_side/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_side/barbell_row/row_head_up": {
+   "assessed": 147,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_side/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_side/barbell_dead_row/row_torso_swing": {
+   "assessed": 151,
+   "fired": 8,
+   "reps": 151,
+   "rate": 0.053
+  },
+  "P_side/barbell_dead_row/row_standing_up": {
+   "assessed": 61,
+   "fired": 1,
+   "reps": 151,
+   "rate": 0.016
+  },
+  "P_side/barbell_dead_row/row_short_pull": {
+   "assessed": 61,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_side/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_side/barbell_dead_row/row_head_up": {
+   "assessed": 151,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_side/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_side/deadlift/deadlift_hips_first": {
+   "assessed": 153,
+   "fired": 1,
+   "reps": 154,
+   "rate": 0.007
+  },
+  "P_side/deadlift/deadlift_no_lockout": {
+   "assessed": 154,
+   "fired": 8,
+   "reps": 154,
+   "rate": 0.052
+  },
+  "P_side/deadlift/deadlift_lean_back": {
+   "assessed": 154,
+   "fired": 0,
+   "reps": 154,
+   "rate": 0.0
+  },
+  "P_side/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "G_front/squat/squat_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_front/squat/squat_knee_valgus": {
+   "assessed": 164,
+   "fired": 76,
+   "reps": 164,
+   "rate": 0.463
+  },
+  "G_front/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_front/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_front/squat/squat_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_front/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_front/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_front/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_front/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_front/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_front/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_front/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_front/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_front/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_front/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_front/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_front/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_front/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_front/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_front/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_front/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_front/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_front/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_front/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_front/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_front/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_front/barbell_row/row_torso_swing": {
+   "assessed": 30,
+   "fired": 4,
+   "reps": 164,
+   "rate": 0.133
+  },
+  "G_front/barbell_row/row_standing_up": {
+   "assessed": 13,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_front/barbell_row/row_short_pull": {
+   "assessed": 13,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_front/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_front/barbell_row/row_head_up": {
+   "assessed": 27,
+   "fired": 2,
+   "reps": 164,
+   "rate": 0.074
+  },
+  "G_front/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_front/barbell_dead_row/row_torso_swing": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 156,
+   "rate": 0.0
+  },
+  "G_front/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_front/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_front/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_front/barbell_dead_row/row_head_up": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 156,
+   "rate": 0.0
+  },
+  "G_front/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_front/deadlift/deadlift_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 112,
+   "rate": null
+  },
+  "G_front/deadlift/deadlift_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 112,
+   "rate": null
+  },
+  "G_front/deadlift/deadlift_lean_back": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 112,
+   "rate": null
+  },
+  "G_front/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 112,
+   "rate": null
+  },
+  "H_side/squat/squat_hips_first": {
+   "assessed": 175,
+   "fired": 0,
+   "reps": 176,
+   "rate": 0.0
+  },
+  "H_side/squat/squat_knee_valgus": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_side/squat/squat_shallow": {
+   "assessed": 80,
+   "fired": 5,
+   "reps": 176,
+   "rate": 0.062
+  },
+  "H_side/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_side/squat/squat_no_lockout": {
+   "assessed": 176,
+   "fired": 34,
+   "reps": 176,
+   "rate": 0.193
+  },
+  "H_side/squat/squat_lean_drift": {
+   "assessed": 16,
+   "fired": 1,
+   "reps": 176,
+   "rate": 0.062
+  },
+  "H_side/squat/squat_depth_fade": {
+   "assessed": 16,
+   "fired": 2,
+   "reps": 176,
+   "rate": 0.125
+  },
+  "H_side/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_side/pushup/pushup_hip_sag": {
+   "assessed": 176,
+   "fired": 0,
+   "reps": 176,
+   "rate": 0.0
+  },
+  "H_side/pushup/pushup_hip_pike": {
+   "assessed": 176,
+   "fired": 42,
+   "reps": 176,
+   "rate": 0.239
+  },
+  "H_side/pushup/pushup_shallow": {
+   "assessed": 80,
+   "fired": 1,
+   "reps": 176,
+   "rate": 0.013
+  },
+  "H_side/pushup/pushup_no_lockout": {
+   "assessed": 176,
+   "fired": 90,
+   "reps": 176,
+   "rate": 0.511
+  },
+  "H_side/pushup/pushup_head_drop": {
+   "assessed": 176,
+   "fired": 0,
+   "reps": 176,
+   "rate": 0.0
+  },
+  "H_side/pushup/pushup_head_up": {
+   "assessed": 176,
+   "fired": 8,
+   "reps": 176,
+   "rate": 0.045
+  },
+  "H_side/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_side/pushup/pushup_depth_fade": {
+   "assessed": 16,
+   "fired": 0,
+   "reps": 176,
+   "rate": 0.0
+  },
+  "H_side/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_side/diamond_pushup/pushup_hip_sag": {
+   "assessed": 180,
+   "fired": 0,
+   "reps": 181,
+   "rate": 0.0
+  },
+  "H_side/diamond_pushup/pushup_hip_pike": {
+   "assessed": 180,
+   "fired": 50,
+   "reps": 181,
+   "rate": 0.278
+  },
+  "H_side/diamond_pushup/pushup_shallow": {
+   "assessed": 85,
+   "fired": 3,
+   "reps": 181,
+   "rate": 0.035
+  },
+  "H_side/diamond_pushup/pushup_no_lockout": {
+   "assessed": 181,
+   "fired": 102,
+   "reps": 181,
+   "rate": 0.564
+  },
+  "H_side/diamond_pushup/pushup_head_drop": {
+   "assessed": 181,
+   "fired": 4,
+   "reps": 181,
+   "rate": 0.022
+  },
+  "H_side/diamond_pushup/pushup_head_up": {
+   "assessed": 181,
+   "fired": 8,
+   "reps": 181,
+   "rate": 0.044
+  },
+  "H_side/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 181,
+   "rate": null
+  },
+  "H_side/diamond_pushup/pushup_depth_fade": {
+   "assessed": 22,
+   "fired": 0,
+   "reps": 181,
+   "rate": 0.0
+  },
+  "H_side/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 181,
+   "rate": null
+  },
+  "H_side/barbell_row/row_torso_swing": {
+   "assessed": 155,
+   "fired": 4,
+   "reps": 155,
+   "rate": 0.026
+  },
+  "H_side/barbell_row/row_standing_up": {
+   "assessed": 65,
+   "fired": 1,
+   "reps": 155,
+   "rate": 0.015
+  },
+  "H_side/barbell_row/row_short_pull": {
+   "assessed": 65,
+   "fired": 1,
+   "reps": 155,
+   "rate": 0.015
+  },
+  "H_side/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "H_side/barbell_row/row_head_up": {
+   "assessed": 153,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "H_side/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "H_side/barbell_dead_row/row_torso_swing": {
+   "assessed": 151,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "H_side/barbell_dead_row/row_standing_up": {
+   "assessed": 61,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "H_side/barbell_dead_row/row_short_pull": {
+   "assessed": 61,
+   "fired": 1,
+   "reps": 151,
+   "rate": 0.016
+  },
+  "H_side/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "H_side/barbell_dead_row/row_head_up": {
+   "assessed": 151,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "H_side/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "H_side/deadlift/deadlift_hips_first": {
+   "assessed": 153,
+   "fired": 5,
+   "reps": 154,
+   "rate": 0.033
+  },
+  "H_side/deadlift/deadlift_no_lockout": {
+   "assessed": 154,
+   "fired": 3,
+   "reps": 154,
+   "rate": 0.019
+  },
+  "H_side/deadlift/deadlift_lean_back": {
+   "assessed": 154,
+   "fired": 23,
+   "reps": 154,
+   "rate": 0.149
+  },
+  "H_side/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_strict/squat/squat_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_strict/squat/squat_knee_valgus": {
+   "assessed": 176,
+   "fired": 0,
+   "reps": 176,
+   "rate": 0.0
+  },
+  "P_strict/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_strict/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_strict/squat/squat_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_strict/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_strict/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_strict/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_strict/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_strict/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_strict/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_strict/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_strict/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_strict/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_strict/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_strict/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_strict/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_strict/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_strict/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_strict/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_strict/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_strict/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_strict/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_strict/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_strict/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_strict/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_strict/barbell_row/row_torso_swing": {
+   "assessed": 23,
+   "fired": 9,
+   "reps": 155,
+   "rate": 0.391
+  },
+  "P_strict/barbell_row/row_standing_up": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_strict/barbell_row/row_short_pull": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_strict/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_strict/barbell_row/row_head_up": {
+   "assessed": 16,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_strict/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_strict/barbell_dead_row/row_torso_swing": {
+   "assessed": 4,
+   "fired": 4,
+   "reps": 151,
+   "rate": 1.0
+  },
+  "P_strict/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_strict/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_strict/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_strict/barbell_dead_row/row_head_up": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_strict/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_strict/deadlift/deadlift_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_strict/deadlift/deadlift_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_strict/deadlift/deadlift_lean_back": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_strict/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "G_relaxed/squat/squat_hips_first": {
+   "assessed": 1,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_relaxed/squat/squat_knee_valgus": {
+   "assessed": 163,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_relaxed/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_relaxed/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_relaxed/squat/squat_no_lockout": {
+   "assessed": 1,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_relaxed/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_relaxed/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_relaxed/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_relaxed/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_relaxed/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_relaxed/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_relaxed/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_relaxed/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_relaxed/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_relaxed/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_relaxed/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_relaxed/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_relaxed/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_relaxed/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_relaxed/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_relaxed/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_relaxed/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_relaxed/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_relaxed/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_relaxed/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_relaxed/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_relaxed/barbell_row/row_torso_swing": {
+   "assessed": 30,
+   "fired": 7,
+   "reps": 164,
+   "rate": 0.233
+  },
+  "G_relaxed/barbell_row/row_standing_up": {
+   "assessed": 13,
+   "fired": 2,
+   "reps": 164,
+   "rate": 0.154
+  },
+  "G_relaxed/barbell_row/row_short_pull": {
+   "assessed": 13,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_relaxed/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_relaxed/barbell_row/row_head_up": {
+   "assessed": 27,
+   "fired": 1,
+   "reps": 164,
+   "rate": 0.037
+  },
+  "G_relaxed/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_relaxed/barbell_dead_row/row_torso_swing": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 156,
+   "rate": 0.0
+  },
+  "G_relaxed/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_relaxed/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_relaxed/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_relaxed/barbell_dead_row/row_head_up": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 156,
+   "rate": 0.0
+  },
+  "G_relaxed/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_relaxed/deadlift/deadlift_hips_first": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 112,
+   "rate": 0.0
+  },
+  "G_relaxed/deadlift/deadlift_no_lockout": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 112,
+   "rate": 0.0
+  },
+  "G_relaxed/deadlift/deadlift_lean_back": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 112,
+   "rate": 0.0
+  },
+  "G_relaxed/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 112,
+   "rate": null
+  },
+  "P_on/squat/squat_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_on/squat/squat_knee_valgus": {
+   "assessed": 176,
+   "fired": 84,
+   "reps": 176,
+   "rate": 0.477
+  },
+  "P_on/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_on/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_on/squat/squat_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_on/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_on/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_on/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_on/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_on/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_on/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_on/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_on/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_on/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_on/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_on/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_on/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_on/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_on/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_on/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_on/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_on/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_on/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_on/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_on/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_on/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_on/barbell_row/row_torso_swing": {
+   "assessed": 23,
+   "fired": 3,
+   "reps": 155,
+   "rate": 0.13
+  },
+  "P_on/barbell_row/row_standing_up": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_on/barbell_row/row_short_pull": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_on/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_on/barbell_row/row_head_up": {
+   "assessed": 16,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_on/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_on/barbell_dead_row/row_torso_swing": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_on/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_on/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_on/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_on/barbell_dead_row/row_head_up": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_on/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_on/deadlift/deadlift_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_on/deadlift/deadlift_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_on/deadlift/deadlift_lean_back": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_on/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "H_on/squat/squat_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_on/squat/squat_knee_valgus": {
+   "assessed": 176,
+   "fired": 84,
+   "reps": 176,
+   "rate": 0.477
+  },
+  "H_on/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_on/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_on/squat/squat_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_on/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_on/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_on/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_on/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_on/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_on/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_on/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_on/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_on/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_on/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_on/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_on/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_on/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_on/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_on/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_on/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_on/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_on/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_on/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_on/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_on/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_on/barbell_row/row_torso_swing": {
+   "assessed": 23,
+   "fired": 3,
+   "reps": 155,
+   "rate": 0.13
+  },
+  "H_on/barbell_row/row_standing_up": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "H_on/barbell_row/row_short_pull": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "H_on/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "H_on/barbell_row/row_head_up": {
+   "assessed": 21,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "H_on/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "H_on/barbell_dead_row/row_torso_swing": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "H_on/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "H_on/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "H_on/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "H_on/barbell_dead_row/row_head_up": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "H_on/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "H_on/deadlift/deadlift_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "H_on/deadlift/deadlift_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "H_on/deadlift/deadlift_lean_back": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "H_on/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_standard/squat/squat_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_standard/squat/squat_knee_valgus": {
+   "assessed": 176,
+   "fired": 85,
+   "reps": 176,
+   "rate": 0.483
+  },
+  "P_standard/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_standard/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_standard/squat/squat_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_standard/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_standard/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_standard/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_standard/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_standard/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_standard/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_standard/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_standard/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_standard/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_standard/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_standard/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_standard/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_standard/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_standard/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_standard/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_standard/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_standard/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_standard/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_standard/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_standard/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_standard/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_standard/barbell_row/row_torso_swing": {
+   "assessed": 23,
+   "fired": 3,
+   "reps": 155,
+   "rate": 0.13
+  },
+  "P_standard/barbell_row/row_standing_up": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_standard/barbell_row/row_short_pull": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_standard/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_standard/barbell_row/row_head_up": {
+   "assessed": 16,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_standard/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_standard/barbell_dead_row/row_torso_swing": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_standard/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_standard/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_standard/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_standard/barbell_dead_row/row_head_up": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_standard/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_standard/deadlift/deadlift_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_standard/deadlift/deadlift_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_standard/deadlift/deadlift_lean_back": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_standard/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "H_front/squat/squat_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_front/squat/squat_knee_valgus": {
+   "assessed": 176,
+   "fired": 84,
+   "reps": 176,
+   "rate": 0.477
+  },
+  "H_front/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_front/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_front/squat/squat_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_front/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_front/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_front/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "H_front/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_front/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_front/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_front/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_front/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_front/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_front/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_front/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_front/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "H_front/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_front/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_front/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_front/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_front/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_front/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_front/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_front/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_front/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "H_front/barbell_row/row_torso_swing": {
+   "assessed": 23,
+   "fired": 3,
+   "reps": 155,
+   "rate": 0.13
+  },
+  "H_front/barbell_row/row_standing_up": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "H_front/barbell_row/row_short_pull": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "H_front/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "H_front/barbell_row/row_head_up": {
+   "assessed": 21,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "H_front/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "H_front/barbell_dead_row/row_torso_swing": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "H_front/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "H_front/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "H_front/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "H_front/barbell_dead_row/row_head_up": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "H_front/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "H_front/deadlift/deadlift_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "H_front/deadlift/deadlift_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "H_front/deadlift/deadlift_lean_back": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "H_front/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "G_side/squat/squat_hips_first": {
+   "assessed": 164,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_side/squat/squat_knee_valgus": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_side/squat/squat_shallow": {
+   "assessed": 68,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_side/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_side/squat/squat_no_lockout": {
+   "assessed": 164,
+   "fired": 31,
+   "reps": 164,
+   "rate": 0.189
+  },
+  "G_side/squat/squat_lean_drift": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_side/squat/squat_depth_fade": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_side/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_side/pushup/pushup_hip_sag": {
+   "assessed": 166,
+   "fired": 0,
+   "reps": 166,
+   "rate": 0.0
+  },
+  "G_side/pushup/pushup_hip_pike": {
+   "assessed": 166,
+   "fired": 44,
+   "reps": 166,
+   "rate": 0.265
+  },
+  "G_side/pushup/pushup_shallow": {
+   "assessed": 70,
+   "fired": 2,
+   "reps": 166,
+   "rate": 0.029
+  },
+  "G_side/pushup/pushup_no_lockout": {
+   "assessed": 166,
+   "fired": 93,
+   "reps": 166,
+   "rate": 0.56
+  },
+  "G_side/pushup/pushup_head_drop": {
+   "assessed": 166,
+   "fired": 0,
+   "reps": 166,
+   "rate": 0.0
+  },
+  "G_side/pushup/pushup_head_up": {
+   "assessed": 166,
+   "fired": 4,
+   "reps": 166,
+   "rate": 0.024
+  },
+  "G_side/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 166,
+   "rate": null
+  },
+  "G_side/pushup/pushup_depth_fade": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 166,
+   "rate": 0.0
+  },
+  "G_side/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 166,
+   "rate": null
+  },
+  "G_side/diamond_pushup/pushup_hip_sag": {
+   "assessed": 172,
+   "fired": 0,
+   "reps": 172,
+   "rate": 0.0
+  },
+  "G_side/diamond_pushup/pushup_hip_pike": {
+   "assessed": 172,
+   "fired": 58,
+   "reps": 172,
+   "rate": 0.337
+  },
+  "G_side/diamond_pushup/pushup_shallow": {
+   "assessed": 78,
+   "fired": 4,
+   "reps": 172,
+   "rate": 0.051
+  },
+  "G_side/diamond_pushup/pushup_no_lockout": {
+   "assessed": 172,
+   "fired": 90,
+   "reps": 172,
+   "rate": 0.523
+  },
+  "G_side/diamond_pushup/pushup_head_drop": {
+   "assessed": 172,
+   "fired": 5,
+   "reps": 172,
+   "rate": 0.029
+  },
+  "G_side/diamond_pushup/pushup_head_up": {
+   "assessed": 172,
+   "fired": 11,
+   "reps": 172,
+   "rate": 0.064
+  },
+  "G_side/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 172,
+   "rate": null
+  },
+  "G_side/diamond_pushup/pushup_depth_fade": {
+   "assessed": 20,
+   "fired": 0,
+   "reps": 172,
+   "rate": 0.0
+  },
+  "G_side/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 172,
+   "rate": null
+  },
+  "G_side/barbell_row/row_torso_swing": {
+   "assessed": 164,
+   "fired": 5,
+   "reps": 164,
+   "rate": 0.03
+  },
+  "G_side/barbell_row/row_standing_up": {
+   "assessed": 68,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_side/barbell_row/row_short_pull": {
+   "assessed": 68,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_side/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_side/barbell_row/row_head_up": {
+   "assessed": 161,
+   "fired": 2,
+   "reps": 164,
+   "rate": 0.012
+  },
+  "G_side/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_side/barbell_dead_row/row_torso_swing": {
+   "assessed": 156,
+   "fired": 7,
+   "reps": 156,
+   "rate": 0.045
+  },
+  "G_side/barbell_dead_row/row_standing_up": {
+   "assessed": 64,
+   "fired": 2,
+   "reps": 156,
+   "rate": 0.031
+  },
+  "G_side/barbell_dead_row/row_short_pull": {
+   "assessed": 64,
+   "fired": 0,
+   "reps": 156,
+   "rate": 0.0
+  },
+  "G_side/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_side/barbell_dead_row/row_head_up": {
+   "assessed": 156,
+   "fired": 0,
+   "reps": 156,
+   "rate": 0.0
+  },
+  "G_side/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_side/deadlift/deadlift_hips_first": {
+   "assessed": 109,
+   "fired": 9,
+   "reps": 112,
+   "rate": 0.083
+  },
+  "G_side/deadlift/deadlift_no_lockout": {
+   "assessed": 112,
+   "fired": 0,
+   "reps": 112,
+   "rate": 0.0
+  },
+  "G_side/deadlift/deadlift_lean_back": {
+   "assessed": 112,
+   "fired": 22,
+   "reps": 112,
+   "rate": 0.196
+  },
+  "G_side/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 112,
+   "rate": null
+  },
+  "P_front/squat/squat_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_front/squat/squat_knee_valgus": {
+   "assessed": 176,
+   "fired": 85,
+   "reps": 176,
+   "rate": 0.483
+  },
+  "P_front/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_front/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_front/squat/squat_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_front/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_front/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_front/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 176,
+   "rate": null
+  },
+  "P_front/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_front/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_front/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_front/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_front/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_front/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_front/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_front/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_front/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 169,
+   "rate": null
+  },
+  "P_front/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_front/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_front/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_front/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_front/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_front/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_front/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_front/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_front/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 171,
+   "rate": null
+  },
+  "P_front/barbell_row/row_torso_swing": {
+   "assessed": 23,
+   "fired": 3,
+   "reps": 155,
+   "rate": 0.13
+  },
+  "P_front/barbell_row/row_standing_up": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_front/barbell_row/row_short_pull": {
+   "assessed": 11,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_front/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_front/barbell_row/row_head_up": {
+   "assessed": 16,
+   "fired": 0,
+   "reps": 155,
+   "rate": 0.0
+  },
+  "P_front/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 155,
+   "rate": null
+  },
+  "P_front/barbell_dead_row/row_torso_swing": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_front/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_front/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_front/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_front/barbell_dead_row/row_head_up": {
+   "assessed": 4,
+   "fired": 0,
+   "reps": 151,
+   "rate": 0.0
+  },
+  "P_front/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 151,
+   "rate": null
+  },
+  "P_front/deadlift/deadlift_hips_first": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_front/deadlift/deadlift_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_front/deadlift/deadlift_lean_back": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "P_front/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 154,
+   "rate": null
+  },
+  "G_strict/squat/squat_hips_first": {
+   "assessed": 1,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_strict/squat/squat_knee_valgus": {
+   "assessed": 163,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_strict/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_strict/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_strict/squat/squat_no_lockout": {
+   "assessed": 1,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_strict/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_strict/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_strict/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_strict/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_strict/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_strict/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_strict/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_strict/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_strict/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_strict/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_strict/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_strict/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_strict/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_strict/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_strict/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_strict/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_strict/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_strict/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_strict/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_strict/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_strict/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_strict/barbell_row/row_torso_swing": {
+   "assessed": 30,
+   "fired": 13,
+   "reps": 164,
+   "rate": 0.433
+  },
+  "G_strict/barbell_row/row_standing_up": {
+   "assessed": 13,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_strict/barbell_row/row_short_pull": {
+   "assessed": 13,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_strict/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_strict/barbell_row/row_head_up": {
+   "assessed": 27,
+   "fired": 2,
+   "reps": 164,
+   "rate": 0.074
+  },
+  "G_strict/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_strict/barbell_dead_row/row_torso_swing": {
+   "assessed": 3,
+   "fired": 3,
+   "reps": 156,
+   "rate": 1.0
+  },
+  "G_strict/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_strict/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_strict/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_strict/barbell_dead_row/row_head_up": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 156,
+   "rate": 0.0
+  },
+  "G_strict/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_strict/deadlift/deadlift_hips_first": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 112,
+   "rate": 0.0
+  },
+  "G_strict/deadlift/deadlift_no_lockout": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 112,
+   "rate": 0.0
+  },
+  "G_strict/deadlift/deadlift_lean_back": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 112,
+   "rate": 0.0
+  },
+  "G_strict/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 112,
+   "rate": null
+  },
+  "G_on/squat/squat_hips_first": {
+   "assessed": 1,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_on/squat/squat_knee_valgus": {
+   "assessed": 163,
+   "fired": 75,
+   "reps": 164,
+   "rate": 0.46
+  },
+  "G_on/squat/squat_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_on/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_on/squat/squat_no_lockout": {
+   "assessed": 1,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_on/squat/squat_lean_drift": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_on/squat/squat_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_on/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_on/pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_on/pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_on/pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_on/pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_on/pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_on/pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_on/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_on/pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_on/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 159,
+   "rate": null
+  },
+  "G_on/diamond_pushup/pushup_hip_sag": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_on/diamond_pushup/pushup_hip_pike": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_on/diamond_pushup/pushup_shallow": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_on/diamond_pushup/pushup_no_lockout": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_on/diamond_pushup/pushup_head_drop": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_on/diamond_pushup/pushup_head_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_on/diamond_pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_on/diamond_pushup/pushup_depth_fade": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_on/diamond_pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 163,
+   "rate": null
+  },
+  "G_on/barbell_row/row_torso_swing": {
+   "assessed": 30,
+   "fired": 4,
+   "reps": 164,
+   "rate": 0.133
+  },
+  "G_on/barbell_row/row_standing_up": {
+   "assessed": 13,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_on/barbell_row/row_short_pull": {
+   "assessed": 13,
+   "fired": 0,
+   "reps": 164,
+   "rate": 0.0
+  },
+  "G_on/barbell_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_on/barbell_row/row_head_up": {
+   "assessed": 27,
+   "fired": 2,
+   "reps": 164,
+   "rate": 0.074
+  },
+  "G_on/barbell_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 164,
+   "rate": null
+  },
+  "G_on/barbell_dead_row/row_torso_swing": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 156,
+   "rate": 0.0
+  },
+  "G_on/barbell_dead_row/row_standing_up": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_on/barbell_dead_row/row_short_pull": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_on/barbell_dead_row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_on/barbell_dead_row/row_head_up": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 156,
+   "rate": 0.0
+  },
+  "G_on/barbell_dead_row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 156,
+   "rate": null
+  },
+  "G_on/deadlift/deadlift_hips_first": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 112,
+   "rate": 0.0
+  },
+  "G_on/deadlift/deadlift_no_lockout": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 112,
+   "rate": 0.0
+  },
+  "G_on/deadlift/deadlift_lean_back": {
+   "assessed": 3,
+   "fired": 0,
+   "reps": 112,
+   "rate": 0.0
+  },
+  "G_on/deadlift/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 112,
+   "rate": null
+  }
+ },
+ "E_discrimination": {
+  "fit3d/strict/squat": {
+   "reps": 176,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0.0,
+    0.021
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0.0,
+    0.021
+   ]
+  },
+  "fit3d/strict/pushup": {
+   "reps": 169,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0,
+    0.022
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0,
+    0.022
+   ]
+  },
+  "fit3d/strict/diamond_pushup": {
+   "reps": 171,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0,
+    0.022
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0,
+    0.022
+   ]
+  },
+  "fit3d/strict/barbell_row": {
+   "reps": 155,
+   "any_delivered": 9,
+   "any_judged": 9,
+   "any_delivered_rate": 0.058,
+   "any_delivered_ci": [
+    0.031,
+    0.107
+   ],
+   "any_judged_rate": 0.058,
+   "any_judged_ci": [
+    0.031,
+    0.107
+   ]
+  },
+  "fit3d/strict/barbell_dead_row": {
+   "reps": 151,
+   "any_delivered": 4,
+   "any_judged": 4,
+   "any_delivered_rate": 0.026,
+   "any_delivered_ci": [
+    0.01,
+    0.066
+   ],
+   "any_judged_rate": 0.026,
+   "any_judged_ci": [
+    0.01,
+    0.066
+   ]
+  },
+  "fit3d/strict/deadlift": {
+   "reps": 154,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0.0,
+    0.024
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0.0,
+    0.024
+   ]
+  },
+  "ex3d/strict/squat": {
+   "reps": 120,
+   "any_delivered": 6,
+   "any_judged": 25,
+   "any_delivered_rate": 0.05,
+   "any_delivered_ci": [
+    0.023,
+    0.105
+   ],
+   "any_judged_rate": 0.208,
+   "any_judged_ci": [
+    0.145,
+    0.289
+   ]
+  },
+  "ex3d/strict/pushup": {
+   "reps": 149,
+   "any_delivered": 28,
+   "any_judged": 68,
+   "any_delivered_rate": 0.188,
+   "any_delivered_ci": [
+    0.133,
+    0.258
+   ],
+   "any_judged_rate": 0.456,
+   "any_judged_ci": [
+    0.378,
+    0.536
+   ]
+  },
+  "ex3d/strict/row": {
+   "reps": 108,
+   "any_delivered": 26,
+   "any_judged": 26,
+   "any_delivered_rate": 0.241,
+   "any_delivered_ci": [
+    0.17,
+    0.329
+   ],
+   "any_judged_rate": 0.241,
+   "any_judged_ci": [
+    0.17,
+    0.329
+   ]
+  },
+  "fit3d/standard/squat": {
+   "reps": 176,
+   "any_delivered": 0,
+   "any_judged": 85,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0.0,
+    0.021
+   ],
+   "any_judged_rate": 0.483,
+   "any_judged_ci": [
+    0.41,
+    0.556
+   ]
+  },
+  "fit3d/standard/pushup": {
+   "reps": 169,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0,
+    0.022
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0,
+    0.022
+   ]
+  },
+  "fit3d/standard/diamond_pushup": {
+   "reps": 171,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0,
+    0.022
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0,
+    0.022
+   ]
+  },
+  "fit3d/standard/barbell_row": {
+   "reps": 155,
+   "any_delivered": 3,
+   "any_judged": 3,
+   "any_delivered_rate": 0.019,
+   "any_delivered_ci": [
+    0.007,
+    0.055
+   ],
+   "any_judged_rate": 0.019,
+   "any_judged_ci": [
+    0.007,
+    0.055
+   ]
+  },
+  "fit3d/standard/barbell_dead_row": {
+   "reps": 151,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0,
+    0.025
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0,
+    0.025
+   ]
+  },
+  "fit3d/standard/deadlift": {
+   "reps": 154,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0.0,
+    0.024
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0.0,
+    0.024
+   ]
+  },
+  "ex3d/standard/squat": {
+   "reps": 120,
+   "any_delivered": 3,
+   "any_judged": 45,
+   "any_delivered_rate": 0.025,
+   "any_delivered_ci": [
+    0.009,
+    0.071
+   ],
+   "any_judged_rate": 0.375,
+   "any_judged_ci": [
+    0.294,
+    0.464
+   ]
+  },
+  "ex3d/standard/pushup": {
+   "reps": 149,
+   "any_delivered": 0,
+   "any_judged": 10,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0,
+    0.025
+   ],
+   "any_judged_rate": 0.067,
+   "any_judged_ci": [
+    0.037,
+    0.119
+   ]
+  },
+  "ex3d/standard/row": {
+   "reps": 108,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0.0,
+    0.034
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0.0,
+    0.034
+   ]
+  },
+  "fit3d/relaxed/squat": {
+   "reps": 176,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0.0,
+    0.021
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0.0,
+    0.021
+   ]
+  },
+  "fit3d/relaxed/pushup": {
+   "reps": 169,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0,
+    0.022
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0,
+    0.022
+   ]
+  },
+  "fit3d/relaxed/diamond_pushup": {
+   "reps": 171,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0,
+    0.022
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0,
+    0.022
+   ]
+  },
+  "fit3d/relaxed/barbell_row": {
+   "reps": 155,
+   "any_delivered": 3,
+   "any_judged": 8,
+   "any_delivered_rate": 0.019,
+   "any_delivered_ci": [
+    0.007,
+    0.055
+   ],
+   "any_judged_rate": 0.052,
+   "any_judged_ci": [
+    0.026,
+    0.099
+   ]
+  },
+  "fit3d/relaxed/barbell_dead_row": {
+   "reps": 151,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0,
+    0.025
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0,
+    0.025
+   ]
+  },
+  "fit3d/relaxed/deadlift": {
+   "reps": 154,
+   "any_delivered": 0,
+   "any_judged": 0,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0.0,
+    0.024
+   ],
+   "any_judged_rate": 0.0,
+   "any_judged_ci": [
+    0.0,
+    0.024
+   ]
+  },
+  "ex3d/relaxed/squat": {
+   "reps": 120,
+   "any_delivered": 3,
+   "any_judged": 20,
+   "any_delivered_rate": 0.025,
+   "any_delivered_ci": [
+    0.009,
+    0.071
+   ],
+   "any_judged_rate": 0.167,
+   "any_judged_ci": [
+    0.111,
+    0.243
+   ]
+  },
+  "ex3d/relaxed/pushup": {
+   "reps": 149,
+   "any_delivered": 0,
+   "any_judged": 10,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0,
+    0.025
+   ],
+   "any_judged_rate": 0.067,
+   "any_judged_ci": [
+    0.037,
+    0.119
+   ]
+  },
+  "ex3d/relaxed/row": {
+   "reps": 108,
+   "any_delivered": 0,
+   "any_judged": 22,
+   "any_delivered_rate": 0.0,
+   "any_delivered_ci": [
+    0.0,
+    0.034
+   ],
+   "any_judged_rate": 0.204,
+   "any_judged_ci": [
+    0.139,
+    0.289
+   ]
+  }
+ },
+ "E_rules_ex3d": {
+  "ex3d/P_strict/squat/squat_hips_first": {
+   "assessed": 65,
+   "fired": 6,
+   "reps": 120,
+   "rate": 0.092
+  },
+  "ex3d/P_strict/squat/squat_knee_valgus": {
+   "assessed": 55,
+   "fired": 4,
+   "reps": 120,
+   "rate": 0.073
+  },
+  "ex3d/P_strict/squat/squat_shallow": {
+   "assessed": 44,
+   "fired": 0,
+   "reps": 120,
+   "rate": 0.0
+  },
+  "ex3d/P_strict/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 120,
+   "rate": null
+  },
+  "ex3d/P_strict/squat/squat_no_lockout": {
+   "assessed": 65,
+   "fired": 18,
+   "reps": 120,
+   "rate": 0.277
+  },
+  "ex3d/P_strict/squat/squat_lean_drift": {
+   "assessed": 31,
+   "fired": 0,
+   "reps": 120,
+   "rate": 0.0
+  },
+  "ex3d/P_strict/squat/squat_depth_fade": {
+   "assessed": 31,
+   "fired": 0,
+   "reps": 120,
+   "rate": 0.0
+  },
+  "ex3d/P_strict/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 120,
+   "rate": null
+  },
+  "ex3d/P_strict/pushup/pushup_hip_sag": {
+   "assessed": 100,
+   "fired": 28,
+   "reps": 149,
+   "rate": 0.28
+  },
+  "ex3d/P_strict/pushup/pushup_hip_pike": {
+   "assessed": 100,
+   "fired": 37,
+   "reps": 149,
+   "rate": 0.37
+  },
+  "ex3d/P_strict/pushup/pushup_shallow": {
+   "assessed": 70,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_strict/pushup/pushup_no_lockout": {
+   "assessed": 100,
+   "fired": 10,
+   "reps": 149,
+   "rate": 0.1
+  },
+  "ex3d/P_strict/pushup/pushup_head_drop": {
+   "assessed": 100,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_strict/pushup/pushup_head_up": {
+   "assessed": 100,
+   "fired": 9,
+   "reps": 149,
+   "rate": 0.09
+  },
+  "ex3d/P_strict/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 149,
+   "rate": null
+  },
+  "ex3d/P_strict/pushup/pushup_depth_fade": {
+   "assessed": 50,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_strict/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 149,
+   "rate": null
+  },
+  "ex3d/P_strict/row/row_torso_swing": {
+   "assessed": 83,
+   "fired": 26,
+   "reps": 108,
+   "rate": 0.313
+  },
+  "ex3d/P_strict/row/row_standing_up": {
+   "assessed": 59,
+   "fired": 0,
+   "reps": 108,
+   "rate": 0.0
+  },
+  "ex3d/P_strict/row/row_short_pull": {
+   "assessed": 59,
+   "fired": 0,
+   "reps": 108,
+   "rate": 0.0
+  },
+  "ex3d/P_strict/row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 108,
+   "rate": null
+  },
+  "ex3d/P_strict/row/row_head_up": {
+   "assessed": 83,
+   "fired": 0,
+   "reps": 108,
+   "rate": 0.0
+  },
+  "ex3d/P_strict/row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 108,
+   "rate": null
+  },
+  "ex3d/P_standard/squat/squat_hips_first": {
+   "assessed": 65,
+   "fired": 3,
+   "reps": 120,
+   "rate": 0.046
+  },
+  "ex3d/P_standard/squat/squat_knee_valgus": {
+   "assessed": 55,
+   "fired": 25,
+   "reps": 120,
+   "rate": 0.455
+  },
+  "ex3d/P_standard/squat/squat_shallow": {
+   "assessed": 44,
+   "fired": 0,
+   "reps": 120,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 120,
+   "rate": null
+  },
+  "ex3d/P_standard/squat/squat_no_lockout": {
+   "assessed": 65,
+   "fired": 18,
+   "reps": 120,
+   "rate": 0.277
+  },
+  "ex3d/P_standard/squat/squat_lean_drift": {
+   "assessed": 31,
+   "fired": 0,
+   "reps": 120,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/squat/squat_depth_fade": {
+   "assessed": 31,
+   "fired": 0,
+   "reps": 120,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 120,
+   "rate": null
+  },
+  "ex3d/P_standard/pushup/pushup_hip_sag": {
+   "assessed": 100,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/pushup/pushup_hip_pike": {
+   "assessed": 100,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/pushup/pushup_shallow": {
+   "assessed": 70,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/pushup/pushup_no_lockout": {
+   "assessed": 100,
+   "fired": 10,
+   "reps": 149,
+   "rate": 0.1
+  },
+  "ex3d/P_standard/pushup/pushup_head_drop": {
+   "assessed": 100,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/pushup/pushup_head_up": {
+   "assessed": 100,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 149,
+   "rate": null
+  },
+  "ex3d/P_standard/pushup/pushup_depth_fade": {
+   "assessed": 50,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 149,
+   "rate": null
+  },
+  "ex3d/P_standard/row/row_torso_swing": {
+   "assessed": 83,
+   "fired": 0,
+   "reps": 108,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/row/row_standing_up": {
+   "assessed": 59,
+   "fired": 0,
+   "reps": 108,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/row/row_short_pull": {
+   "assessed": 59,
+   "fired": 0,
+   "reps": 108,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 108,
+   "rate": null
+  },
+  "ex3d/P_standard/row/row_head_up": {
+   "assessed": 83,
+   "fired": 0,
+   "reps": 108,
+   "rate": 0.0
+  },
+  "ex3d/P_standard/row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 108,
+   "rate": null
+  },
+  "ex3d/P_relaxed/squat/squat_hips_first": {
+   "assessed": 65,
+   "fired": 3,
+   "reps": 120,
+   "rate": 0.046
+  },
+  "ex3d/P_relaxed/squat/squat_knee_valgus": {
+   "assessed": 55,
+   "fired": 0,
+   "reps": 120,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/squat/squat_shallow": {
+   "assessed": 44,
+   "fired": 0,
+   "reps": 120,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/squat/squat_heel_rise": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 120,
+   "rate": null
+  },
+  "ex3d/P_relaxed/squat/squat_no_lockout": {
+   "assessed": 65,
+   "fired": 18,
+   "reps": 120,
+   "rate": 0.277
+  },
+  "ex3d/P_relaxed/squat/squat_lean_drift": {
+   "assessed": 31,
+   "fired": 0,
+   "reps": 120,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/squat/squat_depth_fade": {
+   "assessed": 31,
+   "fired": 0,
+   "reps": 120,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/squat/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 120,
+   "rate": null
+  },
+  "ex3d/P_relaxed/pushup/pushup_hip_sag": {
+   "assessed": 100,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/pushup/pushup_hip_pike": {
+   "assessed": 100,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/pushup/pushup_shallow": {
+   "assessed": 70,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/pushup/pushup_no_lockout": {
+   "assessed": 100,
+   "fired": 10,
+   "reps": 149,
+   "rate": 0.1
+  },
+  "ex3d/P_relaxed/pushup/pushup_head_drop": {
+   "assessed": 100,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/pushup/pushup_head_up": {
+   "assessed": 100,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/pushup/pushup_hand_position": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 149,
+   "rate": null
+  },
+  "ex3d/P_relaxed/pushup/pushup_depth_fade": {
+   "assessed": 50,
+   "fired": 0,
+   "reps": 149,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/pushup/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 149,
+   "rate": null
+  },
+  "ex3d/P_relaxed/row/row_torso_swing": {
+   "assessed": 83,
+   "fired": 0,
+   "reps": 108,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/row/row_standing_up": {
+   "assessed": 59,
+   "fired": 17,
+   "reps": 108,
+   "rate": 0.288
+  },
+  "ex3d/P_relaxed/row/row_short_pull": {
+   "assessed": 59,
+   "fired": 6,
+   "reps": 108,
+   "rate": 0.102
+  },
+  "ex3d/P_relaxed/row/row_shrug": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 108,
+   "rate": null
+  },
+  "ex3d/P_relaxed/row/row_head_up": {
+   "assessed": 83,
+   "fired": 0,
+   "reps": 108,
+   "rate": 0.0
+  },
+  "ex3d/P_relaxed/row/setup_side_view": {
+   "assessed": 0,
+   "fired": 0,
+   "reps": 108,
+   "rate": null
+  }
+ },
+ "D": {
+  "row2_torso_hold->row_torso_swing": {
+   "bad_n": 42,
+   "bad_fire": 0,
+   "good_n": 42,
+   "good_fire": 0,
+   "not_assessed": 25,
+   "hit_rate": 0.0,
+   "good_fire_rate": 0.0
+  },
+  "row2_torso_angle->row_standing_up": {
+   "bad_n": 59,
+   "bad_fire": 0,
+   "good_n": 0,
+   "good_fire": 0,
+   "not_assessed": 50,
+   "hit_rate": 0.0,
+   "good_fire_rate": null
+  },
+  "row2_pull_height->row_short_pull": {
+   "bad_n": 59,
+   "bad_fire": 0,
+   "good_n": 0,
+   "good_fire": 0,
+   "not_assessed": 50,
+   "hit_rate": 0.0,
+   "good_fire_rate": null
+  },
+  "row2_shrug->row_shrug": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 0,
+   "good_fire": 0,
+   "not_assessed": 109,
+   "hit_rate": null,
+   "good_fire_rate": null
+  },
+  "row2_head->row_head_up": {
+   "bad_n": 84,
+   "bad_fire": 0,
+   "good_n": 0,
+   "good_fire": 0,
+   "not_assessed": 25,
+   "hit_rate": 0.0,
+   "good_fire_rate": null
+  },
+  "pu2_hip_sag->pushup_hip_sag": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 100,
+   "good_fire": 0,
+   "not_assessed": 50,
+   "hit_rate": null,
+   "good_fire_rate": 0.0
+  },
+  "pu2_hip_pike->pushup_hip_pike": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 100,
+   "good_fire": 0,
+   "not_assessed": 50,
+   "hit_rate": null,
+   "good_fire_rate": 0.0
+  },
+  "pu2_depth->pushup_shallow": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 70,
+   "good_fire": 0,
+   "not_assessed": 80,
+   "hit_rate": null,
+   "good_fire_rate": 0.0
+  },
+  "pu2_lockout->pushup_no_lockout": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 100,
+   "good_fire": 9,
+   "not_assessed": 50,
+   "hit_rate": null,
+   "good_fire_rate": 0.09
+  },
+  "pu2_head_up->pushup_head_up": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 100,
+   "good_fire": 0,
+   "not_assessed": 50,
+   "hit_rate": null,
+   "good_fire_rate": 0.0
+  },
+  "pu2_head_drop->pushup_head_drop": {
+   "bad_n": 100,
+   "bad_fire": 0,
+   "good_n": 0,
+   "good_fire": 0,
+   "not_assessed": 50,
+   "hit_rate": 0.0,
+   "good_fire_rate": null
+  },
+  "pu2_hand->pushup_hand_position": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 0,
+   "good_fire": 0,
+   "not_assessed": 150,
+   "hit_rate": null,
+   "good_fire_rate": null
+  },
+  "sq2_depth->squat_shallow": {
+   "bad_n": 14,
+   "bad_fire": 0,
+   "good_n": 30,
+   "good_fire": 0,
+   "not_assessed": 76,
+   "hit_rate": 0.0,
+   "good_fire_rate": 0.0
+  },
+  "sq2_valgus->squat_knee_valgus": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 55,
+   "good_fire": 25,
+   "not_assessed": 65,
+   "hit_rate": null,
+   "good_fire_rate": 0.455
+  },
+  "sq2_weight_forward->squat_heel_rise": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 0,
+   "good_fire": 0,
+   "not_assessed": 120,
+   "hit_rate": null,
+   "good_fire_rate": null
+  },
+  "sq2_torso_lean->squat_lean_drift": {
+   "bad_n": 26,
+   "bad_fire": 0,
+   "good_n": 5,
+   "good_fire": 0,
+   "not_assessed": 89,
+   "hit_rate": 0.0,
+   "good_fire_rate": 0.0
+  },
+  "sq2_hips_first->squat_hips_first": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 65,
+   "good_fire": 3,
+   "not_assessed": 55,
+   "hit_rate": null,
+   "good_fire_rate": 0.046
+  },
+  "sq2_lockout->squat_no_lockout": {
+   "bad_n": 0,
+   "bad_fire": 0,
+   "good_n": 65,
+   "good_fire": 18,
+   "not_assessed": 55,
+   "hit_rate": null,
+   "good_fire_rate": 0.277
+  }
+ },
+ "D_matched_cam_reps": 379,
+ "ex3d_rep_count": {
+  "strict": {
+   "squat": 120,
+   "pushup": 149,
+   "row": 108
+  },
+  "standard": {
+   "squat": 120,
+   "pushup": 149,
+   "row": 108
+  },
+  "relaxed": {
+   "squat": 120,
+   "pushup": 149,
+   "row": 108
+  },
+  "video": {
+   "squat": 120,
+   "pushup": 149,
+   "row": 108
+  }
+ },
+ "C": {
+  "pushup_head_drop": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "head_dev_change_max",
+     "metric_median": 0.038,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 10.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "head_dev_change_max",
+     "metric_median": 0.038,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 20.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "head_dev_change_max",
+     "metric_median": 0.062,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 30.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 1,
+     "rate": 0.025,
+     "metric": "head_dev_change_max",
+     "metric_median": 0.104,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 45.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 1,
+     "rate": 0.025,
+     "metric": "head_dev_change_max",
+     "metric_median": 0.145,
+     "clips_count_changed": 0
+    }
+   ],
+   "min_mag_50pct": null
+  },
+  "pushup_head_up": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 6,
+     "rate": 0.15,
+     "metric": "head_dev_change_min",
+     "metric_median": -0.039,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 10.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 7,
+     "rate": 0.175,
+     "metric": "head_dev_change_min",
+     "metric_median": -0.057,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 20.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 12,
+     "rate": 0.3,
+     "metric": "head_dev_change_min",
+     "metric_median": -0.066,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 30.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 15,
+     "rate": 0.375,
+     "metric": "head_dev_change_min",
+     "metric_median": -0.084,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 45.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 20,
+     "rate": 0.5,
+     "metric": "head_dev_change_min",
+     "metric_median": -0.12,
+     "clips_count_changed": 0
+    }
+   ],
+   "min_mag_50pct": 45.0
+  },
+  "pushup_hip_pike": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 12,
+     "rate": 0.3,
+     "metric": "hip_dev_min",
+     "metric_median": -0.022,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.02,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 12,
+     "rate": 0.3,
+     "metric": "hip_dev_min",
+     "metric_median": -0.034,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.04,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 12,
+     "rate": 0.3,
+     "metric": "hip_dev_min",
+     "metric_median": -0.051,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.06,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 12,
+     "rate": 0.3,
+     "metric": "hip_dev_min",
+     "metric_median": -0.071,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.08,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 24,
+     "rate": 0.6,
+     "metric": "hip_dev_min",
+     "metric_median": -0.086,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.12,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 38,
+     "rate": 0.95,
+     "metric": "hip_dev_min",
+     "metric_median": -0.122,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.16,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 40,
+     "rate": 1.0,
+     "metric": "hip_dev_min",
+     "metric_median": -0.155,
+     "clips_count_changed": 1
+    }
+   ],
+   "min_mag_50pct": 0.08
+  },
+  "pushup_hip_sag": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "hip_dev_max",
+     "metric_median": 0.013,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.02,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "hip_dev_max",
+     "metric_median": 0.027,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.04,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "hip_dev_max",
+     "metric_median": 0.046,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.06,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "hip_dev_max",
+     "metric_median": 0.066,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.08,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "hip_dev_max",
+     "metric_median": 0.084,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.12,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 10,
+     "rate": 0.25,
+     "metric": "hip_dev_max",
+     "metric_median": 0.121,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.16,
+     "target_reps": 40,
+     "unmatched": 2,
+     "detected": 31,
+     "rate": 0.816,
+     "metric": "hip_dev_max",
+     "metric_median": 0.163,
+     "clips_count_changed": 1
+    }
+   ],
+   "min_mag_50pct": 0.16
+  },
+  "pushup_no_lockout": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 12,
+     "rate": 0.75,
+     "metric": "elbow_max",
+     "metric_median": 147.729,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.1,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 11,
+     "rate": 0.688,
+     "metric": "elbow_max",
+     "metric_median": 150.899,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.2,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 12,
+     "rate": 0.75,
+     "metric": "elbow_max",
+     "metric_median": 149.099,
+     "clips_count_changed": 2
+    },
+    {
+     "mag": 0.3,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 13,
+     "rate": 0.812,
+     "metric": "elbow_max",
+     "metric_median": 146.791,
+     "clips_count_changed": 3
+    },
+    {
+     "mag": 0.4,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 10,
+     "rate": 0.625,
+     "metric": "elbow_max",
+     "metric_median": 146.025,
+     "clips_count_changed": 6
+    },
+    {
+     "mag": 0.5,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 14,
+     "rate": 0.875,
+     "metric": "elbow_max",
+     "metric_median": 142.26,
+     "clips_count_changed": 7
+    }
+   ],
+   "min_mag_50pct": 0.1
+  },
+  "pushup_shallow": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 1,
+     "rate": 0.062,
+     "metric": "elbow_min",
+     "metric_median": 84.12,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.1,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 2,
+     "rate": 0.125,
+     "metric": "elbow_min",
+     "metric_median": 90.606,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.2,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 3,
+     "rate": 0.188,
+     "metric": "elbow_min",
+     "metric_median": 97.545,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.3,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 12,
+     "rate": 0.75,
+     "metric": "elbow_min",
+     "metric_median": 104.538,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.4,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 12,
+     "rate": 0.75,
+     "metric": "elbow_min",
+     "metric_median": 105.613,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.5,
+     "target_reps": 16,
+     "unmatched": 1,
+     "detected": 11,
+     "rate": 0.733,
+     "metric": "elbow_min",
+     "metric_median": 108.216,
+     "clips_count_changed": 2
+    },
+    {
+     "mag": 0.6,
+     "target_reps": 16,
+     "unmatched": 2,
+     "detected": 10,
+     "rate": 0.714,
+     "metric": "elbow_min",
+     "metric_median": 112.851,
+     "clips_count_changed": 2
+    }
+   ],
+   "min_mag_50pct": 0.3
+  },
+  "row_head_up": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 1,
+     "rate": 0.024,
+     "metric": "head_dev_change_min",
+     "metric_median": -0.023,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 10.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 1,
+     "rate": 0.024,
+     "metric": "head_dev_change_min",
+     "metric_median": -0.032,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 20.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 2,
+     "rate": 0.049,
+     "metric": "head_dev_change_min",
+     "metric_median": -0.052,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 30.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 4,
+     "rate": 0.098,
+     "metric": "head_dev_change_min",
+     "metric_median": -0.081,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 45.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 13,
+     "rate": 0.317,
+     "metric": "head_dev_change_min",
+     "metric_median": -0.113,
+     "clips_count_changed": 0
+    }
+   ],
+   "min_mag_50pct": null
+  },
+  "row_short_pull": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 18,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "elbow_behind_max",
+     "metric_median": 0.24,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.2,
+     "target_reps": 18,
+     "unmatched": 0,
+     "detected": 10,
+     "rate": 0.556,
+     "metric": "elbow_behind_max",
+     "metric_median": 0.143,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.4,
+     "target_reps": 18,
+     "unmatched": 2,
+     "detected": 14,
+     "rate": 0.875,
+     "metric": "elbow_behind_max",
+     "metric_median": 0.011,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.6,
+     "target_reps": 18,
+     "unmatched": 4,
+     "detected": 12,
+     "rate": 0.857,
+     "metric": "elbow_behind_max",
+     "metric_median": -0.014,
+     "clips_count_changed": 3
+    },
+    {
+     "mag": 0.8,
+     "target_reps": 18,
+     "unmatched": 7,
+     "detected": 10,
+     "rate": 0.909,
+     "metric": "elbow_behind_max",
+     "metric_median": -0.069,
+     "clips_count_changed": 4
+    }
+   ],
+   "min_mag_50pct": 0.2
+  },
+  "row_standing_up": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 18,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "torso_mean",
+     "metric_median": 41.877,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 5.0,
+     "target_reps": 18,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "torso_mean",
+     "metric_median": 36.854,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 10.0,
+     "target_reps": 18,
+     "unmatched": 0,
+     "detected": 7,
+     "rate": 0.389,
+     "metric": "torso_mean",
+     "metric_median": 31.83,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 15.0,
+     "target_reps": 18,
+     "unmatched": 0,
+     "detected": 10,
+     "rate": 0.556,
+     "metric": "torso_mean",
+     "metric_median": 26.805,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 20.0,
+     "target_reps": 18,
+     "unmatched": 0,
+     "detected": 15,
+     "rate": 0.833,
+     "metric": "torso_mean",
+     "metric_median": 21.78,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 30.0,
+     "target_reps": 18,
+     "unmatched": 2,
+     "detected": 15,
+     "rate": 0.938,
+     "metric": "torso_mean",
+     "metric_median": 13.095,
+     "clips_count_changed": 1
+    }
+   ],
+   "min_mag_50pct": 15.0
+  },
+  "row_torso_swing": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 1,
+     "rate": 0.024,
+     "metric": "torso_range",
+     "metric_median": 4.727,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 5.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 4,
+     "rate": 0.098,
+     "metric": "torso_range",
+     "metric_median": 6.446,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 10.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 4,
+     "rate": 0.098,
+     "metric": "torso_range",
+     "metric_median": 10.525,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 15.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 5,
+     "rate": 0.122,
+     "metric": "torso_range",
+     "metric_median": 14.911,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 20.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 5,
+     "rate": 0.122,
+     "metric": "torso_range",
+     "metric_median": 19.048,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 30.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 7,
+     "rate": 0.171,
+     "metric": "torso_range",
+     "metric_median": 27.911,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 40.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 16,
+     "rate": 0.39,
+     "metric": "torso_range",
+     "metric_median": 36.262,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 50.0,
+     "target_reps": 42,
+     "unmatched": 1,
+     "detected": 34,
+     "rate": 0.829,
+     "metric": "torso_range",
+     "metric_median": 45.011,
+     "clips_count_changed": 0
+    }
+   ],
+   "min_mag_50pct": 50.0
+  },
+  "squat_hips_first": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "hips_first_torso_rise",
+     "metric_median": 0,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 5.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "hips_first_torso_rise",
+     "metric_median": 0.803,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 10.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "hips_first_torso_rise",
+     "metric_median": 2.447,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 15.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 6,
+     "rate": 0.15,
+     "metric": "hips_first_torso_rise",
+     "metric_median": 4.641,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 20.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 16,
+     "rate": 0.4,
+     "metric": "hips_first_torso_rise",
+     "metric_median": 6.844,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 30.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 29,
+     "rate": 0.725,
+     "metric": "hips_first_torso_rise",
+     "metric_median": 10.872,
+     "clips_count_changed": 0
+    }
+   ],
+   "min_mag_50pct": 30.0
+  },
+  "squat_knee_valgus": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 19,
+     "rate": 0.475,
+     "metric": "knee_ankle_gap_ratio_min",
+     "metric_median": 1.003,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.1,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 26,
+     "rate": 0.65,
+     "metric": "knee_ankle_gap_ratio_min",
+     "metric_median": 0.976,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.2,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 29,
+     "rate": 0.725,
+     "metric": "knee_ankle_gap_ratio_min",
+     "metric_median": 0.933,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.3,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 30,
+     "rate": 0.75,
+     "metric": "knee_ankle_gap_ratio_min",
+     "metric_median": 0.867,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.4,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 33,
+     "rate": 0.825,
+     "metric": "knee_ankle_gap_ratio_min",
+     "metric_median": 0.771,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.5,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 40,
+     "rate": 1.0,
+     "metric": "knee_ankle_gap_ratio_min",
+     "metric_median": 0.649,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.6,
+     "target_reps": 40,
+     "unmatched": 0,
+     "detected": 40,
+     "rate": 1.0,
+     "metric": "knee_ankle_gap_ratio_min",
+     "metric_median": 0.531,
+     "clips_count_changed": 0
+    }
+   ],
+   "min_mag_50pct": 0.1
+  },
+  "squat_no_lockout": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 6,
+     "rate": 0.375,
+     "metric": "knee_max",
+     "metric_median": 131.544,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.1,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 7,
+     "rate": 0.438,
+     "metric": "knee_max",
+     "metric_median": 129.734,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.2,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 12,
+     "rate": 0.75,
+     "metric": "knee_max",
+     "metric_median": 128.784,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.3,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 9,
+     "rate": 0.562,
+     "metric": "knee_max",
+     "metric_median": 134.786,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.4,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 9,
+     "rate": 0.562,
+     "metric": "knee_max",
+     "metric_median": 135.358,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.5,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 8,
+     "rate": 0.5,
+     "metric": "knee_max",
+     "metric_median": 128.497,
+     "clips_count_changed": 1
+    }
+   ],
+   "min_mag_50pct": 0.2
+  },
+  "squat_shallow": {
+   "rows": [
+    {
+     "mag": 0.0,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "knee_min",
+     "metric_median": 63.479,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.1,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 0,
+     "rate": 0.0,
+     "metric": "knee_min",
+     "metric_median": 71.934,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.2,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 2,
+     "rate": 0.125,
+     "metric": "knee_min",
+     "metric_median": 81.013,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.3,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 11,
+     "rate": 0.688,
+     "metric": "knee_min",
+     "metric_median": 90.406,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.4,
+     "target_reps": 16,
+     "unmatched": 0,
+     "detected": 14,
+     "rate": 0.875,
+     "metric": "knee_min",
+     "metric_median": 99.772,
+     "clips_count_changed": 0
+    },
+    {
+     "mag": 0.5,
+     "target_reps": 16,
+     "unmatched": 2,
+     "detected": 14,
+     "rate": 1.0,
+     "metric": "knee_min",
+     "metric_median": 109.166,
+     "clips_count_changed": 1
+    },
+    {
+     "mag": 0.6,
+     "target_reps": 16,
+     "unmatched": 2,
+     "detected": 14,
+     "rate": 1.0,
+     "metric": "knee_min",
+     "metric_median": 115.57,
+     "clips_count_changed": 1
+    }
+   ],
+   "min_mag_50pct": 0.3
+  }
+ }
+}
