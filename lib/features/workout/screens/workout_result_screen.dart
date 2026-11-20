@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gal/gal.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
@@ -772,10 +773,17 @@ class _ReplaySectionState extends State<_ReplaySection> {
   VideoPlayerController? _controller;
   bool _savingVideo = false;
 
+  /// iOS는 실행마다 앱 컨테이너 경로가 바뀔 수 있어서, 저장된 절대 경로가 없으면
+  /// 지금 Documents 아래 같은 파일 이름으로 다시 찾는다.
+  String? _docsDir;
+
   @override
   void initState() {
     super.initState();
     _index = _defaultIndex();
+    getApplicationDocumentsDirectory().then((dir) {
+      if (mounted) setState(() => _docsDir = dir.path);
+    }).catchError((_) {});
   }
 
   int _defaultIndex() {
@@ -798,6 +806,11 @@ class _ReplaySectionState extends State<_ReplaySection> {
     if (path != null) {
       try {
         if (File(path).existsSync()) return Uri.file(path);
+        final docs = _docsDir;
+        if (docs != null) {
+          final moved = '$docs/workout_videos/${path.split('/').last}';
+          if (File(moved).existsSync()) return Uri.file(moved);
+        }
       } on FileSystemException {
         // Missing local media can still have an explicitly recorded remote URL.
       }
@@ -969,6 +982,24 @@ class _ReplaySectionState extends State<_ReplaySection> {
             ],
           ),
           const SizedBox(height: 16),
+          if (_controller?.value.isInitialized == true) ...[
+            Center(
+              child: GestureDetector(
+                onTap: _togglePlay,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 420),
+                    child: AspectRatio(
+                      aspectRatio: _controller!.value.aspectRatio,
+                      child: VideoPlayer(_controller!),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
           Row(
             children: [
               _ReplayArrowButton(
