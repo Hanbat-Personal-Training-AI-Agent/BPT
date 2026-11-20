@@ -95,12 +95,36 @@ def main(tune_path, out):
                 kap[f'{ex}/{key}/{label}'] = {'n': tp + fp + fn + tn, 'app_fire': tp + fp, 'mocap_fire': tp + fn,
                                               'kappa': None if k is None else round(k, 3)}
     res['kappa_vs_mocap'] = kap
+    # Post-hoc (added after the test run, not a prereg success criterion): the app gate judged no held-out Fit3D
+    # squat/pushup rep, so the rows above cannot show correct-set false alarms there. Gate-free M / HM runs on the
+    # held-out split, standard t vs tuned t: false alarm (all main-motion reps), detection (all Ex3D reps), kappa vs mocap.
+    M = fit3d_runs(f'{RT}/fit3d/M', test_f); HM = fit3d_runs(f'{RT}/fit3d/HM', test_f)
+    EM = {k: v for k, v in ex3d_runs(f'{RT}/ex3d/M').items() if k[0] not in TUNE_SETS}
+    tv = {k: v['t'] for k, v in tune['rules'].items()}; ph = {}
+    for ex, keys in KEYS.items():
+        fq = [(quantities(M[n]['reps']), quantities(HM[n]['reps']) if n in HM and len(HM[n]['reps']) == len(M[n]['reps']) else None)
+              for n in M if MAIN.get(idx[n]['exercise']) == ex]
+        eq = [q for k, v in EM.items() if ex_of_set(k[0]) == ex for q in quantities(v['reps'])]
+        for key in keys:
+            for label, t in (('standard', STANDARD[key]), ('tuned', tv[key])):
+                fa = [fires(q.get(key), t) for qs, _ in fq for q in qs]
+                pairs = [(fires(a.get(key), t), fires(b.get(key), t)) for qs, hs in fq if hs for a, b in zip(qs, hs)
+                         if a.get(key) is not None and b.get(key) is not None]
+                de = [fires(q.get(key), t) for q in eq]
+                tp = sum(a and b for a, b in pairs); fp = sum(a and not b for a, b in pairs)
+                fn = sum(b and not a for a, b in pairs); tn = len(pairs) - tp - fp - fn
+                k = kappa(tp, fp, fn, tn)
+                ph[f'{ex}/{key}/{label}'] = {'t': t, 'fa': f'{sum(fa)}/{len(fa)}', 'fa_rate': round(sum(fa) / len(fa), 3) if fa else None,
+                                             'det': f'{sum(de)}/{len(de)}', 'det_rate': round(sum(de) / len(de), 3) if de else None,
+                                             'kappa_n': len(pairs), 'kappa': None if k is None else round(k, 3)}
+    res['posthoc_gatefree'] = ph
     json.dump(res, open(out, 'w'), indent=1)
     for k, v in per.items():
         print(k, {x: v[x] for x in ('delivered', 'fa', 'fa_n', 'fa_rate', 'det', 'det_n', 'det_rate', 'variant_rate') if x in v},
               v.get('det_by_cam', ''), v.get('clip_fa', ''), v.get('clip_det', ''))
     print(res['rep_count'])
     for k, v in kap.items(): print(k, v)
+    for k, v in ph.items(): print('posthoc', k, v)
 
 
 if __name__ == '__main__':

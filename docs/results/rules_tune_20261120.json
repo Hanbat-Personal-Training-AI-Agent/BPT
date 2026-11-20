@@ -1,0 +1,1991 @@
+{
+ "fit3d_test_clips": {
+  "standard": 80,
+  "strict": 80,
+  "tuned": 80
+ },
+ "ex3d_test_clips": {
+  "standard": 21,
+  "strict": 21,
+  "tuned": 21
+ },
+ "per_rule": {
+  "squat/squat_hips_first/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 3,
+   "det_n": 60,
+   "det_rate": 0.05,
+   "det_ci": [
+    0.017,
+    0.137
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 35,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/squat_knee_valgus/standard": {
+   "delivered": false,
+   "fa": 52,
+   "fa_n": 92,
+   "fa_rate": 0.565,
+   "fa_ci": [
+    0.463,
+    0.662
+   ],
+   "det": 15,
+   "det_n": 60,
+   "det_rate": 0.25,
+   "det_ci": [
+    0.158,
+    0.372
+   ],
+   "assessed_fit3d": 92,
+   "assessed_ex3d": 25,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/squat_shallow/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 23,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/squat_no_lockout/standard": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 9,
+   "det_n": 60,
+   "det_rate": 0.15,
+   "det_ci": [
+    0.081,
+    0.261
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 35,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/squat_lean_drift/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 16,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/squat_depth_fade/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 16,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/_any/standard": {
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 3,
+   "det_n": 60,
+   "det_rate": 0.05,
+   "det_ci": [
+    0.017,
+    0.137
+   ],
+   "clip_fa": "0/16",
+   "clip_det": "1/6",
+   "variant_fa": 0,
+   "variant_n": 0
+  },
+  "squat/squat_hips_first/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 5,
+   "det_n": 60,
+   "det_rate": 0.083,
+   "det_ci": [
+    0.036,
+    0.181
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 35,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/squat_knee_valgus/strict": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 4,
+   "det_n": 60,
+   "det_rate": 0.067,
+   "det_ci": [
+    0.026,
+    0.159
+   ],
+   "assessed_fit3d": 92,
+   "assessed_ex3d": 25,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/squat_shallow/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 23,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/squat_no_lockout/strict": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 9,
+   "det_n": 60,
+   "det_rate": 0.15,
+   "det_ci": [
+    0.081,
+    0.261
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 35,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/squat_lean_drift/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 16,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/squat_depth_fade/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 16,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null
+  },
+  "squat/_any/strict": {
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 5,
+   "det_n": 60,
+   "det_rate": 0.083,
+   "det_ci": [
+    0.036,
+    0.181
+   ],
+   "clip_fa": "0/16",
+   "clip_det": "1/6",
+   "variant_fa": 0,
+   "variant_n": 0
+  },
+  "squat/squat_hips_first/tuned": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 4,
+   "det_n": 60,
+   "det_rate": 0.067,
+   "det_ci": [
+    0.026,
+    0.159
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 35,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null,
+   "det_by_cam": {
+    "cam1": "0/20",
+    "cam2": "4/20",
+    "cam3": "0/20"
+   }
+  },
+  "squat/squat_knee_valgus/tuned": {
+   "delivered": false,
+   "fa": 6,
+   "fa_n": 92,
+   "fa_rate": 0.065,
+   "fa_ci": [
+    0.03,
+    0.135
+   ],
+   "det": 12,
+   "det_n": 60,
+   "det_rate": 0.2,
+   "det_ci": [
+    0.118,
+    0.318
+   ],
+   "assessed_fit3d": 92,
+   "assessed_ex3d": 25,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null,
+   "det_by_cam": {
+    "cam1": "0/20",
+    "cam2": "12/20",
+    "cam3": "0/20"
+   }
+  },
+  "squat/squat_shallow/tuned": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 23,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null,
+   "det_by_cam": {
+    "cam1": "0/20",
+    "cam2": "0/20",
+    "cam3": "0/20"
+   }
+  },
+  "squat/squat_no_lockout/tuned": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 35,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null,
+   "det_by_cam": {
+    "cam1": "0/20",
+    "cam2": "0/20",
+    "cam3": "0/20"
+   }
+  },
+  "squat/squat_lean_drift/tuned": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 16,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null,
+   "det_by_cam": {
+    "cam1": "0/20",
+    "cam2": "0/20",
+    "cam3": "0/20"
+   }
+  },
+  "squat/squat_depth_fade/tuned": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 16,
+   "variant_fa": 0,
+   "variant_n": 0,
+   "variant_rate": null,
+   "det_by_cam": {
+    "cam1": "0/20",
+    "cam2": "0/20",
+    "cam3": "0/20"
+   }
+  },
+  "squat/_any/tuned": {
+   "fa": 0,
+   "fa_n": 92,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.04
+   ],
+   "det": 0,
+   "det_n": 60,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.06
+   ],
+   "clip_fa": "0/16",
+   "clip_det": "0/6",
+   "variant_fa": 0,
+   "variant_n": 0
+  },
+  "pushup/pushup_hip_sag/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_hip_pike/standard": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_shallow/standard": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 42,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_no_lockout/standard": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 9,
+   "det_n": 89,
+   "det_rate": 0.101,
+   "det_ci": [
+    0.054,
+    0.181
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_head_drop/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_head_up/standard": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_depth_fade/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 30,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_hand_position/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 0,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/_any/standard": {
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "clip_fa": "0/16",
+   "clip_det": "0/9",
+   "variant_fa": 0,
+   "variant_n": 91
+  },
+  "pushup/pushup_hip_sag/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 20,
+   "det_n": 89,
+   "det_rate": 0.225,
+   "det_ci": [
+    0.15,
+    0.322
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_hip_pike/strict": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 17,
+   "det_n": 89,
+   "det_rate": 0.191,
+   "det_ci": [
+    0.123,
+    0.285
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_shallow/strict": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 42,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_no_lockout/strict": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 9,
+   "det_n": 89,
+   "det_rate": 0.101,
+   "det_ci": [
+    0.054,
+    0.181
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_head_drop/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_head_up/strict": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 5,
+   "det_n": 89,
+   "det_rate": 0.056,
+   "det_ci": [
+    0.024,
+    0.125
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_depth_fade/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 30,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/pushup_hand_position/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 0,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0
+  },
+  "pushup/_any/strict": {
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 20,
+   "det_n": 89,
+   "det_rate": 0.225,
+   "det_ci": [
+    0.15,
+    0.322
+   ],
+   "clip_fa": "0/16",
+   "clip_det": "3/9",
+   "variant_fa": 0,
+   "variant_n": 91
+  },
+  "pushup/pushup_hip_sag/tuned": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 60,
+   "det_n": 89,
+   "det_rate": 0.674,
+   "det_ci": [
+    0.571,
+    0.763
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "0/29",
+    "cam2": "30/30",
+    "cam3": "30/30"
+   }
+  },
+  "pushup/pushup_hip_pike/tuned": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "0/29",
+    "cam2": "0/30",
+    "cam3": "0/30"
+   }
+  },
+  "pushup/pushup_shallow/tuned": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 1,
+   "det_n": 89,
+   "det_rate": 0.011,
+   "det_ci": [
+    0.002,
+    0.061
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 42,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "0/29",
+    "cam2": "1/30",
+    "cam3": "0/30"
+   }
+  },
+  "pushup/pushup_no_lockout/tuned": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 5,
+   "det_n": 89,
+   "det_rate": 0.056,
+   "det_ci": [
+    0.024,
+    0.125
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "0/29",
+    "cam2": "0/30",
+    "cam3": "5/30"
+   }
+  },
+  "pushup/pushup_head_drop/tuned": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "0/29",
+    "cam2": "0/30",
+    "cam3": "0/30"
+   }
+  },
+  "pushup/pushup_head_up/tuned": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 60,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "0/29",
+    "cam2": "0/30",
+    "cam3": "0/30"
+   }
+  },
+  "pushup/pushup_depth_fade/tuned": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 30,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "0/29",
+    "cam2": "0/30",
+    "cam3": "0/30"
+   }
+  },
+  "pushup/pushup_hand_position/tuned": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 0,
+   "det_n": 89,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.041
+   ],
+   "assessed_fit3d": 0,
+   "assessed_ex3d": 0,
+   "variant_fa": 0,
+   "variant_n": 91,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "0/29",
+    "cam2": "0/30",
+    "cam3": "0/30"
+   }
+  },
+  "pushup/_any/tuned": {
+   "fa": 0,
+   "fa_n": 83,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0.0,
+    0.044
+   ],
+   "det": 60,
+   "det_n": 89,
+   "det_rate": 0.674,
+   "det_ci": [
+    0.571,
+    0.763
+   ],
+   "clip_fa": "0/16",
+   "clip_det": "6/9",
+   "variant_fa": 0,
+   "variant_n": 91
+  },
+  "row/row_torso_swing/standard": {
+   "delivered": true,
+   "fa": 3,
+   "fa_n": 72,
+   "fa_rate": 0.042,
+   "fa_ci": [
+    0.014,
+    0.115
+   ],
+   "det": 0,
+   "det_n": 49,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.073
+   ],
+   "assessed_fit3d": 23,
+   "assessed_ex3d": 39,
+   "variant_fa": 0,
+   "variant_n": 67,
+   "variant_rate": 0.0
+  },
+  "row/row_standing_up/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 72,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.051
+   ],
+   "det": 0,
+   "det_n": 49,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.073
+   ],
+   "assessed_fit3d": 11,
+   "assessed_ex3d": 27,
+   "variant_fa": 0,
+   "variant_n": 67,
+   "variant_rate": 0.0
+  },
+  "row/row_short_pull/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 72,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.051
+   ],
+   "det": 0,
+   "det_n": 49,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.073
+   ],
+   "assessed_fit3d": 11,
+   "assessed_ex3d": 27,
+   "variant_fa": 0,
+   "variant_n": 67,
+   "variant_rate": 0.0
+  },
+  "row/row_head_up/standard": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 72,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.051
+   ],
+   "det": 0,
+   "det_n": 49,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.073
+   ],
+   "assessed_fit3d": 16,
+   "assessed_ex3d": 39,
+   "variant_fa": 0,
+   "variant_n": 67,
+   "variant_rate": 0.0
+  },
+  "row/_any/standard": {
+   "fa": 3,
+   "fa_n": 72,
+   "fa_rate": 0.042,
+   "fa_ci": [
+    0.014,
+    0.115
+   ],
+   "det": 0,
+   "det_n": 49,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.073
+   ],
+   "clip_fa": "3/15",
+   "clip_det": "0/5",
+   "variant_fa": 0,
+   "variant_n": 67
+  },
+  "row/row_torso_swing/strict": {
+   "delivered": true,
+   "fa": 9,
+   "fa_n": 72,
+   "fa_rate": 0.125,
+   "fa_ci": [
+    0.067,
+    0.221
+   ],
+   "det": 23,
+   "det_n": 49,
+   "det_rate": 0.469,
+   "det_ci": [
+    0.337,
+    0.606
+   ],
+   "assessed_fit3d": 23,
+   "assessed_ex3d": 39,
+   "variant_fa": 4,
+   "variant_n": 67,
+   "variant_rate": 0.06
+  },
+  "row/row_standing_up/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 72,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.051
+   ],
+   "det": 0,
+   "det_n": 49,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.073
+   ],
+   "assessed_fit3d": 11,
+   "assessed_ex3d": 27,
+   "variant_fa": 0,
+   "variant_n": 67,
+   "variant_rate": 0.0
+  },
+  "row/row_short_pull/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 72,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.051
+   ],
+   "det": 0,
+   "det_n": 49,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.073
+   ],
+   "assessed_fit3d": 11,
+   "assessed_ex3d": 27,
+   "variant_fa": 0,
+   "variant_n": 67,
+   "variant_rate": 0.0
+  },
+  "row/row_head_up/strict": {
+   "delivered": true,
+   "fa": 0,
+   "fa_n": 72,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.051
+   ],
+   "det": 0,
+   "det_n": 49,
+   "det_rate": 0.0,
+   "det_ci": [
+    0,
+    0.073
+   ],
+   "assessed_fit3d": 16,
+   "assessed_ex3d": 39,
+   "variant_fa": 0,
+   "variant_n": 67,
+   "variant_rate": 0.0
+  },
+  "row/_any/strict": {
+   "fa": 9,
+   "fa_n": 72,
+   "fa_rate": 0.125,
+   "fa_ci": [
+    0.067,
+    0.221
+   ],
+   "det": 23,
+   "det_n": 49,
+   "det_rate": 0.469,
+   "det_ci": [
+    0.337,
+    0.606
+   ],
+   "clip_fa": "6/15",
+   "clip_det": "4/5",
+   "variant_fa": 4,
+   "variant_n": 67
+  },
+  "row/row_torso_swing/tuned": {
+   "delivered": false,
+   "fa": 6,
+   "fa_n": 72,
+   "fa_rate": 0.083,
+   "fa_ci": [
+    0.039,
+    0.17
+   ],
+   "det": 19,
+   "det_n": 49,
+   "det_rate": 0.388,
+   "det_ci": [
+    0.264,
+    0.528
+   ],
+   "assessed_fit3d": 23,
+   "assessed_ex3d": 39,
+   "variant_fa": 2,
+   "variant_n": 67,
+   "variant_rate": 0.03,
+   "det_by_cam": {
+    "cam1": "10/20",
+    "cam2": "9/19",
+    "cam3": "0/10"
+   }
+  },
+  "row/row_standing_up/tuned": {
+   "delivered": false,
+   "fa": 0,
+   "fa_n": 72,
+   "fa_rate": 0.0,
+   "fa_ci": [
+    0,
+    0.051
+   ],
+   "det": 1,
+   "det_n": 49,
+   "det_rate": 0.02,
+   "det_ci": [
+    0.004,
+    0.107
+   ],
+   "assessed_fit3d": 11,
+   "assessed_ex3d": 27,
+   "variant_fa": 0,
+   "variant_n": 67,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "1/20",
+    "cam2": "0/19",
+    "cam3": "0/10"
+   }
+  },
+  "row/row_short_pull/tuned": {
+   "delivered": true,
+   "fa": 5,
+   "fa_n": 72,
+   "fa_rate": 0.069,
+   "fa_ci": [
+    0.03,
+    0.152
+   ],
+   "det": 1,
+   "det_n": 49,
+   "det_rate": 0.02,
+   "det_ci": [
+    0.004,
+    0.107
+   ],
+   "assessed_fit3d": 11,
+   "assessed_ex3d": 27,
+   "variant_fa": 0,
+   "variant_n": 67,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "0/20",
+    "cam2": "1/19",
+    "cam3": "0/10"
+   }
+  },
+  "row/row_head_up/tuned": {
+   "delivered": false,
+   "fa": 4,
+   "fa_n": 72,
+   "fa_rate": 0.056,
+   "fa_ci": [
+    0.022,
+    0.134
+   ],
+   "det": 16,
+   "det_n": 49,
+   "det_rate": 0.327,
+   "det_ci": [
+    0.212,
+    0.466
+   ],
+   "assessed_fit3d": 16,
+   "assessed_ex3d": 39,
+   "variant_fa": 0,
+   "variant_n": 67,
+   "variant_rate": 0.0,
+   "det_by_cam": {
+    "cam1": "9/20",
+    "cam2": "7/19",
+    "cam3": "0/10"
+   }
+  },
+  "row/_any/tuned": {
+   "fa": 5,
+   "fa_n": 72,
+   "fa_rate": 0.069,
+   "fa_ci": [
+    0.03,
+    0.152
+   ],
+   "det": 1,
+   "det_n": 49,
+   "det_rate": 0.02,
+   "det_ci": [
+    0.004,
+    0.107
+   ],
+   "clip_fa": "4/15",
+   "clip_det": "1/5",
+   "variant_fa": 0,
+   "variant_n": 67
+  }
+ },
+ "rep_count": {
+  "test_clips_same_rep_ends": "101/101",
+  "all_clips_same_rep_ends": "199/199",
+  "diff": []
+ },
+ "kappa_vs_mocap": {
+  "squat/squat_hips_first/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "squat/squat_hips_first/standard_gate_forced": {
+   "n": 92,
+   "app_fire": 1,
+   "mocap_fire": 0,
+   "kappa": 0.0
+  },
+  "squat/squat_knee_valgus/tuned": {
+   "n": 92,
+   "app_fire": 6,
+   "mocap_fire": 0,
+   "kappa": 0.0
+  },
+  "squat/squat_knee_valgus/standard_gate_forced": {
+   "n": 92,
+   "app_fire": 52,
+   "mocap_fire": 35,
+   "kappa": 0.262
+  },
+  "squat/squat_shallow/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "squat/squat_shallow/standard_gate_forced": {
+   "n": 44,
+   "app_fire": 4,
+   "mocap_fire": 3,
+   "kappa": 0.845
+  },
+  "squat/squat_no_lockout/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "squat/squat_no_lockout/standard_gate_forced": {
+   "n": 92,
+   "app_fire": 35,
+   "mocap_fire": 30,
+   "kappa": 0.455
+  },
+  "squat/squat_lean_drift/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "squat/squat_lean_drift/standard_gate_forced": {
+   "n": 12,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "squat/squat_depth_fade/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "squat/squat_depth_fade/standard_gate_forced": {
+   "n": 12,
+   "app_fire": 1,
+   "mocap_fire": 1,
+   "kappa": 1.0
+  },
+  "pushup/pushup_hip_sag/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "pushup/pushup_hip_sag/standard_gate_forced": {
+   "n": 89,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "pushup/pushup_hip_pike/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "pushup/pushup_hip_pike/standard_gate_forced": {
+   "n": 89,
+   "app_fire": 69,
+   "mocap_fire": 24,
+   "kappa": 0.193
+  },
+  "pushup/pushup_shallow/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "pushup/pushup_shallow/standard_gate_forced": {
+   "n": 41,
+   "app_fire": 1,
+   "mocap_fire": 1,
+   "kappa": 1.0
+  },
+  "pushup/pushup_no_lockout/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "pushup/pushup_no_lockout/standard_gate_forced": {
+   "n": 89,
+   "app_fire": 44,
+   "mocap_fire": 43,
+   "kappa": 0.798
+  },
+  "pushup/pushup_head_drop/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "pushup/pushup_head_drop/standard_gate_forced": {
+   "n": 89,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "pushup/pushup_head_up/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "pushup/pushup_head_up/standard_gate_forced": {
+   "n": 89,
+   "app_fire": 12,
+   "mocap_fire": 3,
+   "kappa": 0.084
+  },
+  "pushup/pushup_depth_fade/tuned": {
+   "n": 0,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "pushup/pushup_depth_fade/standard_gate_forced": {
+   "n": 9,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  },
+  "row/row_torso_swing/tuned": {
+   "n": 23,
+   "app_fire": 6,
+   "mocap_fire": 6,
+   "kappa": 1.0
+  },
+  "row/row_torso_swing/standard_gate_forced": {
+   "n": 72,
+   "app_fire": 4,
+   "mocap_fire": 4,
+   "kappa": 1.0
+  },
+  "row/row_standing_up/tuned": {
+   "n": 11,
+   "app_fire": 0,
+   "mocap_fire": 1,
+   "kappa": 0.0
+  },
+  "row/row_standing_up/standard_gate_forced": {
+   "n": 30,
+   "app_fire": 1,
+   "mocap_fire": 1,
+   "kappa": 1.0
+  },
+  "row/row_short_pull/tuned": {
+   "n": 11,
+   "app_fire": 5,
+   "mocap_fire": 0,
+   "kappa": 0.0
+  },
+  "row/row_short_pull/standard_gate_forced": {
+   "n": 30,
+   "app_fire": 2,
+   "mocap_fire": 1,
+   "kappa": 0.651
+  },
+  "row/row_head_up/tuned": {
+   "n": 16,
+   "app_fire": 4,
+   "mocap_fire": 6,
+   "kappa": 0.429
+  },
+  "row/row_head_up/standard_gate_forced": {
+   "n": 65,
+   "app_fire": 0,
+   "mocap_fire": 0,
+   "kappa": null
+  }
+ },
+ "posthoc_gatefree": {
+  "squat/squat_hips_first/standard": {
+   "t": 8.0,
+   "fa": "1/92",
+   "fa_rate": 0.011,
+   "det": "9/60",
+   "det_rate": 0.15,
+   "kappa_n": 92,
+   "kappa": 0.0
+  },
+  "squat/squat_hips_first/tuned": {
+   "t": 5.0,
+   "fa": "3/92",
+   "fa_rate": 0.033,
+   "det": "16/60",
+   "det_rate": 0.267,
+   "kappa_n": 92,
+   "kappa": 0.0
+  },
+  "squat/squat_knee_valgus/standard": {
+   "t": -1.0,
+   "fa": "52/92",
+   "fa_rate": 0.565,
+   "det": "40/60",
+   "det_rate": 0.667,
+   "kappa_n": 92,
+   "kappa": 0.262
+  },
+  "squat/squat_knee_valgus/tuned": {
+   "t": -0.675,
+   "fa": "6/92",
+   "fa_rate": 0.065,
+   "det": "26/60",
+   "det_rate": 0.433,
+   "kappa_n": 92,
+   "kappa": 0.0
+  },
+  "squat/squat_shallow/standard": {
+   "t": 15.0,
+   "fa": "4/92",
+   "fa_rate": 0.043,
+   "det": "0/60",
+   "det_rate": 0.0,
+   "kappa_n": 44,
+   "kappa": 0.845
+  },
+  "squat/squat_shallow/tuned": {
+   "t": 60.5,
+   "fa": "0/92",
+   "fa_rate": 0.0,
+   "det": "0/60",
+   "det_rate": 0.0,
+   "kappa_n": 44,
+   "kappa": 0.0
+  },
+  "squat/squat_no_lockout/standard": {
+   "t": 10.0,
+   "fa": "17/92",
+   "fa_rate": 0.185,
+   "det": "0/60",
+   "det_rate": 0.0,
+   "kappa_n": 92,
+   "kappa": 0.047
+  },
+  "squat/squat_no_lockout/tuned": {
+   "t": 14.5,
+   "fa": "10/92",
+   "fa_rate": 0.109,
+   "det": "0/60",
+   "det_rate": 0.0,
+   "kappa_n": 92,
+   "kappa": 0.165
+  },
+  "squat/squat_lean_drift/standard": {
+   "t": 8.0,
+   "fa": "0/92",
+   "fa_rate": 0.0,
+   "det": "0/60",
+   "det_rate": 0.0,
+   "kappa_n": 12,
+   "kappa": null
+  },
+  "squat/squat_lean_drift/tuned": {
+   "t": 8.0,
+   "fa": "0/92",
+   "fa_rate": 0.0,
+   "det": "0/60",
+   "det_rate": 0.0,
+   "kappa_n": 12,
+   "kappa": null
+  },
+  "squat/squat_depth_fade/standard": {
+   "t": 10.0,
+   "fa": "1/92",
+   "fa_rate": 0.011,
+   "det": "0/60",
+   "det_rate": 0.0,
+   "kappa_n": 12,
+   "kappa": 1.0
+  },
+  "squat/squat_depth_fade/tuned": {
+   "t": 10.0,
+   "fa": "1/92",
+   "fa_rate": 0.011,
+   "det": "0/60",
+   "det_rate": 0.0,
+   "kappa_n": 12,
+   "kappa": 1.0
+  },
+  "pushup/pushup_hip_sag/standard": {
+   "t": 0.14,
+   "fa": "0/83",
+   "fa_rate": 0.0,
+   "det": "0/89",
+   "det_rate": 0.0,
+   "kappa_n": 83,
+   "kappa": null
+  },
+  "pushup/pushup_hip_sag/tuned": {
+   "t": 0.0,
+   "fa": "15/83",
+   "fa_rate": 0.181,
+   "det": "69/89",
+   "det_rate": 0.775,
+   "kappa_n": 83,
+   "kappa": 0.399
+  },
+  "pushup/pushup_hip_pike/standard": {
+   "t": 0.08,
+   "fa": "63/83",
+   "fa_rate": 0.759,
+   "det": "19/89",
+   "det_rate": 0.213,
+   "kappa_n": 83,
+   "kappa": 0.217
+  },
+  "pushup/pushup_hip_pike/tuned": {
+   "t": 0.56,
+   "fa": "7/83",
+   "fa_rate": 0.084,
+   "det": "0/89",
+   "det_rate": 0.0,
+   "kappa_n": 83,
+   "kappa": 0.0
+  },
+  "pushup/pushup_shallow/standard": {
+   "t": 15.0,
+   "fa": "0/83",
+   "fa_rate": 0.0,
+   "det": "0/89",
+   "det_rate": 0.0,
+   "kappa_n": 35,
+   "kappa": null
+  },
+  "pushup/pushup_shallow/tuned": {
+   "t": 5.0,
+   "fa": "8/83",
+   "fa_rate": 0.096,
+   "det": "1/89",
+   "det_rate": 0.011,
+   "kappa_n": 35,
+   "kappa": 1.0
+  },
+  "pushup/pushup_no_lockout/standard": {
+   "t": 10.0,
+   "fa": "28/83",
+   "fa_rate": 0.337,
+   "det": "11/89",
+   "det_rate": 0.124,
+   "kappa_n": 83,
+   "kappa": 0.433
+  },
+  "pushup/pushup_no_lockout/tuned": {
+   "t": 14.5,
+   "fa": "17/83",
+   "fa_rate": 0.205,
+   "det": "5/89",
+   "det_rate": 0.056,
+   "kappa_n": 83,
+   "kappa": 0.225
+  },
+  "pushup/pushup_head_drop/standard": {
+   "t": 0.376,
+   "fa": "0/83",
+   "fa_rate": 0.0,
+   "det": "25/89",
+   "det_rate": 0.281,
+   "kappa_n": 83,
+   "kappa": null
+  },
+  "pushup/pushup_head_drop/tuned": {
+   "t": 0.15,
+   "fa": "8/83",
+   "fa_rate": 0.096,
+   "det": "25/89",
+   "det_rate": 0.281,
+   "kappa_n": 83,
+   "kappa": 0.004
+  },
+  "pushup/pushup_head_up/standard": {
+   "t": 0.15,
+   "fa": "10/83",
+   "fa_rate": 0.12,
+   "det": "2/89",
+   "det_rate": 0.022,
+   "kappa_n": 83,
+   "kappa": 0.104
+  },
+  "pushup/pushup_head_up/tuned": {
+   "t": 0.205,
+   "fa": "1/83",
+   "fa_rate": 0.012,
+   "det": "2/89",
+   "det_rate": 0.022,
+   "kappa_n": 83,
+   "kappa": 0.0
+  },
+  "pushup/pushup_depth_fade/standard": {
+   "t": 15.0,
+   "fa": "0/83",
+   "fa_rate": 0.0,
+   "det": "0/89",
+   "det_rate": 0.0,
+   "kappa_n": 5,
+   "kappa": null
+  },
+  "pushup/pushup_depth_fade/tuned": {
+   "t": 15.0,
+   "fa": "0/83",
+   "fa_rate": 0.0,
+   "det": "0/89",
+   "det_rate": 0.0,
+   "kappa_n": 5,
+   "kappa": null
+  },
+  "row/row_torso_swing/standard": {
+   "t": 39.9,
+   "fa": "4/72",
+   "fa_rate": 0.056,
+   "det": "0/49",
+   "det_rate": 0.0,
+   "kappa_n": 72,
+   "kappa": 1.0
+  },
+  "row/row_torso_swing/tuned": {
+   "t": 13.5,
+   "fa": "18/72",
+   "fa_rate": 0.25,
+   "det": "21/49",
+   "det_rate": 0.429,
+   "kappa_n": 72,
+   "kappa": 1.0
+  },
+  "row/row_standing_up/standard": {
+   "t": 10.0,
+   "fa": "1/72",
+   "fa_rate": 0.014,
+   "det": "0/49",
+   "det_rate": 0.0,
+   "kappa_n": 30,
+   "kappa": 1.0
+  },
+  "row/row_standing_up/tuned": {
+   "t": 5.0,
+   "fa": "1/72",
+   "fa_rate": 0.014,
+   "det": "4/49",
+   "det_rate": 0.082,
+   "kappa_n": 30,
+   "kappa": 0.474
+  },
+  "row/row_short_pull/standard": {
+   "t": 0.1,
+   "fa": "2/72",
+   "fa_rate": 0.028,
+   "det": "0/49",
+   "det_rate": 0.0,
+   "kappa_n": 30,
+   "kappa": 0.651
+  },
+  "row/row_short_pull/tuned": {
+   "t": 0.045,
+   "fa": "7/72",
+   "fa_rate": 0.097,
+   "det": "1/49",
+   "det_rate": 0.02,
+   "kappa_n": 30,
+   "kappa": 0.132
+  },
+  "row/row_head_up/standard": {
+   "t": 0.15,
+   "fa": "0/72",
+   "fa_rate": 0.0,
+   "det": "0/49",
+   "det_rate": 0.0,
+   "kappa_n": 65,
+   "kappa": null
+  },
+  "row/row_head_up/tuned": {
+   "t": 0.05,
+   "fa": "8/72",
+   "fa_rate": 0.111,
+   "det": "16/49",
+   "det_rate": 0.327,
+   "kappa_n": 65,
+   "kappa": 0.183
+  }
+ }
+}
