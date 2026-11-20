@@ -40,6 +40,7 @@ def main(raw, out):
         if not os.path.exists(f'{d}/targets.json'):
             subprocess.run([py, '-I', f'{HERE}/inject.py', raw, d, key, str(mag)], check=True)
         exs = list(EXARG) if key == 'base' else [next(e for e in EXARG if e == __import__('inject').KEY_EX[key])]
+        if os.path.isdir(f'{d}/out') and any(f.endswith('.json') for f in os.listdir(f'{d}/out')): return  # done
         for ex in exs:
             replay(d, ex, names[ex], out)
         print('C2', d, flush=True)

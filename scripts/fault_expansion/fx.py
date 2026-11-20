@@ -44,8 +44,31 @@ def qmap(reps, ex):
     return out
 
 
+PT_T = {'stance_lo_cm': -5.0, 'stance_hi_ratio': 1.5, 'parallel_cm': 0.0, 'torso_shin': 10.0, 'width_lo': 1.0, 'width_hi': 1.5,
+        'hand_cm': 10.0, 'upright': 30.0, 'slack_cm': 5.0, 'midfoot_cm': 10.0}  # FormWarnings.swift expansion defaults
+
+
+def pt_fire(key, m):
+    """Gate-free mirror of the Swift expansion PT rules on one rep's 3D metrics (None = metric missing)."""
+    sw, hw, T = m.get('shoulder_width_cm'), m.get('hip_width_cm'), PT_T
+    def out(v, lo, hi): return None if v is None or lo is None or hi is None else (v < lo or v > hi)
+    g = lambda k: m.get(k)
+    if key == 'squat_stance_width': return out(g('stance_cm'), sw and sw + T['stance_lo_cm'], sw and sw * T['stance_hi_ratio'])
+    if key == 'squat_above_parallel': return None if g('depth_cm') is None else g('depth_cm') > T['parallel_cm']
+    if key == 'squat_torso_shin': return None if g('torso_shin') is None else g('torso_shin') > T['torso_shin']
+    if key in ('pushup_hand_width', 'row_grip_width', 'deadlift_grip_width'):
+        return out(g('grip_cm'), sw and sw * T['width_lo'], sw and sw * T['width_hi'])
+    if key == 'pushup_hand_under_shoulder': return None if g('hand_offset_cm') is None else abs(g('hand_offset_cm')) > T['hand_cm']
+    if key == 'row_setup_upright': return None if g('torso_mean') is None else 90 - g('torso_mean') > T['upright']
+    if key in ('row_bar_path', 'deadlift_bar_path'):
+        return None if g('bar_midfoot_cm') is None else abs(g('bar_midfoot_cm')) > T['midfoot_cm']
+    if key in ('row_stance_width', 'deadlift_stance_width'):
+        return out(g('stance_cm'), hw and hw - T['slack_cm'], sw and sw + T['slack_cm'])
+    raise KeyError(key)
+
+
 def fires_pt(r, key):
-    return None if r['w3'] is None else key in r['w3']
+    return None if r['w3'] is None else pt_fire(key, r['m'])
 
 
 def fit3d_all(run_dir, deadlift=True):

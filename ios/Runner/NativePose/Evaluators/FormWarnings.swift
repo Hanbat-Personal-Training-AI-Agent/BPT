@@ -2072,12 +2072,14 @@ enum FormStrictness: String, CaseIterable {
         switch self {
         case .standard: return [:]
         case .strict: return [
-            // 근거 있음 (Ex3D good vs tip, AI label): row swing good p90–p95 5.8–7.9°; squat lean ≈ FMS (0°).
-            "row.torsoSwingRangeDegrees": 7.0,
+            // row.torsoSwingRangeDegrees: was 7.0 (Ex3D AI-label p90–p95; Fit3D false alarm 12.5 %). The 2026-11-20 re-tune
+            // (fault_expansion_20261120.md) failed its tuning-set conditions, so strict uses the standard value.
             // 잠정 (근거 부족): one-sided Ex3D good p90, no wrong-form examples.
             "squat.hipsFirstTorsoRiseDegrees": 4.4,
             "squat.valgusKneeAnkleGapRatio": 0.47,
-            "squat.heelRiseShinRatio": 0.10,
+            // Fault expansion (recorded only — withheld below): FA ≤ 5 % on the Fit3D tuning split.
+            "squat.heelRiseShinRatio": 0.345,
+            "pushUp.elbowFlareDegrees": 106.5, "row.legDriveDegrees": 41.0, "row.shrugElevationRise": 0.06,
             "pushUp.hipSagDeviation": 0.054,
             "pushUp.hipPikeDeviation": -0.002,
             "pushUp.headUpDeviation": 0.058,
@@ -2142,8 +2144,12 @@ enum FormStrictness: String, CaseIterable {
 
     /// Fault expansion (strict only, docs/results/fault_expansion_20261120.md): keys judged and logged but not sent
     /// (failed the tuning-set delivery conditions) / keys judged on any view (passed the view checks).
-    static let strictExpansionWithheld: Set<String> = []
-    static let strictViewFreeKeys: Set<String> = []
+    static let strictExpansionWithheld: Set<String> = [
+        "deadlift_bar_path", "deadlift_grip_width", "deadlift_stance_width", "pushup_elbow_flare", "pushup_hand_under_shoulder",
+        "pushup_hand_width", "row_grip_width", "row_leg_drive", "row_setup_upright", "row_shrug", "row_stance_width",
+        "squat_above_parallel", "squat_heel_rise",
+    ]
+    static let strictViewFreeKeys: Set<String> = ["deadlift_bar_path", "row_setup_upright"]
 
     /// Flutter / env value → mode; nil, unknown or "tuned" (candidate, not selectable from the app) = standard.
     init(flutterValue: String?) {

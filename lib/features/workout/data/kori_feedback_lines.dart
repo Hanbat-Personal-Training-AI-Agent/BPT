@@ -89,6 +89,24 @@ const List<KoriFeedbackLine> _lines = [
     ko: '상단에서 뒤로 기운 것처럼 보인 렙이 {n}번 있었어. 끝 자세를 확인해 줘.',
     en: 'You appeared to lean back at the top on {n} reps. Check your finish position.',
   ),
+  KoriFeedbackLine(
+    key: 'deadlift_stance_width',
+    kind: KoriFeedbackKind.warning,
+    ko: '발은 골반~어깨너비로!',
+    en: 'Set your feet between hip and shoulder width!',
+  ),
+  KoriFeedbackLine(
+    key: 'deadlift_grip_width',
+    kind: KoriFeedbackKind.warning,
+    ko: '그립은 어깨보다 살짝 넓게!',
+    en: 'Grip just outside shoulder width!',
+  ),
+  KoriFeedbackLine(
+    key: 'deadlift_bar_path',
+    kind: KoriFeedbackKind.warning,
+    ko: '바를 발 중앙 위로!',
+    en: 'Keep the bar over mid-foot!',
+  ),
 
   // 푸시업
   KoriFeedbackLine(
@@ -139,6 +157,24 @@ const List<KoriFeedbackLine> _lines = [
     ko: '점점 얕아져! 끝까지 깊게',
     en: 'Your reps got shallower as you went. Only do as many as you can at full depth!',
   ),
+  KoriFeedbackLine(
+    key: 'pushup_elbow_flare',
+    kind: KoriFeedbackKind.warning,
+    ko: '팔꿈치 몸쪽으로 모아!',
+    en: 'Tuck your elbows a bit closer to your body!',
+  ),
+  KoriFeedbackLine(
+    key: 'pushup_hand_width',
+    kind: KoriFeedbackKind.warning,
+    ko: '손은 어깨보다 살짝 넓게!',
+    en: 'Hands just wider than your shoulders!',
+  ),
+  KoriFeedbackLine(
+    key: 'pushup_hand_under_shoulder',
+    kind: KoriFeedbackKind.warning,
+    ko: '손을 어깨 바로 밑에!',
+    en: 'Put your hands right under your shoulders!',
+  ),
 
   // 스쿼트
   KoriFeedbackLine(
@@ -183,6 +219,24 @@ const List<KoriFeedbackLine> _lines = [
     ko: '뒤꿈치 바닥에 붙여!',
     en: 'Your heels lifted! Press the floor with your whole foot',
   ),
+  KoriFeedbackLine(
+    key: 'squat_stance_width',
+    kind: KoriFeedbackKind.warning,
+    ko: '발 어깨너비로 맞춰!',
+    en: 'Set your feet about shoulder width apart!',
+  ),
+  KoriFeedbackLine(
+    key: 'squat_above_parallel',
+    kind: KoriFeedbackKind.warning,
+    ko: '허벅지 수평까지 앉아!',
+    en: 'Sit until your thighs are parallel!',
+  ),
+  KoriFeedbackLine(
+    key: 'squat_torso_shin',
+    kind: KoriFeedbackKind.warning,
+    ko: '상체를 정강이랑 나란히!',
+    en: 'Keep your back in line with your shins!',
+  ),
 
   // 바벨로우
   KoriFeedbackLine(
@@ -214,6 +268,36 @@ const List<KoriFeedbackLine> _lines = [
     kind: KoriFeedbackKind.warning,
     ko: '어깨 내려!',
     en: 'Your shoulders went up! Drop them and pull',
+  ),
+  KoriFeedbackLine(
+    key: 'row_setup_upright',
+    kind: KoriFeedbackKind.warning,
+    ko: '상체 거의 수평까지 숙여!',
+    en: 'Hinge until your torso is nearly flat!',
+  ),
+  KoriFeedbackLine(
+    key: 'row_leg_drive',
+    kind: KoriFeedbackKind.warning,
+    ko: '다리 반동 쓰지 마!',
+    en: 'Don't drive with your legs!',
+  ),
+  KoriFeedbackLine(
+    key: 'row_bar_path',
+    kind: KoriFeedbackKind.warning,
+    ko: '바를 발 중앙 위로!',
+    en: 'Keep the bar over mid-foot!',
+  ),
+  KoriFeedbackLine(
+    key: 'row_grip_width',
+    kind: KoriFeedbackKind.warning,
+    ko: '그립은 어깨보다 살짝 넓게!',
+    en: 'Grip just wider than your shoulders!',
+  ),
+  KoriFeedbackLine(
+    key: 'row_stance_width',
+    kind: KoriFeedbackKind.warning,
+    ko: '발은 골반~어깨너비로!',
+    en: 'Set your feet between hip and shoulder width!',
   ),
 
   // 공통

@@ -71,6 +71,7 @@ def inject(J, F, ann, up, key, mag):
     const = key in ('squat_stance_width', 'pushup_hand_width', 'pushup_hand_under_shoulder', 'row_setup_upright',
                     'row_grip_width', 'row_stance_width')
     on = rep >= 0
+    if const: on = np.ones(n, bool)  # setup shifts hold for the whole clip (수정 3: rep-only shifts missed the first top)
     W = np.where(on, 1.0, 0.0) if const else w
     J2, F2 = J.copy(), F.copy()
     lr = unit(((J[:, 4] - J[:, 1]) + (J[:, 11] - J[:, 14])) / 2); lr = unit(lr - np.outer(lr @ up, up))  # towards the left

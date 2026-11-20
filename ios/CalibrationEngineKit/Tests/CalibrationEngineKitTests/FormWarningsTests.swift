@@ -408,7 +408,9 @@ final class FormWarningsTests: XCTestCase {
         }
         let strict = FormWarningTracker(exercise: .pushUp)
         FormStrictness.strict.apply(to: strict)
-        XCTAssertEqual(strict.row.torsoSwingRangeDegrees, 7)
+        XCTAssertEqual(strict.row.torsoSwingRangeDegrees, 39.9, "re-tune failed: standard value (fault_expansion_20261120)")
+        XCTAssertTrue(strict.common.enabledFeedbackKeys.isSuperset(of: ["squat_stance_width", "squat_torso_shin", "row_bar_path"]))
+        XCTAssertTrue(strict.common.enabledFeedbackKeys.isDisjoint(with: FormStrictness.strictExpansionWithheld))
         XCTAssertEqual(strict.squat.hipsFirstTorsoRiseDegrees, 4.4)
         XCTAssertTrue(strict.common.enabledFeedbackKeys.isDisjoint(with: ["squat_no_lockout", "pushup_no_lockout"]),
                       "lockout-window fix not ported: no_lockout stays quiet (D-M-04)")
@@ -994,5 +996,41 @@ extension FormWarningsTests {
         XCTAssertEqual(evidence["spoken_key"] as? String, report.spoken)
         XCTAssertEqual(tracker.warningRepCounts, ["pushup_hip_sag": 1])
         XCTAssertEqual(tracker.drainEvents().map(\.key), ["pushup_hip_sag"])
+    }
+
+    /// Fault expansion (strict only): body-frame quantities, cm scale from the personal body, PT setup targets.
+    func testFaultExpansionGeometryAndTargets() {
+        // T-pose-like standing body, y down (up = -y), facing -z: L hip +x. Units = metres-ish.
+        var j = [SIMD3<Double>](repeating: .zero, count: 17)
+        j[0] = [0, 0, 0]; j[1] = [-0.1, 0, 0]; j[4] = [0.1, 0, 0]
+        j[2] = [-0.1, 0.45, 0]; j[5] = [0.1, 0.45, 0]; j[3] = [-0.15, 0.9, 0]; j[6] = [0.15, 0.9, 0]
+        j[7] = [0, -0.25, 0]; j[8] = [0, -0.5, 0]; j[9] = [0, -0.6, 0]; j[10] = [0, -0.7, 0]
+        j[11] = [0.18, -0.5, 0]; j[14] = [-0.18, -0.5, 0]
+        j[12] = [0.18, -0.2, 0]; j[13] = [0.18, 0.05, 0]; j[15] = [-0.18, -0.2, 0]; j[16] = [-0.18, 0.05, 0]
+        var s = FormFrameSample(frame: 0, phase: "top", side: .left)
+        FormWarningTracker.measureExpansion3D(j, up: FormGeometry.up3D, into: &s)
+        XCTAssertEqual(s.ankleGap!, 0.30, accuracy: 1e-9)
+        XCTAssertEqual(s.shoulderWidth3D!, 0.36, accuracy: 1e-9)
+        XCTAssertEqual(s.hipOverKnee!, 0.45, accuracy: 1e-9)
+        XCTAssertEqual(s.elbowFlare!, 0, accuracy: 1e-6, "arms hanging along the trunk: no abduction")
+        j[12] = [0.48, -0.5, 0]; j[15] = [-0.48, -0.5, 0]  // upper arms straight out sideways
+        FormWarningTracker.measureExpansion3D(j, up: FormGeometry.up3D, into: &s)
+        XCTAssertEqual(s.elbowFlare!, 90, accuracy: 1e-6)
+
+        // Judge: personal body widths (cm) + stance metric, squat side view (front fraction 0).
+        let t = FormWarningTracker(exercise: .squat)
+        var m: [String: Double] = ["front_view_fraction": 0, "shoulder_width_cm": 34, "hip_width_cm": 26]
+        XCTAssertEqual(t.judge(m.merging(["stance_cm": 20]) { $1 }, history: [], repIndex: 1), [], "standard: layer off")
+        FormStrictness.strict.apply(to: t)
+        XCTAssertTrue(t.common.faultExpansion)
+        XCTAssertTrue(t.judge(m.merging(["stance_cm": 20]) { $1 }, history: [], repIndex: 1).contains("squat_stance_width"))
+        XCTAssertFalse(t.judge(m.merging(["stance_cm": 38]) { $1 }, history: [], repIndex: 1).contains("squat_stance_width"))
+        XCTAssertFalse(t.judge(m.merging(["stance_cm": 20]) { $1 }, history: [m], repIndex: 2).contains("squat_stance_width"),
+                       "setup check: first rep only")
+        m["depth_cm"] = 3
+        XCTAssertTrue(t.judge(m, history: [], repIndex: 1).contains("squat_above_parallel"))
+        for mode in [FormStrictness.standard, .relaxed, .tuned] {
+            let u = FormWarningTracker(exercise: .squat); mode.apply(to: u); XCTAssertFalse(u.common.faultExpansion)
+        }
     }
 }

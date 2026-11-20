@@ -1,7 +1,7 @@
 """pose-replay runs for the fault expansion (prereg docs/results/fault_expansion_20261120_prereg.md).
 
   run.py OUT TAG [--body] [--ex3d] [--only-fit3d] [extra pose-replay args...]
-TAG starting with H = same 2D + Fit3D mocap 3D (judge-eval G3d). --body = per-subject mocap body (OUT/body_gt.json) as the
+TAG starting with H = same 2D + Fit3D mocap 3D (judge-eval G3d). --body = per-subject mocap body (OUT/body_gt.json), --body-smplx = SMPL-X via the app path (OUT/body_smplx.json), as the
 personal body / bone targets. Fit3D: squat, pushup, diamond_pushup, barbell_row, barbell_dead_row, deadlift. Ex3D (--ex3d): every set.
 Run under `lockf -k /tmp/bpt-heavy.lock`.
 """
@@ -24,6 +24,7 @@ def main(out, tag, flags, extra):
     mocap = tag.startswith('H')
     lift = ['--gt3d-dir', f'{EV}/fit3d/G3d'] if mocap else ['--motion3d', XS]
     body = ['--bone-targets', f'{out}/body_gt.json'] if '--body' in flags else []
+    if '--body-smplx' in flags: body = ['--bone-targets', f'{out}/body_smplx.json']
     idx = json.load(open(f'{EV}/fit3d/index.json'))
     jobs = []
     if '--ex3d-only' not in flags:
@@ -44,5 +45,5 @@ def main(out, tag, flags, extra):
 
 if __name__ == '__main__':
     a = sys.argv[3:]
-    main(sys.argv[1], sys.argv[2], [x for x in a if x in ('--body', '--ex3d', '--ex3d-only')],
-         [x for x in a if x not in ('--body', '--ex3d', '--ex3d-only')])
+    main(sys.argv[1], sys.argv[2], [x for x in a if x in ('--body', '--body-smplx', '--ex3d', '--ex3d-only')],
+         [x for x in a if x not in ('--body', '--body-smplx', '--ex3d', '--ex3d-only')])

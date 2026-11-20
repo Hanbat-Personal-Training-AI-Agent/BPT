@@ -82,6 +82,11 @@ enum FeedbackJoint {
         "deadlift_hips_first": "hip",
         "deadlift_no_lockout": "hip",
         "deadlift_lean_back": "back",
+        "squat_stance_width": "hip", "squat_above_parallel": "knee", "squat_torso_shin": "back",
+        "pushup_elbow_flare": "elbow", "pushup_hand_width": "shoulder", "pushup_hand_under_shoulder": "shoulder",
+        "row_setup_upright": "back", "row_leg_drive": "knee", "row_bar_path": "back", "row_grip_width": "shoulder",
+        "row_stance_width": "hip",
+        "deadlift_stance_width": "hip", "deadlift_grip_width": "shoulder", "deadlift_bar_path": "back",
     ]
 
     /// Joint of the set's most frequent warning key (reps it fired in), counting only keys that are
