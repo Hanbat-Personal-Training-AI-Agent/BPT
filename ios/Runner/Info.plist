@@ -4,6 +4,8 @@
 <dict>
 	<key>ElevenLabsApiKey</key>
 	<string>$(ELEVENLABS_API_KEY)</string>
+	<key>ElevenLabsVoiceId</key>
+	<string>$(ELEVENLABS_VOICE_ID)</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
