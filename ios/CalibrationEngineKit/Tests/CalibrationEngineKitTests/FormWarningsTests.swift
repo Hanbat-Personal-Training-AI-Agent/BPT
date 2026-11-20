@@ -422,6 +422,44 @@ final class FormWarningsTests: XCTestCase {
         XCTAssertEqual(FormStrictness(flutterValue: "strict"), .strict)
     }
 
+    /// Candidate `tuned` (rules_tune_20261120): not selectable from Flutter; its view-free keys and lockout window are
+    /// off in every other mode.
+    func testTunedCandidateKnobs() {
+        XCTAssertEqual(FormStrictness(flutterValue: "tuned"), .standard, "candidate stays off in the app")
+        for mode in [FormStrictness.strict, .standard, .relaxed] {
+            let t = FormWarningTracker(exercise: .squat); mode.apply(to: t)
+            XCTAssertEqual(t.common.viewFreeKeys, []); XCTAssertEqual(t.common.lockoutTopWindowFrames, 0)
+        }
+        let tuned = FormWarningTracker(exercise: .squat); FormStrictness.tuned.apply(to: tuned)
+        XCTAssertEqual(tuned.common.viewFreeKeys, FormStrictness.tunedViewFreeKeys)
+        XCTAssertEqual(tuned.common.lockoutTopWindowFrames, FormStrictness.tunedLockoutTopWindowFrames)
+
+        // View-free: a side rule is judged on a front-view rep only when its key is listed.
+        for free in [false, true] {
+            let t = FormWarningTracker(exercise: .pushUp)
+            t.common.frontViewShoulderRatio = 0  // every frame front view
+            if free { t.common.viewFreeKeys = ["pushup_hip_sag"] }
+            let report = pushUpRep(t, hipDrop: 100, frame: 0)
+            XCTAssertEqual(report.warnings.contains("pushup_hip_sag"), free)
+        }
+
+        // Lockout window: the locked-out top just before beginRep counts, so a rep that starts slightly bent is not
+        // "no lockout"; the rep-only window (default) misses that top.
+        for window in [0, 30] {
+            let t = FormWarningTracker(exercise: .pushUp)
+            t.common.lockoutTopWindowFrames = window
+            for i in 0..<3 { _ = pushUpRep(t, hipDrop: 0, frame: i * 3) }
+            t.observe(frameIndex: 9, coco17: sidePushUp(hipDrop: 0), phase: "top")                  // locked out
+            t.observe(frameIndex: 10, coco17: sidePushUp(hipDrop: 0, elbowBend: 30), phase: "top")  // starts bent
+            t.beginRep()
+            t.observe(frameIndex: 11, coco17: sidePushUp(hipDrop: 0, elbowBend: 60), phase: "bottom")
+            t.recordCurrentFrame()
+            let report = t.finishRep(repIndex: 4)
+            XCTAssertEqual(report.warnings.contains("pushup_no_lockout"), window == 0)
+            XCTAssertEqual(report.metrics2D["lockout_elbow_max"] != nil, window > 0, "new metric only with the window")
+        }
+    }
+
     func testAngleWrap() {
         XCTAssertEqual(FormGeometry.wrapDegrees(358), -2, accuracy: 1e-9)
         XCTAssertEqual(FormGeometry.wrapDegrees(-181), 179, accuracy: 1e-9)

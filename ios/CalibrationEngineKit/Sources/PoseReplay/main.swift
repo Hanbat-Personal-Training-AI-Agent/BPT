@@ -6,7 +6,7 @@
 //
 //   swift run -c release --package-path ios/CalibrationEngineKit pose-replay \
 //       [--exercise squat|pushup|row|bench|deadlift] [--model coco17|halpe26|mcoco17|mhalpe26] [--model-path PATH] [--motion3d PATH|none] [--lookahead N] [--cadence K] [--constraints on|off] [--form-source 3d|2d] [--image-size WxH] \
-//       [--row-shrug] [--side-cutoff R] [--row-offside off] [--pushup-ankle on|off] [--pushup-wrist-conf C] [--pushup-min-frames N] [--pushup-height on|off] [--squat-hold on|off] [--squat-near-leg on|off] [--squat-rebaseline N] [--squat-height on|off] [--squat-height-range R] [--ready-pose off|preset] [--input crop|full] [--crop-edge on|off] [--keypoints-csv PATH] [--keypoints-dir DIR] [--strictness strict|standard|relaxed] [--output-dir PATH] <video.mp4>...
+//       [--row-shrug] [--side-cutoff R] [--row-offside off] [--pushup-ankle on|off] [--pushup-wrist-conf C] [--pushup-min-frames N] [--pushup-height on|off] [--squat-hold on|off] [--squat-near-leg on|off] [--squat-rebaseline N] [--squat-height on|off] [--squat-height-range R] [--ready-pose off|preset] [--input crop|full] [--crop-edge on|off] [--keypoints-csv PATH] [--keypoints-dir DIR] [--strictness strict|standard|relaxed|tuned] [--view-free-keys all|K,K] [--output-dir PATH] <video.mp4>...
 //
 // --crop-edge off: keep a crop whose border pins confident joints (RTMPoseCropTracker.refitAtCropEdge = false, old).
 // --model-path: another RTMPose .mlpackage with the same 256x192 input and SimCC outputs (17 or 26 joints;
@@ -41,6 +41,8 @@
 // tracking_lost — the form rules judge reference 3D (e.g. mocap) with the same 2D / rep counting. Not an app path.
 // --front-view-ratio R (evaluation only): common.frontViewShoulderRatio instead of 0.5 (99 = every rep side view,
 // 0 = every rep front view), to judge rules the camera angle would gate out.
+// --view-free-keys all|K1,K2 (evaluation only): common.viewFreeKeys (judge those keys on any view; after --strictness).
+// --strictness tuned: the 2026-11-20 candidate preset (FormStrictness.tuned, not selectable in the app).
 // --bone-targets PATH: the person's bone lengths for Pose3DConstraints (calibration result / boneLengthData JSON, as
 // BoneLengthConstraint.loadTargets), or {"byClip": {"<video name prefix>": <that JSON>}} — the longest prefix of the video
 // name picks the entry (one run over clips of several people). Without it: session median / population prior (the app).
@@ -64,6 +66,7 @@ var exercise = FormExercise.squat
 var keypointsCSV: String?
 var keypointsDir: String?
 var strictness = FormStrictness.standard
+var viewFreeKeys: Set<String>?
 var motion3DPath: String? = {
     let path = repoRoot.appendingPathComponent("assets/coreml/motionagformer_xs.mlpackage").path
     return FileManager.default.fileExists(atPath: path) ? path : nil
@@ -102,7 +105,7 @@ var faultTraceDirectory: URL?
 var faultBindingPath: String?
 var videos: [URL] = []
 var arguments = CommandLine.arguments.dropFirst().makeIterator()
-let usage = "usage: pose-replay [--fault-trace-dir DIR --fault-binding JSON] [--bone-targets PATH] [--exercise squat|pushup|row|bench|deadlift] [--model coco17|halpe26|mcoco17|mhalpe26] [--model-path PATH] [--motion3d PATH|none] [--lookahead N] [--cadence K] [--constraints on|off] [--form-source 3d|2d] [--image-size WxH] [--row-shrug] [--side-cutoff R] [--row-offside off] [--pushup-ankle on|off] [--pushup-wrist-conf C] [--pushup-min-frames N] [--pushup-height on|off] [--squat-hold on|off] [--squat-near-leg on|off] [--squat-rebaseline N] [--squat-height on|off] [--squat-height-range R] [--ready-pose off|preset] [--input crop|full] [--crop-edge on|off] [--keypoints-csv PATH] [--keypoints-dir DIR] [--strictness strict|standard|relaxed] [--output-dir PATH] <video.mp4>..."
+let usage = "usage: pose-replay [--fault-trace-dir DIR --fault-binding JSON] [--bone-targets PATH] [--exercise squat|pushup|row|bench|deadlift] [--model coco17|halpe26|mcoco17|mhalpe26] [--model-path PATH] [--motion3d PATH|none] [--lookahead N] [--cadence K] [--constraints on|off] [--form-source 3d|2d] [--image-size WxH] [--row-shrug] [--side-cutoff R] [--row-offside off] [--pushup-ankle on|off] [--pushup-wrist-conf C] [--pushup-min-frames N] [--pushup-height on|off] [--squat-hold on|off] [--squat-near-leg on|off] [--squat-rebaseline N] [--squat-height on|off] [--squat-height-range R] [--ready-pose off|preset] [--input crop|full] [--crop-edge on|off] [--keypoints-csv PATH] [--keypoints-dir DIR] [--strictness strict|standard|relaxed|tuned] [--view-free-keys all|K,K] [--output-dir PATH] <video.mp4>..."
 while let argument = arguments.next() {
     switch argument {
     case "--fault-trace-dir":
@@ -207,7 +210,7 @@ while let argument = arguments.next() {
         keypointsCSV = path
     case "--strictness":
         guard let v = arguments.next().flatMap(FormStrictness.init(rawValue:)) else {
-            print("--strictness requires strict, standard or relaxed")
+            print("--strictness requires strict, standard, relaxed or tuned")
             exit(2)
         }
         strictness = v
@@ -217,6 +220,9 @@ while let argument = arguments.next() {
     case "--front-view-ratio":
         guard let v = arguments.next().flatMap(Double.init) else { exit(2) }
         frontViewRatio = v
+    case "--view-free-keys":
+        guard let v = arguments.next() else { exit(2) }
+        viewFreeKeys = v == "all" ? FormWarningTracker.allKeys : Set(v.split(separator: ",").map(String.init))
     case "--gt3d-dir":
         guard let path = arguments.next() else { exit(2) }
         gt3DDir = path
@@ -616,6 +622,7 @@ for (videoOrdinal, video) in videos.enumerated() {
     if let frontViewRatio { tracker.common.frontViewShoulderRatio = frontViewRatio }
     // Every key on (the app sends none by default) so `spoken` and `events` show what would be said.
     strictness.apply(to: tracker)
+    if let viewFreeKeys { tracker.common.viewFreeKeys = viewFreeKeys }
     tracker.common.enabledFeedbackKeys = FormWarningTracker.allKeys
     var csv = "frame,time,status,rep," + (0..<(17 + (extraFrames.first?.count ?? 0)))
         .map { "j\($0)_x,j\($0)_y,j\($0)_c" }.joined(separator: ",") + "\n"

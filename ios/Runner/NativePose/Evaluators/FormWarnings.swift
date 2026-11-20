@@ -73,6 +73,12 @@ struct FormCommonConfig {
     var form3DRequired = false
     /// A rep's 3D judgement needs at least this fraction of its frames in state ok. 임시값 — 테스트 영상으로 조정
     var min3DRepFraction = 0.5
+    /// Candidate (`FormStrictness.tuned` only, default empty): keys judged whatever the view gate says (judgement only —
+    /// rep counting, `sideView` and setup_side_view are unchanged). docs/results/rules_tune_20261120.md.
+    var viewFreeKeys: Set<String> = []
+    /// Candidate (`FormStrictness.tuned` only, default 0 = off): no_lockout judges `lockout_*_max`, the max over the rep
+    /// plus up to this many frames before it (the top since the previous rep), instead of the rep-only `*_max`.
+    var lockoutTopWindowFrames = 0
 }
 
 /// Push-up (side view).
@@ -622,6 +628,9 @@ final class FormWarningTracker {
     }
     private var repFrames: [FormFrameSample] = []
     private var repFrames3D: [FormFrameSample] = []
+    /// `lockoutTopWindowFrames` > 0 only: frames since the last rep (capped) and those taken at `beginRep`.
+    private var gapFrames: [FormFrameSample] = [], gapFrames3D: [FormFrameSample] = []
+    private var preRepFrames: [FormFrameSample] = [], preRepFrames3D: [FormFrameSample] = []
     private var repMetrics: [[String: Double]] = []
     private var repMetrics3D: [[String: Double]] = []
     private var lastRecordedFrame = Int.min
@@ -662,6 +671,7 @@ final class FormWarningTracker {
         current3D = nil
         repFrames = []
         repFrames3D = []
+        gapFrames = []; gapFrames3D = []; preRepFrames = []; preRepFrames3D = []
         repMetrics = []
         repMetrics3D = []
         lastRecordedFrame = .min
@@ -779,6 +789,11 @@ final class FormWarningTracker {
         }
         sample.state3D = state
         current = sample
+        if common.lockoutTopWindowFrames > 0, !repOpen {
+            let n = common.lockoutTopWindowFrames
+            gapFrames.append(sample); if gapFrames.count > n { gapFrames.removeFirst() }
+            if let current3D { gapFrames3D.append(current3D); if gapFrames3D.count > n { gapFrames3D.removeFirst() } }
+        }
         updateTracking(sample)
         if exercise == .pushUp || exercise == .barbellRow { updateSideView(sample) }
         faultEvidence?.frame(["frame":frameIndex,"observation":"observed",
@@ -861,6 +876,8 @@ final class FormWarningTracker {
         repOpen = true
         repFrames = []
         repFrames3D = []
+        preRepFrames = gapFrames; preRepFrames3D = gapFrames3D
+        gapFrames = []; gapFrames3D = []
         recordCurrentFrame()
     }
 
@@ -882,7 +899,8 @@ final class FormWarningTracker {
         let tracing = faultEvidence != nil
         let traceID = faultEvidence?.nextRepID() ?? "unbound"
         let aggregation2D = tracing ? FormFaultAggregation(frames: frames) : nil
-        let metrics = metrics2D(frames, isFirstRep: reports.isEmpty, evidence: aggregation2D)
+        var metrics = metrics2D(frames, isFirstRep: reports.isEmpty, evidence: aggregation2D)
+        if common.lockoutTopWindowFrames > 0 { putLockout(preRepFrames + frames, into: &metrics) }
         correctionOrdinal += 1
         let correction2D = FormCorrectionEvidence(id:correctionOrdinal,source3D:false,frames:frames,
             common:common,pushUp:pushUp,squat:squat,row:row)
@@ -912,7 +930,9 @@ final class FormWarningTracker {
         var signatures3D: [String:FormCorrectionEvidence.Signature] = [:]
         if !frames3D.isEmpty {
             metrics3D = metrics2D(frames3D, isFirstRep: repMetrics3D.isEmpty, evidence: aggregation3D)
+            if common.lockoutTopWindowFrames > 0 { putLockout(preRepFrames3D + frames3D, into: &metrics3D) }
         }
+        preRepFrames = []; preRepFrames3D = []
         if enough3D {
             let correction3D = FormCorrectionEvidence(id:correctionOrdinal,source3D:true,frames:frames3D,
                 common:common,pushUp:pushUp,squat:squat,row:row,expectedFrameIDs:frames.map(\.frame))
@@ -1310,6 +1330,14 @@ final class FormWarningTracker {
         return m
     }
 
+    /// Candidate lockout window (`lockoutTopWindowFrames`): joint-angle maxima over the top before the rep plus the rep.
+    private func putLockout(_ frames: [FormFrameSample], into m: inout [String: Double]) {
+        for (name, key) in [("lockout_elbow_max", \FormFrameSample.elbow), ("lockout_knee_max", \.knee),
+                            ("lockout_hip_angle_max", \.hipAngle)] {
+            if let v = frames.compactMap({ $0[keyPath: key] }).max() { m[name] = v }
+        }
+    }
+
     static func median(_ values: [Double]) -> Double? {
         let v = values.sorted()
         guard !v.isEmpty else { return nil }
@@ -1323,6 +1351,9 @@ final class FormWarningTracker {
                assessed: ((Set<String>) -> Void)? = nil, trace: FormFaultJudge? = nil) -> [String] {
         var fired: Set<String> = [], evaluated: Set<String> = []
         var viewQualified = false
+        let lockout = common.lockoutTopWindowFrames > 0
+        let elbowTop = lockout ? "lockout_elbow_max" : "elbow_max", kneeTop = lockout ? "lockout_knee_max" : "knee_max"
+        let hipTop = lockout ? "lockout_hip_angle_max" : "hip_angle_max"
         func completeReference(_ key: String) -> Bool {
             let baselineMetric: String?
             switch key {
@@ -1336,7 +1367,7 @@ final class FormWarningTracker {
                 guard history.count >= common.baselineRepCount,
                       history.prefix(common.baselineRepCount).allSatisfy({ $0[metric]?.isFinite == true }) else { return false }
             }
-            if key == "squat_no_lockout" { return m["knee_max"] != nil && m["hip_angle_max"] != nil }
+            if key == "squat_no_lockout" { return m[kneeTop] != nil && m[hipTop] != nil }
             if key == "deadlift_no_lockout" { return m["knee_max"] != nil && m["hip_angle_max"] != nil }
             return true
         }
@@ -1410,60 +1441,64 @@ final class FormWarningTracker {
             ?? ((m["front_view_fraction"] ?? 0) < common.frontViewRepFraction)
         viewQualified = (exercise == .barbellRow && self.sideView != nil) || m["front_view_fraction"]?.isFinite == true
         let firstRep = history.isEmpty
+        let free = common.viewFreeKeys
+        /// Side-view rule gate; a view-free key is judged on any view.
+        func side(_ key: String) -> Bool { sideView || free.contains(key) }
         trace?.setView(actualSideView:sideView,qualified:viewQualified,sessionSideView:self.sideView,
                        fraction:m["front_view_fraction"])
 
         switch exercise {
         case .pushUp:
             fire("setup_side_view", firstRep && !sideView)
-            guard sideView else { break }
+            guard sideView || !free.isEmpty else { break }
             let c = pushUp
-            fire("pushup_hip_sag", over("hip_dev_max", c.hipSagDeviation))
-            fire("pushup_hip_pike", under("hip_dev_min", -c.hipPikeDeviation))
-            fire("pushup_shallow", overBaseline("elbow_min", c.shallowOverBaselineDegrees))
-            fire("pushup_no_lockout", belowSetMax("elbow_max", c.noLockoutBelowSetMaxDegrees))
-            fire("pushup_head_drop", over("head_dev_change_max", c.headDropDeviation))
-            fire("pushup_head_up", under("head_dev_change_min", -c.headUpDeviation))
-            if let ahead = m["first_rep_top_wrist_ahead"] {
+            if side("pushup_hip_sag") { fire("pushup_hip_sag", over("hip_dev_max", c.hipSagDeviation)) }
+            if side("pushup_hip_pike") { fire("pushup_hip_pike", under("hip_dev_min", -c.hipPikeDeviation)) }
+            if side("pushup_shallow") { fire("pushup_shallow", overBaseline("elbow_min", c.shallowOverBaselineDegrees)) }
+            if side("pushup_no_lockout") { fire("pushup_no_lockout", belowSetMax(elbowTop, c.noLockoutBelowSetMaxDegrees)) }
+            if side("pushup_head_drop") { fire("pushup_head_drop", over("head_dev_change_max", c.headDropDeviation)) }
+            if side("pushup_head_up") { fire("pushup_head_up", under("head_dev_change_min", -c.headUpDeviation)) }
+            if side("pushup_hand_position"), let ahead = m["first_rep_top_wrist_ahead"] {
                 let condition = ahead > c.handForwardRatio || ahead < -c.handBackwardRatio
                 trace?.manual("pushup_hand_position",inputs:["first_rep_top_wrist_ahead":ahead],condition:condition,
                     operation:"outside_signed_hand_position_range",thresholds:["forward":c.handForwardRatio,"backward":-c.handBackwardRatio])
                 fire("pushup_hand_position", condition)
             }
-            fire("pushup_depth_fade", trend("elbow_min", c.depthFadeDegrees))
+            if side("pushup_depth_fade") { fire("pushup_depth_fade", trend("elbow_min", c.depthFadeDegrees)) }
         case .squat:
             let c = squat
-            if sideView {
-                if let rise = m["hips_first_torso_rise"], let hip = m["hips_first_hip_rise_speed"],
-                   let shoulder = m["hips_first_shoulder_rise_speed"] {
-                    let condition = rise > c.hipsFirstTorsoRiseDegrees && hip > shoulder
-                    trace?.manual("squat_hips_first",inputs:["hips_first_torso_rise":rise,"hips_first_hip_rise_speed":hip,
-                        "hips_first_shoulder_rise_speed":shoulder],condition:condition,operation:"rise_and_relative_speed",
-                        thresholds:["torsoRise":c.hipsFirstTorsoRiseDegrees])
-                    fire("squat_hips_first", condition)
-                }
-                fire("squat_shallow", overBaseline("knee_min", c.shallowOverBaselineDegrees))
-                fire("squat_no_lockout", belowSetMax("knee_max", c.noLockoutBelowSetMaxDegrees) == true
-                     || belowSetMax("hip_angle_max", c.noLockoutBelowSetMaxDegrees) == true)
-                fire("squat_lean_drift", trend("torso_at_bottom", c.leanDriftDegrees))
-                fire("squat_depth_fade", trend("knee_min", c.depthFadeDegrees))
-            } else {
+            if side("squat_hips_first"), let rise = m["hips_first_torso_rise"], let hip = m["hips_first_hip_rise_speed"],
+               let shoulder = m["hips_first_shoulder_rise_speed"] {
+                let condition = rise > c.hipsFirstTorsoRiseDegrees && hip > shoulder
+                trace?.manual("squat_hips_first",inputs:["hips_first_torso_rise":rise,"hips_first_hip_rise_speed":hip,
+                    "hips_first_shoulder_rise_speed":shoulder],condition:condition,operation:"rise_and_relative_speed",
+                    thresholds:["torsoRise":c.hipsFirstTorsoRiseDegrees])
+                fire("squat_hips_first", condition)
+            }
+            if side("squat_shallow") { fire("squat_shallow", overBaseline("knee_min", c.shallowOverBaselineDegrees)) }
+            if side("squat_no_lockout") {
+                fire("squat_no_lockout", belowSetMax(kneeTop, c.noLockoutBelowSetMaxDegrees) == true
+                     || belowSetMax(hipTop, c.noLockoutBelowSetMaxDegrees) == true)
+            }
+            if side("squat_lean_drift") { fire("squat_lean_drift", trend("torso_at_bottom", c.leanDriftDegrees)) }
+            if side("squat_depth_fade") { fire("squat_depth_fade", trend("knee_min", c.depthFadeDegrees)) }
+            if !sideView || free.contains("squat_knee_valgus") {
                 fire("squat_knee_valgus", under("knee_ankle_gap_ratio_min", c.valgusKneeAnkleGapRatio))
             }
             if c.heelRiseEnabled { fire("squat_heel_rise", over("heel_rise_max", c.heelRiseShinRatio)) }
         case .barbellRow:
             // The gate already said it (updateSideView) when it decided before this first rep.
             fire("setup_side_view", firstRep && !sideView && !sideViewGuided)
-            guard sideView else { break }
+            guard sideView || !free.isEmpty else { break }
             let c = row
-            if let lo = m["torso_min"], let hi = m["torso_max"] {
+            if side("row_torso_swing"), let lo = m["torso_min"], let hi = m["torso_max"] {
                 let condition = hi - lo > c.torsoSwingRangeDegrees
                 trace?.manual("row_torso_swing",inputs:["torso_min":lo,"torso_max":hi],condition:condition,
                     operation:"torso_range",thresholds:["range":c.torsoSwingRangeDegrees])
                 fire("row_torso_swing", condition)
             }
             // More upright = smaller forward torso angle.
-            if let v = m["torso_mean"], history.count >= common.baselineRepCount,
+            if side("row_standing_up"), let v = m["torso_mean"], history.count >= common.baselineRepCount,
                let b = Self.median(history.prefix(common.baselineRepCount).compactMap { $0["torso_mean"] }) {
                 let condition = FormGeometry.wrapDegrees(b - v) > c.standingUpDegrees
                 trace?.manual("row_standing_up",inputs:["torso_mean":v],condition:condition,operation:"wrapped_baseline_minus_current",
@@ -1471,7 +1506,7 @@ final class FormWarningTracker {
                     expectedCount:common.baselineRepCount,thresholds:["standingUp":c.standingUpDegrees])
                 fire("row_standing_up", condition)
             }
-            if let v = m["elbow_behind_max"], history.count >= common.baselineRepCount,
+            if side("row_short_pull"), let v = m["elbow_behind_max"], history.count >= common.baselineRepCount,
                let b = Self.median(history.prefix(common.baselineRepCount).compactMap { $0["elbow_behind_max"] }) {
                 let condition = b - v > c.shortPullBelowBaseline
                 trace?.manual("row_short_pull",inputs:["elbow_behind_max":v],condition:condition,operation:"baseline_minus_current",
@@ -1479,8 +1514,8 @@ final class FormWarningTracker {
                     expectedCount:common.baselineRepCount,thresholds:["shortPull":c.shortPullBelowBaseline])
                 fire("row_short_pull", condition)
             }
-            if c.shrugEnabled { fire("row_shrug", over("ear_shoulder_drop", c.shrugEarShoulderDrop)) }
-            fire("row_head_up", under("head_dev_change_min", -c.headUpDeviation))
+            if c.shrugEnabled, side("row_shrug") { fire("row_shrug", over("ear_shoulder_drop", c.shrugEarShoulderDrop)) }
+            if side("row_head_up") { fire("row_head_up", under("head_dev_change_min", -c.headUpDeviation)) }
         case .benchPress:
             fire("setup_side_view", firstRep && !sideView)
             guard sideView else { break }
@@ -1807,8 +1842,12 @@ struct OverlaySeverityTrack {
 /// CAUTION: the strict / relaxed numbers come from the 3D Python app path (original XS, m Halpe26 input;
 /// ex3d_form_labels_strict.md 3절, rules-calib xs_orig_rc1). The tracker here judges 2D, so the same names measure a 2D
 /// quantity; the 2D effect is in rules_fix.md. 잠정 = 근거 부족 (one-sided Ex3D distribution, detection unknown).
+///
+/// `tuned` (2026-11-20, candidate, OFF): thresholds chosen on a subject-split tuning set (docs/results/rules_tune_20261120.md),
+/// view-free 3D judging and the lockout window for chosen keys. pose-replay `--strictness tuned` only — `init(flutterValue:)`
+/// never returns it, so the app cannot select it until the user approves adoption.
 enum FormStrictness: String, CaseIterable {
-    case strict, standard, relaxed
+    case strict, standard, relaxed, tuned
 
     static let doubles: [String: ReferenceWritableKeyPath<FormWarningTracker, Double>] = [
         "pushUp.hipSagDeviation": \.pushUp.hipSagDeviation, "pushUp.hipPikeDeviation": \.pushUp.hipPikeDeviation,
@@ -1819,6 +1858,9 @@ enum FormStrictness: String, CaseIterable {
         "squat.valgusKneeAnkleGapRatio": \.squat.valgusKneeAnkleGapRatio, "squat.heelRiseShinRatio": \.squat.heelRiseShinRatio,
         "row.torsoSwingRangeDegrees": \.row.torsoSwingRangeDegrees, "row.standingUpDegrees": \.row.standingUpDegrees,
         "row.shortPullBelowBaseline": \.row.shortPullBelowBaseline, "row.headUpDeviation": \.row.headUpDeviation,
+        "pushUp.noLockoutBelowSetMaxDegrees": \.pushUp.noLockoutBelowSetMaxDegrees, "pushUp.depthFadeDegrees": \.pushUp.depthFadeDegrees,
+        "squat.noLockoutBelowSetMaxDegrees": \.squat.noLockoutBelowSetMaxDegrees, "squat.leanDriftDegrees": \.squat.leanDriftDegrees,
+        "squat.depthFadeDegrees": \.squat.depthFadeDegrees,
     ]
 
     /// Threshold overrides per mode. Empty = standard.
@@ -1847,21 +1889,56 @@ enum FormStrictness: String, CaseIterable {
             "row.torsoSwingRangeDegrees": 34.153, "row.standingUpDegrees": 2.587,
             "row.shortPullBelowBaseline": 0.0429, "row.headUpDeviation": 0.1688,
         ]
+        case .tuned: return Self.tunedValues
         }
     }
 
+    /// Candidate thresholds (tuning set only; rules_tune_20261120.md).
+    /// Each = the most sensitive value with ≤ 5 % of Fit3D tuning reps firing (gate off); see tune.json.
+    static let tunedValues: [String: Double] = [
+        "squat.hipsFirstTorsoRiseDegrees": 5.0,
+        "squat.valgusKneeAnkleGapRatio": 0.675,
+        "squat.shallowOverBaselineDegrees": 60.5,
+        "squat.noLockoutBelowSetMaxDegrees": 14.5,
+        "squat.leanDriftDegrees": 8.0,
+        "squat.depthFadeDegrees": 10.0,
+        "pushUp.hipSagDeviation": 0.0,
+        "pushUp.hipPikeDeviation": 0.56,
+        "pushUp.shallowOverBaselineDegrees": 5.0,
+        "pushUp.noLockoutBelowSetMaxDegrees": 14.5,
+        "pushUp.headDropDeviation": 0.15,
+        "pushUp.headUpDeviation": 0.205,
+        "pushUp.depthFadeDegrees": 15.0,
+        "row.torsoSwingRangeDegrees": 13.5,
+        "row.standingUpDegrees": 5.0,
+        "row.shortPullBelowBaseline": 0.045,
+        "row.headUpDeviation": 0.05,
+    ]
+    /// Candidate: keys judged on any view (3D metric agrees with mocap / across cameras on the tuning set). None passed.
+    static let tunedViewFreeKeys: Set<String> = []
+    /// Candidate: frames before a rep added to the no_lockout window (0 = off).
+    static let tunedLockoutTopWindowFrames = 30
+    /// Candidate: quiet keys (D-M-04) tuned sends / keys tuned withholds (failed the tuning-set criteria).
+    static let tunedExtraDeliveredKeys: Set<String> = ["pushup_shallow"]
+    static let tunedWithheldKeys: Set<String> = ["pushup_head_drop", "pushup_head_up", "pushup_hip_pike", "pushup_no_lockout", "row_head_up", "row_standing_up", "row_torso_swing", "squat_hips_first", "squat_knee_valgus", "squat_no_lockout", "squat_shallow"]
+
     /// Quiet keys (D-M-04) this mode also sends. Empty here: ai/rules-fix let strict send the two no_lockout keys only
     /// after its lockout-window fix, which was not ported; with the set-max definition they false-alarm 23–52 %.
-    var extraDeliveredKeys: Set<String> { [] }
+    var extraDeliveredKeys: Set<String> { self == .tuned ? Self.tunedExtraDeliveredKeys : [] }
 
     /// Keys this mode does not send (still judged and logged): relaxed = rc1 "off".
     var withheldKeys: Set<String> {
-        self == .relaxed ? ["pushup_hand_position", "row_short_pull", "row_standing_up"] : []
+        switch self {
+        case .relaxed: return ["pushup_hand_position", "row_short_pull", "row_standing_up"]
+        case .tuned: return Self.tunedWithheldKeys
+        default: return []
+        }
     }
 
-    /// Flutter / env value → mode; nil or unknown = standard.
+    /// Flutter / env value → mode; nil, unknown or "tuned" (candidate, not selectable from the app) = standard.
     init(flutterValue: String?) {
-        self = flutterValue.flatMap(FormStrictness.init(rawValue:)) ?? .standard
+        let mode = flutterValue.flatMap(FormStrictness.init(rawValue:)) ?? .standard
+        self = mode == .tuned ? .standard : mode
     }
 
     func apply(to tracker: FormWarningTracker) {
@@ -1871,6 +1948,10 @@ enum FormStrictness: String, CaseIterable {
         }
         tracker.common.enabledFeedbackKeys.formUnion(extraDeliveredKeys)
         tracker.common.enabledFeedbackKeys.subtract(withheldKeys)
+        if self == .tuned {
+            tracker.common.viewFreeKeys = Self.tunedViewFreeKeys
+            tracker.common.lockoutTopWindowFrames = Self.tunedLockoutTopWindowFrames
+        }
     }
 }
 
