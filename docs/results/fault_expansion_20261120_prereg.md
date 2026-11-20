@@ -64,3 +64,12 @@
 - Fit3D 뒤꿈치는 관측점이 아니라 만든 점이다. 뒤꿈치 결함 주입과 모캡 κ는 이 근사에 기댄다.
 - 위쪽은 카메라 −y다(재생에는 중력이 없다). 절대 몸통각 키(row_setup_upright)는 카메라 기울기에 영향을 받는다.
 - 조정 세트가 Fit3D 4명, Ex3D 6세트로 작고 앞 평가에서 조정 기준값이 시험 세트로 일반화되지 않은 적이 있다.
+
+## 수정 1 (사용자 요구 추가, 어떤 지표도 계산하기 전, 2026-11-20)
+- **PT 셋업·비율 키 추가**: squat_stance_width, squat_above_parallel, squat_torso_shin, pushup_hand_width, pushup_hand_under_shoulder, row_grip_width, row_stance_width, row_bar_path(전달 후보), deadlift_stance_width·grip_width·bar_path(기록만). 정의·목표·근거는 [지도](fault_expansion_20261120_map.md) "추가" 절. 기준값은 PT 표준을 옮긴 고정값이며 **Fit3D로 조정하지 않는다**.
+- **row_setup_upright는 조정 키에서 PT 키로 옮긴다**(30°, 카탈로그 strict). 조정 키는 squat_heel_rise, pushup_elbow_flare, row_leg_drive, row_shrug 4개와 재조정 로우 키 3개다.
+- **PT 키 전달 조건**: 측정이 맞는지만 본다 — (2) 결함 주입 단조성, (3) 모캡 κ ≥ 0.4(정의될 때). 분리 조건 (1)은 걸지 않는다(PT 기준이라 전문가도 벗어날 수 있다). Fit3D 오경보와 Ex3D 검출은 그대로 적고, **Fit3D 오경보 > 20%면 숫자와 함께 표시하되 PT 값은 바꾸지 않는다**.
+- PT 키 결함 주입(GX, 조정 피험자로 판정): 스탠스 좁힘 = 발목·발점과 무릎(절반)을 몸 중심선 쪽으로 현재 반간격의 0.1–0.5배 이동(× w 대신 렙 전체 일정); 그립 좁힘 = 손목·팔꿈치(절반)를 같은 방식으로 0.1–0.5배; 손 위치 = 손목·팔꿈치(절반)를 머리쪽으로 5, 10, 15, 20 cm(렙 전체); 바 경로 = 손목·팔꿈치(절반)를 전방으로 5, 10, 15, 20 cm × w; 몸통−정강이 = 골반 위 상체를 앞으로 5, 10, 20, 30° × w; 깊이 = judge-eval squat_shallow와 같은 축소 0.1–0.5 × w. 첫 렙 키는 첫 렙 발화로 센다.
+- **개인 신체**: Fit3D 피험자마다 모캡 3D(G3d, m)에서 뼈 길이·어깨/골반 폭 중앙값(cm)을 계산해 캘리브레이션 대신 쓴다(`--bone-targets` byClip). 실행 **XB** = X + 개인 신체, **HX** = 같은 2D + 모캡 3D + 개인 신체(정답 cm). X는 개인 신체 없음(인구 평균 다리 길이 + 세션 폭).
+- **cm 정확도 보고**: Fit3D 전체(조정+시험) 같은 렙(시작·끝 프레임 일치)에서 stance_cm, grip_cm, hand_offset_cm, bar_midfoot_cm, depth_cm, rom_cm, shoulder_width_cm, hip_width_cm의 MAE(cm)와 torso_shin MAE(도)를 XB 대 HX, X 대 HX로 적는다. 판정 기준이 아니라 보고다.
+- PT 키 오경보·검출: Fit3D는 XB(개인 신체 있음, 앱 의도 경로)와 X(없음) 둘 다, Ex3D는 X(캘리브레이션 없음)로 적는다. 시험 세트 최종 실행 S도 Fit3D는 개인 신체를 준다.

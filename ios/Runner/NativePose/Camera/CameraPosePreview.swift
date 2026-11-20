@@ -897,6 +897,7 @@ final class CameraPoseViewModel: ObservableObject {
                 }
                 // Test-only (video mode driver): the clip subject's calibration bone lengths, as a calibration result would give.
                 lifter?.constraints.calibrationTargetsCm = VideoCameraOptions.boneTargetsCm
+                formTracker?.common.personalBodyCm = VideoCameraOptions.personalBodyCm
                 formTracker?.common.form3DRequired = true
                 if VideoCameraOptions.allFeedbackKeys {
                     // NON-DEFAULT test flag: show what every warning key WOULD send to the user.

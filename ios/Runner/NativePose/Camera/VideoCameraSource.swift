@@ -51,6 +51,19 @@ enum VideoCameraOptions {
               !targets.isEmpty else { return nil }
         return targets
     }()
+    /// Same file as FormWarnings' personal body (strict cm setup checks): every positive `segments` number, incl. the
+    /// calibration's shoulder_width / hip_width that the bone constraint ignores. nil = population scale + session widths.
+    static let personalBodyCm: [String: Double]? = {
+        guard let name = environment["BPT_BONE_TARGETS"], !name.isEmpty else { return nil }
+        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let url = name.hasPrefix("/") ? URL(fileURLWithPath: name) : documents.appendingPathComponent(name)
+        guard let data = try? Data(contentsOf: url),
+              var obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return nil }
+        if let inner = obj["result"] as? [String: Any] { obj = inner }
+        if let inner = obj["boneLengthData"] as? [String: Any] { obj = inner }
+        let body = (obj["segments"] as? [String: Any] ?? [:]).compactMapValues { ($0 as? NSNumber)?.doubleValue }.filter { $0.value > 0 }
+        return body.isEmpty ? nil : body
+    }()
     /// Front-camera emulation: the real workout camera is the front camera with a mirrored capture connection
     /// (CameraCaptureManager.configure), so the pipeline sees mirrored frames. Video mode mirrors each frame the same way
     /// (vImage, on the feeder thread — the camera does it in hardware, so the processing queue pays nothing extra) and

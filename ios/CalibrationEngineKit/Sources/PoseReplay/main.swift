@@ -43,6 +43,7 @@
 // 0 = every rep front view), to judge rules the camera angle would gate out.
 // --view-free-keys all|K1,K2 (evaluation only): common.viewFreeKeys (judge those keys on any view; after --strictness).
 // --strictness tuned: the 2026-11-20 candidate preset (FormStrictness.tuned, not selectable in the app).
+// --bone-targets PATH: also FormWarnings' personal body (segments + shoulder_width / hip_width, cm) for the strict cm checks.
 // --bone-targets PATH: the person's bone lengths for Pose3DConstraints (calibration result / boneLengthData JSON, as
 // BoneLengthConstraint.loadTargets), or {"byClip": {"<video name prefix>": <that JSON>}} — the longest prefix of the video
 // name picks the entry (one run over clips of several people). Without it: session median / population prior (the app).
@@ -374,6 +375,20 @@ func boneTargets(for name: String) throws -> [String: Double]? {
     return try BoneLengthConstraint.loadTargets(json: JSONSerialization.data(withJSONObject: byClip[key]!))
 }
 
+/// --bone-targets as the FormWarnings personal body: every positive number in `segments` (incl. shoulder_width, hip_width).
+func personalBody(for name: String) throws -> [String: Double]? {
+    guard let boneTargetsPath else { return nil }
+    var obj = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: boneTargetsPath))) as? [String: Any] ?? [:]
+    if let byClip = obj["byClip"] as? [String: Any] {
+        guard let key = byClip.keys.filter({ name.hasPrefix($0) }).max(by: { $0.count < $1.count }) else { return nil }
+        obj = byClip[key] as? [String: Any] ?? [:]
+    }
+    if let inner = obj["result"] as? [String: Any] { obj = inner }
+    if let inner = obj["boneLengthData"] as? [String: Any] { obj = inner }
+    let body = (obj["segments"] as? [String: Any] ?? [:]).compactMapValues { ($0 as? NSNumber)?.doubleValue }.filter { $0.value > 0 }
+    return body.isEmpty ? nil : body
+}
+
 var readers: [AVAssetReader] = []
 for (videoOrdinal, video) in videos.enumerated() {
     let name = video.deletingPathExtension().lastPathComponent
@@ -623,6 +638,7 @@ for (videoOrdinal, video) in videos.enumerated() {
     // Every key on (the app sends none by default) so `spoken` and `events` show what would be said.
     strictness.apply(to: tracker)
     if let viewFreeKeys { tracker.common.viewFreeKeys = viewFreeKeys }
+    tracker.common.personalBodyCm = try personalBody(for: name)
     tracker.common.enabledFeedbackKeys = FormWarningTracker.allKeys
     var csv = "frame,time,status,rep," + (0..<(17 + (extraFrames.first?.count ?? 0)))
         .map { "j\($0)_x,j\($0)_y,j\($0)_c" }.joined(separator: ",") + "\n"

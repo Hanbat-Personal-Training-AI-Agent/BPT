@@ -110,3 +110,39 @@ row_anchor_facing, row_anchor_unstable, row_pendlay_no_reset, row_grip_mismatch,
 - (a)는 "앱 출력으로 값을 정의할 수 있다"는 뜻이지 정확하다는 뜻이 아니다. 정확도는 [사전 등록](fault_expansion_20261120_prereg.md)의 절차로 키별로 확인한다.
 - (a, 대리량)은 물체 대신 손목을 쓴다. 카탈로그가 요구하는 바 관측과 같지 않다.
 - 데드리프트·벤치프레스·랫풀다운은 오답 세트가 없어 이번 평가에서 기준값을 정할 수 없다.
+
+## 추가 (같은 날, 평가 전): PT 셋업·비율 목표 — 사용자 몸 기준 cm
+사용자 요구(2026-11-20): 느슨한 기준값이 아니라 **PT 표준 셋업·비율**을 사용자 자신의 몸(캘리브레이션 SMPL β → 키에 맞춘 H36M 뼈 길이·어깨/골반 폭, cm)에 맞춰 판정한다. strict 모드에만 들어간다.
+
+### 개인 신체와 cm 변환
+- 캘리브레이션 결과 `boneLengthData.segments`(cm, `server/calibration_modal/body.py bone_lengths_cm`)에 16개 H36M 뼈와 `shoulder_width`(왼·오른 어깨 관절 중심 거리), `hip_width`(고관절 중심 거리)가 있다. 앱 쪽 `BoneLengthConstraint.loadTargets`는 폭 두 개를 버리므로 FormWarnings는 같은 파일을 따로 읽는다(`FormCommonConfig.personalBodyCm`).
+- XS 출력은 정규화 단위다. 렙마다 cm/단위 = (개인 다리 4분절 평균 cm) / (그 렙 3D 다리 4분절 평균 길이의 중앙값). 캘리브레이션이 없으면 다리 분절 평균 43.5 cm(성인 평균 근사, 제안값)를 쓰고, 기준 폭은 그 렙의 3D 어깨·골반 폭 × cm/단위로 대신한다.
+- 현재 앱 연결: 캘리브레이션 cm 뼈 길이는 영상 모드(`BPT_BONE_TARGETS`)에서만 3D 구속에 들어가고, 실시간 카메라에서는 계정 프로필이 비율로만 쓰인다(`MotionObserverAccountProfile`). 이번 변경도 영상 모드·pose-replay(`--bone-targets`)까지만 연결한다. 실시간 연결은 앱 구성 변경이라 사용자 승인 사항이다.
+
+### 지표 (3D, cm = 위 변환)
+| 지표 | 정의 |
+|---|---|
+| stance_cm | 렙 중앙값: 양 발목 관절 중심 거리의 수평 성분 |
+| grip_cm | 렙 중앙값: 양 손목 관절 중심 거리(바 위 손 간격 대리) |
+| hand_offset_cm | 팔꿈치 최대(상단) 프레임: (손목 − 어깨)의 몸통 머리쪽 수평 성분, 양팔 평균. +는 머리쪽 |
+| bar_midfoot_cm | 렙 중앙값: 손목 중점의 발목 중점 대비 전방 수평 거리 − 5 cm(발 중앙 ≈ 발목 앞 5 cm, 발 관절 없음) |
+| depth_cm | 무릎 최소 프레임: 고관절 중점 높이 − 무릎 중점 높이(위 = 카메라 −y). 0 = 허벅지 수평(관절 중심 기준) |
+| torso_shin | 무릎 최소 프레임: θ − 정강이 전경각(무릎−발목 대 수직, 앞 +, 양다리 평균) |
+| rom_cm | 스쿼트·데드리프트: 골반의 발목 중점 위 높이 범위. 푸시업·로우: 어깨 중점의 손목 중점 위 높이 범위 |
+| shoulder_width_cm / hip_width_cm | 개인 값(있으면) 또는 렙 3D 폭 × cm/단위 |
+
+### strict 목표 (PT 표준을 수치로 옮긴 BPT 제안값. Fit3D로 조정하지 않는다)
+| 키 | 운동 | 시점 | 발화 조건 | 근거 |
+|---|---|---|---|---|
+| squat_stance_width | 스쿼트 | 첫 렙(셋업) | stance < 어깨폭 − 5 cm 또는 > 1.5 × 어깨폭 ("발은 어깨너비 또는 조금 넓게") | [NSCA TSAC 3](https://www.nsca.com/contentassets/24f7e187e9aa4a588439c9612231c7fd/tsac-module-3.0--3.3.pdf) |
+| squat_above_parallel | 스쿼트 | 매 렙 | depth_cm > 0 (허벅지 수평 미만) | [NSCA TSAC 54](https://www.nsca.com/globalassets/education/tsac-report/tsac-report-54.pdf) 일반 학습 기준 "허벅지 수평"(squat.md 하단 행) |
+| squat_torso_shin | 스쿼트 | 매 렙 | torso_shin > 10° (몸통이 정강이보다 10° 넘게 더 숙임) | 코칭 관행(몸통−정강이 평행). 문헌 수치 아님 |
+| pushup_hand_width | 푸시업 | 첫 렙 | grip_cm < 1.0 × 또는 > 1.5 × 어깨폭 ("어깨보다 조금 넓게") | [ACE push-up](https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/) |
+| pushup_hand_under_shoulder | 푸시업 | 첫 렙 | \|hand_offset_cm\| > 10 cm ("손은 어깨 바로 아래") | [ACE push-up](https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/), pushup.md 셋업 |
+| row_setup_upright | 로우 | 매 렙 | 90 − torso_mean > 30° ("몸통은 바닥과 거의 평행") | [NSCA TSAC 3](https://www.nsca.com/contentassets/24f7e187e9aa4a588439c9612231c7fd/tsac-module-3.0--3.3.pdf), 카탈로그 strict alpha > 30° |
+| row_grip_width | 로우 | 첫 렙 | grip_cm < 1.0 × 또는 > 1.5 × 어깨폭 ("어깨보다 조금 넓게, 오버그립") | NSCA TSAC 3 |
+| row_stance_width | 로우 | 첫 렙 | stance < 골반폭 − 5 cm 또는 > 어깨폭 + 5 cm ("골반~어깨 너비") | NSCA TSAC 3 |
+| row_bar_path | 로우 | 매 렙 | \|bar_midfoot_cm\| > 10 cm (바가 발 중앙 위에서 벗어남) | barbell_row.md 셋업, NSCA TSAC 3 |
+| deadlift_stance_width / grip_width / bar_path | 데드리프트 | 첫 렙 / 첫 렙 / 매 렙 | 로우와 같은 조건 | [ACE deadlift](https://www.acefitness.org/resources/everyone/exercise-library/6/deadlift/) — 데드리프트 키는 전달 꺼짐 정책이라 기록만 |
+- 발끝 벌림(toe-out): Halpe26 2D 엄지발가락·뒤꿈치로만 잴 수 있고(3D에 발 관절 없음) 측면·대각 시점에서는 각도가 투영으로 왜곡된다. Fit3D에 뒤꿈치 점이 없어 검증도 못 한다 → 이번에는 판정하지 않는다(정면 카메라 2D 전용 후보).
+- 수치(−5 cm, 1.5×, 10 cm, 10°)는 문헌의 서술("조금 넓게", "바로 아래", "평행")을 옮긴 제안값이며 문헌이 준 컷오프가 아니다(사용자 승인 전).
