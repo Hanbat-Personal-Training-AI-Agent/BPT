@@ -109,8 +109,15 @@ class _OnboardingScanScreenState extends ConsumerState<OnboardingScanScreen> {
       return;
     }
     _channel!.invokeMethod<void>('start', {
-      'userHeightCm': ref.read(onboardingProvider).heightCm,
+      'userHeightCm': _userHeightCm(),
     });
+  }
+
+  /// 계정에 저장된 키를 쓴다. 온보딩에서는 목표 화면이 이미 저장했고, 홈·프로필에서 다시 찍을 때
+  /// 온보딩 상태는 기본값(176)이라 그 값을 보내면 틀린 키로 체형을 맞춘다.
+  double _userHeightCm() {
+    final saved = ref.read(authNotifierProvider).currentUser?.heightCm ?? 0;
+    return saved > 0 ? saved : ref.read(onboardingProvider).heightCm;
   }
 
   Future<dynamic> _handleNativeCall(MethodCall call) async {
