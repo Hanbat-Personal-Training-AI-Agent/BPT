@@ -73,3 +73,8 @@
 - **개인 신체**: Fit3D 피험자마다 모캡 3D(G3d, m)에서 뼈 길이·어깨/골반 폭 중앙값(cm)을 계산해 캘리브레이션 대신 쓴다(`--bone-targets` byClip). 실행 **XB** = X + 개인 신체, **HX** = 같은 2D + 모캡 3D + 개인 신체(정답 cm). X는 개인 신체 없음(인구 평균 다리 길이 + 세션 폭).
 - **cm 정확도 보고**: Fit3D 전체(조정+시험) 같은 렙(시작·끝 프레임 일치)에서 stance_cm, grip_cm, hand_offset_cm, bar_midfoot_cm, depth_cm, rom_cm, shoulder_width_cm, hip_width_cm의 MAE(cm)와 torso_shin MAE(도)를 XB 대 HX, X 대 HX로 적는다. 판정 기준이 아니라 보고다.
 - PT 키 오경보·검출: Fit3D는 XB(개인 신체 있음, 앱 의도 경로)와 X(없음) 둘 다, Ex3D는 X(캘리브레이션 없음)로 적는다. 시험 세트 최종 실행 S도 Fit3D는 개인 신체를 준다.
+
+## 수정 2 (사용자 요구, 지표 결과를 보기 전, 2026-11-20)
+- Fit3D 개인 신체를 세 조건으로 비교한다. (1) **SMPL-X β, 앱 경로**: Fit3D가 주는 피험자별 SMPL-X 적합(`train/<subj>/smplx/squat.json`, 프레임별 β의 중앙값)으로 SMPL-X 중립 휴식 자세 메시를 만들고, 22개 공통 관절(골반 정렬, 능형 1e-3) 최소제곱으로 SMPL 중립 β를 구한 뒤, 앱 캘리브레이션 서버와 **같은 함수**(`server/calibration_modal/body.py`의 `project_to_height`(키 = SMPL-X 메시 키) → `h36m_joints`(앱 자산 `smpl_neutral_h36m.npz`) → `bone_lengths_cm`)로 뼈 길이·어깨/골반 폭을 낸다. 실행 **XS**. SMPL-X→SMPL 변환 단계는 앱에 없는 단계다(앱 캘리브레이션은 처음부터 SMPL β). (2) **모캡 뼈 길이(상한)**: 실행 XB. (3) **개인 신체 없음**: 실행 X.
+- cm 정확도(MAE)는 세 조건 모두 HX(모캡 3D + 모캡 신체) 대비로 적는다. PT 키 오경보는 세 조건 모두 적고, 시험 세트 최종 실행 S의 Fit3D는 조건 (1)(앱 경로)로 돌린다.
+- SMPL/SMPL-X 모델과 H36M 회귀 행렬은 팀 Modal 볼륨(bpt-weights, bpt-gvhmr)에서 로컬로 받아 쓰며 저장소에 넣지 않는다. Fit3D 자료는 올리지 않는다.
