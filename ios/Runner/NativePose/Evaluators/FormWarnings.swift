@@ -2089,6 +2089,8 @@ enum FormStrictness: String, CaseIterable {
             // 잠정 (근거 부족): one-sided Ex3D good p90, no wrong-form examples.
             "squat.hipsFirstTorsoRiseDegrees": 4.4,
             "squat.valgusKneeAnkleGapRatio": 0.47,
+            // 2026-11-23 user: "지금 상태에서 할 수 있는 경고 다 적용" — old strict 7° torso swing back.
+            "row.torsoSwingRangeDegrees": 7.0,
             // Fault expansion (recorded only — withheld below): FA ≤ 5 % on the Fit3D tuning split.
             "squat.heelRiseShinRatio": 0.345,
             "pushUp.elbowFlareDegrees": 106.5, "row.legDriveDegrees": 41.0, "row.shrugElevationRise": 0.06,
@@ -2142,7 +2144,13 @@ enum FormStrictness: String, CaseIterable {
 
     /// Quiet keys (D-M-04) this mode also sends. Empty here: ai/rules-fix let strict send the two no_lockout keys only
     /// after its lockout-window fix, which was not ported; with the set-max definition they false-alarm 23–52 %.
-    var extraDeliveredKeys: Set<String> { self == .tuned ? Self.tunedExtraDeliveredKeys : [] }
+    var extraDeliveredKeys: Set<String> {
+        switch self {
+        case .tuned: return Self.tunedExtraDeliveredKeys
+        case .strict: return Self.strictExtraDeliveredKeys
+        default: return []
+        }
+    }
 
     /// Keys this mode does not send (still judged and logged): relaxed = rc1 "off".
     var withheldKeys: Set<String> {
@@ -2156,11 +2164,12 @@ enum FormStrictness: String, CaseIterable {
 
     /// Fault expansion (strict only, docs/results/fault_expansion_20261120.md): keys judged and logged but not sent
     /// (failed the tuning-set delivery conditions) / keys judged on any view (passed the view checks).
-    static let strictExpansionWithheld: Set<String> = [
-        "deadlift_bar_path", "deadlift_grip_width", "deadlift_stance_width", "pushup_elbow_flare", "pushup_hand_under_shoulder",
-        "pushup_hand_width", "row_grip_width", "row_leg_drive", "row_setup_upright", "row_shrug", "row_stance_width",
-        "squat_above_parallel", "squat_heel_rise",
-    ]
+    /// 2026-11-23 user: strict sends every squat/push-up/row key it can judge, validated or not
+    /// (fault_expansion_20261120.md lists which failed). Deadlift stays off (out of the first scope).
+    static let strictExpansionWithheld: Set<String> = ["deadlift_bar_path", "deadlift_grip_width", "deadlift_stance_width"]
+    /// Quiet keys strict also sends (same request). no_lockout stays quiet: with the set-max definition it
+    /// false-alarms 23–52 % and fires on most normal reps.
+    static let strictExtraDeliveredKeys: Set<String> = ["squat_knee_valgus", "pushup_hip_pike", "pushup_shallow", "pushup_head_up"]
     static let strictViewFreeKeys: Set<String> = ["deadlift_bar_path", "row_setup_upright"]
 
     /// Flutter / env value → mode; nil, unknown or "tuned" (candidate, not selectable from the app) = standard.

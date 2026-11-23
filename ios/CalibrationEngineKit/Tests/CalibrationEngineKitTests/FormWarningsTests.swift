@@ -408,13 +408,13 @@ final class FormWarningsTests: XCTestCase {
         }
         let strict = FormWarningTracker(exercise: .pushUp)
         FormStrictness.strict.apply(to: strict)
-        XCTAssertEqual(strict.row.torsoSwingRangeDegrees, 39.9, "re-tune failed: standard value (fault_expansion_20261120)")
+        XCTAssertEqual(strict.row.torsoSwingRangeDegrees, 7.0, "2026-11-23 user: all warnings, old strict 7° back")
         XCTAssertTrue(strict.common.enabledFeedbackKeys.isSuperset(of: ["squat_stance_width", "squat_torso_shin", "row_bar_path"]))
         XCTAssertTrue(strict.common.enabledFeedbackKeys.isDisjoint(with: FormStrictness.strictExpansionWithheld))
         XCTAssertEqual(strict.squat.hipsFirstTorsoRiseDegrees, 4.4)
         XCTAssertTrue(strict.common.enabledFeedbackKeys.isDisjoint(with: ["squat_no_lockout", "pushup_no_lockout"]),
                       "lockout-window fix not ported: no_lockout stays quiet (D-M-04)")
-        XCTAssertFalse(strict.common.enabledFeedbackKeys.contains("squat_knee_valgus"), "valgus threshold not fixed yet")
+        XCTAssertTrue(strict.common.enabledFeedbackKeys.isSuperset(of: FormStrictness.strictExtraDeliveredKeys.union(["pushup_elbow_flare", "squat_above_parallel", "row_grip_width", "row_shrug", "squat_heel_rise"])), "2026-11-23 user: strict sends every squat/push-up/row key")
         let relaxed = FormWarningTracker(exercise: .barbellRow)
         FormStrictness.relaxed.apply(to: relaxed)
         XCTAssertEqual(relaxed.row.torsoSwingRangeDegrees, 34.153)
