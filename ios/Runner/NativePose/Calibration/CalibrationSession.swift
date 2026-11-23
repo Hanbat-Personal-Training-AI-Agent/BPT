@@ -390,9 +390,7 @@ final class CalibrationSession: NSObject {
             voice.playCaptureChime()
         }
         voice.speak(update.didTimeOut ? .timeoutSummary : update.guidance, now: now)
-        if let progress = update.beepProgress {
-            voice.beep(progress: progress, now: now)
-        }
+        // 거리 비프음은 쓰지 않는다: 방향은 음성(시계/반시계 방향)으로만 안내한다.
         onUpdate(update)
     }
 

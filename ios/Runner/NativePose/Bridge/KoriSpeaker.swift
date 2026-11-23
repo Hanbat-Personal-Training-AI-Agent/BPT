@@ -8,7 +8,11 @@ import Foundation
 /// 읽는다. 키가 없거나 요청이 실패하면 iOS 기본 한국어 음성으로 대신 말한다.
 /// 같은 실행 중 다시 나온 문장은 메모리에 둔 음성을 다시 틀고, 파일로는 저장하지 않는다.
 final class KoriSpeaker: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelegate {
-    private static let voiceId = "ZZ4xhVcc83kZBfNIlIIz"
+    /// Info.plist `ElevenLabsVoiceId`(Secrets.xcconfig `ELEVENLABS_VOICE_ID`)가 있으면 그 목소리, 없으면 manbo.
+    private static let voiceId: String = {
+        let v = (Bundle.main.object(forInfoDictionaryKey: "ElevenLabsVoiceId") as? String ?? "").trimmingCharacters(in: .whitespaces)
+        return v.isEmpty || v.hasPrefix("$(") ? "ZZ4xhVcc83kZBfNIlIIz" : v
+    }()
     private static let modelId = "eleven_flash_v2_5"
     private static let maxCachedLines = 64
     /// 끼어들지 않는 대사는 앞 대사가 끝나고 이만큼 쉰 뒤에만 말한다.

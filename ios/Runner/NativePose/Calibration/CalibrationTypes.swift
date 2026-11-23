@@ -44,9 +44,9 @@ enum CalibrationView: String, CaseIterable {
     /// What to say right after this view is captured, to send the user to the next one.
     var nextStepInstruction: String {
         switch self {
-        case .front: return "왼쪽으로 돌아!"
-        case .rightfront: return "계속 돌아서 등 보여 줘!"
-        case .back: return "거의 끝! 계속 돌아!"
+        case .front: return "반시계 방향으로 돌아!"
+        case .rightfront: return "반시계 방향으로 계속 돌아서 등 보여 줘!"
+        case .back: return "거의 끝! 반시계 방향으로 계속 돌아!"
         case .leftfront: return ""
         }
     }
@@ -199,8 +199,8 @@ enum CalibrationGuidance: Equatable {
         case .straightenElbows: return "팔꿈치 쭉 펴!"
         case .widenFeet: return "다리 더 벌려!"
         case .faceCamera: return "카메라 봐 줘!"
-        case .keepTurning: return "좋아, 계속 돌아!"
-        case .turnedTooFar: return "너무 돌았어! 살짝 돌아와"
+        case .keepTurning: return "좋아, 반시계 방향으로 계속 돌아!"
+        case .turnedTooFar: return "너무 돌았어! 시계 방향으로 살짝 돌아와"
         case .faceForwardWithBody: return "고개도 몸이랑 같이 돌려!"
         case .holdStill: return "좋아, 그대로!"
         case .trackingUnavailable: return "잠깐 놓쳤어! 그대로 있어"
@@ -209,7 +209,7 @@ enum CalibrationGuidance: Equatable {
             let next = view.nextStepInstruction
             return next.isEmpty ? "\(view.koreanName) 찍었어!" : "\(view.koreanName) 찍었어! \(next)"
         case .finished: return "끝! 수고했어"
-        case .timeoutSummary: return "천천히 해도 돼! 팔 벌리고 제자리에서 돌아"
+        case .timeoutSummary: return "천천히 해도 돼! 팔 벌리고 제자리에서 반시계 방향으로 돌아"
         }
     }
 
