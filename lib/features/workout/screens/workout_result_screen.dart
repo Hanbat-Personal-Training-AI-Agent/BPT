@@ -17,6 +17,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/dto/workout_metadata_dto.dart';
 import '../../../services/workout_records_service.dart';
+import '../data/kori_feedback_lines.dart';
 import '../data/workout_evidence.dart';
 import '../data/workout_result_evidence.dart';
 import 'deep_analysis_report_screen.dart';
@@ -192,6 +193,7 @@ class _WorkoutResultScreenState extends ConsumerState<WorkoutResultScreen>
     final targetReps = r['targetReps'] as int? ?? 0;
     final evidence = WorkoutResultEvidence.fromResult(r);
     final setRecords = evidence.sets;
+    final recordedMistakes = sortedRecordedMistakes(r['feedbackCounts']);
 
     final achievementPct =
         WorkoutEvidence.completionPercent(totalReps, targetReps);
@@ -257,11 +259,19 @@ class _WorkoutResultScreenState extends ConsumerState<WorkoutResultScreen>
                                 records: setRecords,
                                 complete: evidence.completeBreakdown,
                               ),
+                              if (recordedMistakes.isNotEmpty) ...[
+                                const SizedBox(height: 16),
+                                _WarningBreakdownCard(
+                                  isKo: isKo,
+                                  mistakes: recordedMistakes,
+                                ),
+                              ],
                               const SizedBox(height: 16),
                               _FeedbackCard(
                                 isKo: isKo,
                                 records: setRecords,
                                 complete: evidence.completeBreakdown,
+                                mistakes: recordedMistakes,
                               ),
                               const SizedBox(height: 16),
                               _ReplaySection(isKo: isKo, records: setRecords),
@@ -678,16 +688,173 @@ class _SetRecordRow extends StatelessWidget {
   }
 }
 
+// ── 기록된 자세 오류 (오류별 횟수·코칭 요약) ──────────────────────────────────
+class _WarningBreakdownCard extends StatelessWidget {
+  const _WarningBreakdownCard({
+    required this.isKo,
+    required this.mistakes,
+  });
+  final bool isKo;
+  final List<MapEntry<String, int>> mistakes;
+
+  static const _barColors = [
+    Color(0xFF47FFCE),
+    AppColors.pink,
+    AppColors.purple,
+    Color(0xFF54BDFF),
+    AppColors.green,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final totalCount = mistakes.fold<int>(0, (sum, e) => sum + e.value);
+    final maxCount =
+        mistakes.fold<int>(0, (m, e) => e.value > m ? e.value : m);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppColors.grey,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                isKo ? '기록된 자세 오류' : 'Recorded form warnings',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 16,
+                ),
+              ),
+              Text(
+                isKo ? '총 $totalCount회' : 'Total $totalCount',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.45),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          for (var i = 0; i < mistakes.length; i++) ...[
+            if (i > 0) const SizedBox(height: 12),
+            _WarningBreakdownRow(
+              isKo: isKo,
+              warningKey: mistakes[i].key,
+              count: mistakes[i].value,
+              maxCount: maxCount,
+              color: _barColors[i % _barColors.length],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _WarningBreakdownRow extends StatelessWidget {
+  const _WarningBreakdownRow({
+    required this.isKo,
+    required this.warningKey,
+    required this.count,
+    required this.maxCount,
+    required this.color,
+  });
+  final bool isKo;
+  final String warningKey;
+  final int count;
+  final int maxCount;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final labels = koriMistakeLabels[warningKey];
+    final label = labels == null ? warningKey : (isKo ? labels.$1 : labels.$2);
+    final tip = koriFeedbackLines[warningKey]?.render(isKo: isKo, n: count);
+    final fraction = maxCount <= 0 ? 0.0 : (count / maxCount).clamp(0.0, 1.0);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              isKo ? '$count회' : 'x$count',
+              style: TextStyle(
+                color: color,
+                fontSize: 14,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: LayoutBuilder(
+            builder: (context, constraints) => Stack(
+              children: [
+                Container(
+                  height: 6,
+                  width: constraints.maxWidth,
+                  color: Colors.white.withValues(alpha: 0.08),
+                ),
+                Container(
+                  height: 6,
+                  width: constraints.maxWidth * fraction,
+                  color: color,
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (tip != null && tip.isNotEmpty) ...[
+          const SizedBox(height: 5),
+          Text(
+            tip,
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.6),
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              height: 1.35,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
 // ── 코리 피드백 카드 ────────────────────────────────────────────────────
 class _FeedbackCard extends StatelessWidget {
   const _FeedbackCard({
     required this.isKo,
     required this.records,
     required this.complete,
+    this.mistakes = const [],
   });
   final bool isKo;
   final List<ObservedWorkoutSet> records;
   final bool complete;
+  final List<MapEntry<String, int>> mistakes;
 
   @override
   Widget build(BuildContext context) {
@@ -695,27 +862,51 @@ class _FeedbackCard extends StatelessWidget {
       for (var i = 0; i < records.length; i++)
         if ((records[i].warningEvents ?? 0) > 0) records[i].number,
     ];
+    final top = mistakes.isNotEmpty ? mistakes.first : null;
+    final topLabels = top == null ? null : koriMistakeLabels[top.key];
+    final topLabel =
+        topLabels == null ? null : (isKo ? topLabels.$1 : topLabels.$2);
+    final totalMistakes = mistakes.fold<int>(0, (sum, e) => sum + e.value);
+
     final String message;
     final String character;
     if (!complete ||
         records.isEmpty ||
         records.any((r) => r.warningEvents == null)) {
-      character = 'assets/images/character/face2.png';
-      message = isKo
-          ? '경고 기록의 범위를 확인할 수 없어.\n수행 기록을 확인해줘.'
-          : 'Warning evidence is unavailable.\nReview the completion record.';
-    } else if (badIndices.isEmpty) {
+      if (top != null && topLabel != null) {
+        character = 'assets/images/character/worrying.png';
+        message = isKo
+            ? '자세 오류가 총 $totalMistakes회 기록됐어.\n가장 자주 나온 오류는 $topLabel(${top.value}회)야.'
+            : '$totalMistakes form warnings were recorded.\nMost frequent: $topLabel (x${top.value}).';
+      } else {
+        character = 'assets/images/character/face2.png';
+        message = isKo
+            ? '경고 기록의 범위를 확인할 수 없어.\n수행 기록을 확인해줘.'
+            : 'Warning evidence is unavailable.\nReview the completion record.';
+      }
+    } else if (badIndices.isEmpty && top == null) {
       character = 'assets/images/character/face2.png';
       message = isKo
           ? '기록된 경고는 없어.\n세트 마치느라 수고했어!'
           : 'No warnings were recorded.\nNice work completing your sets!';
+    } else if (badIndices.isEmpty && top != null && topLabel != null) {
+      character = 'assets/images/character/worrying.png';
+      message = isKo
+          ? '자세 오류가 총 $totalMistakes회 기록됐어.\n가장 자주 나온 오류는 $topLabel(${top.value}회)야.'
+          : '$totalMistakes form warnings were recorded.\nMost frequent: $topLabel (x${top.value}).';
     } else {
       character = 'assets/images/character/worrying.png';
       final setsLabelKo = badIndices.join('·');
       final setsLabelEn = badIndices.join(', ');
-      message = isKo
-          ? '$setsLabelKo세트에 경고가 기록됐어.\n세부 내용을 확인해줘.'
-          : 'Warnings were recorded on set $setsLabelEn.\nReview the details.';
+      if (top != null && topLabel != null) {
+        message = isKo
+            ? '$setsLabelKo세트에 경고가 기록됐어.\n가장 자주 나온 오류는 $topLabel(${top.value}회)야.'
+            : 'Warnings were recorded on set $setsLabelEn.\nMost frequent: $topLabel (x${top.value}).';
+      } else {
+        message = isKo
+            ? '$setsLabelKo세트에 경고가 기록됐어.\n세부 내용을 확인해줘.'
+            : 'Warnings were recorded on set $setsLabelEn.\nReview the details.';
+      }
     }
 
     return Container(

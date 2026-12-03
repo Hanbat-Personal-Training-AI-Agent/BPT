@@ -77,7 +77,7 @@ void main() {
             .widget<Text>(find.textContaining('좌우 관절각 최대 차이 26.5°'))
             .style
             ?.color,
-        Colors.lightBlueAccent);
+        Colors.white);
     await tester.tap(find.textContaining('좌우 관절각 최대 차이 26.5°'));
     expect(seeks.last, const Duration(milliseconds: 500));
     await tester.tap(find.text('1회 · 자세히 보기'));

@@ -64,6 +64,8 @@ class WorkoutRecordModel {
         if (weightRecorded) 'weightKg': weightKg,
         if (setsDetail.isNotEmpty)
           'setResults': setsDetail.map((set) => set.toStorageJson()).toList(),
+        if (feedbackCounts.isNotEmpty)
+          'feedbackCounts': Map<String, int>.of(feedbackCounts),
       };
 
   WorkoutResultEvidence get _resultEvidence =>
