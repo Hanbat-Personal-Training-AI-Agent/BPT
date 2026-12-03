@@ -83,12 +83,17 @@ def calibrated_shape(bucket, user):
     """사용자의 가장 최근 체형 스캔 β(worker.result_key 위치). 없거나 읽지 못하면 None → GVHMR 자체 β."""
     try:
         key = bucket.latest(f"results/{user}/")
-        beta = key and json.loads(bucket.get(key)).get("smplBeta")
+        payload = key and json.loads(bucket.get(key))
+        beta = payload and payload.get("smplBeta")
     except Exception:  # 저장소 오류로 접수를 막지 않는다. 리포트에 대체 체형으로 표시된다.
         return None
     if (isinstance(beta, list) and len(beta) == 10
             and all(type(b) in (int, float) and math.isfinite(b) for b in beta)):
-        return {"calibrationJobId": key.rsplit("/", 1)[-1].removesuffix(".json"), "smplBeta": beta}
+        out = {"calibrationJobId": key.rsplit("/", 1)[-1].removesuffix(".json"), "smplBeta": beta}
+        height = payload.get("userHeightCm")
+        if type(height) in (int, float) and math.isfinite(height) and height > 0:
+            out["userHeightCm"] = float(height)
+        return out
     return None
 
 
@@ -179,6 +184,10 @@ def attach(app, bucket, state, spawn, jwt_secret, call_failure):
             result["result"] = {"report": job["report"],
                                 "reportUrl": bucket.presign_get(job["reportKey"], ttl=3600),
                                 "videoUrl": bucket.presign_get(job["videoKey"], ttl=3600)}
+            if job.get("originalVideoKey"):
+                result["result"]["originalVideoUrl"] = bucket.presign_get(job["originalVideoKey"], ttl=3600)
+            if job.get("meshVideoKey"):
+                result["result"]["meshVideoUrl"] = bucket.presign_get(job["meshVideoKey"], ttl=3600)
             if "workerTiming" in job:
                 result["result"]["workerTiming"] = job["workerTiming"]
         if job["status"] == "failed":
