@@ -71,6 +71,9 @@ enum FeedbackJoint {
         "squat_depth_fade": "knee",
         "squat_knee_valgus": "knee",
         "squat_heel_rise": "knee",
+        "squat_hip_shift": "hip",
+        "squat_fast_descent": "knee",
+        "squat_excessive_lean": "back",
         "row_torso_swing": "back",
         "row_standing_up": "back",
         "row_short_pull": "elbow",
@@ -537,10 +540,12 @@ final class WorkoutChannel {
 
     /// `onReply` (test-only timing): called with Flutter's reply once its handler has completed.
     func sendUpdate(rep: Int, status: String, done: Bool, pose3d: [String: Any]? = nil, setup: [String: Any]? = nil,
+                    spatialPrep: [String: Any]? = nil,
                     onReply: ((Any?) -> Void)? = nil) {
         var arguments: [String: Any] = ["rep": rep, "status": status, "done": done]
         if let pose3d { arguments["pose3d"] = pose3d }
         if let setup { arguments["setup"] = setup }
+        if let spatialPrep { arguments["spatialPrep"] = spatialPrep }
         if let onReply {
             channel.invokeMethod("onPoseUpdate", arguments: arguments) { onReply($0) }
         } else {

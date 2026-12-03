@@ -117,6 +117,9 @@ class _NativePoseWorkoutScreenState
   ProviderSubscription<CalibrationResultStore>? _motionProfileSubscription;
   // 실시간 3D 상태 (onPoseUpdate.pose3d). null = 3D 경로 없음.
   NativePose3DStatus? _pose3d;
+  // 4단계 Spatial 운동 준비 상태 (STEP 01..04 -> exercising).
+  NativeSpatialPrepStatus? _spatialPrep;
+  String? _lastPrepVoiceId;
 
   // 실험용 개인화 준비 자세 (--dart-define=BPT_EXERCISE_SETUP=true 일 때만, 기본 꺼짐). 첫 세트 첫 렙 전까지 패널을 띄운다.
   static const bool _setupEnabled = CalibrationResultStore.enabled;
@@ -124,7 +127,7 @@ class _NativePoseWorkoutScreenState
   String _setupVariant = 'bodyweight';
   Map<String, double> _setupReference = const {};
   Map<String, double>? _bodyProfile;
-  bool _setupDismissed = false;
+  bool _setupDismissed = true;
   int? _feedbackCount;
   int _badCountThisSet = 0;
   final Set<String> _warningKeysThisSet = {};
@@ -183,7 +186,27 @@ class _NativePoseWorkoutScreenState
   @override
   void initState() {
     super.initState();
-    _alignTimer = Timer(_alignHintDuration, _startCountdown);
+    // 스쿼트 iOS는 별도 검은 대기 화면 없이 즉시 카메라 STEP 01(운동 공간 설정)로 자연스럽게 진입한다.
+    if (widget.exerciseId == 'squat' && _isIOS) {
+      _phase = _PrepPhase.live;
+      _liveStartedAt = DateTime.now();
+      _spatialPrep = const NativeSpatialPrepStatus(
+        step: 1,
+        active: true,
+        progress: 0.08,
+        messageKey: 'prep_stand',
+        messageKo: '운동할 자리에 가만히 서 있어 줘!',
+        messageEn: 'Stand still in your workout spot!',
+      );
+      _elapsedTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted) return;
+        if (!_isPaused && _spatialPrep?.active != true) {
+          setState(() => _elapsedSeconds += 1);
+        }
+      });
+    } else {
+      _alignTimer = Timer(_alignHintDuration, _startCountdown);
+    }
     if (_setupEnabled) _loadSetup();
     if (MotionObserverProfileBridge.enabled) {
       WidgetsBinding.instance.addObserver(this);
@@ -222,7 +245,22 @@ class _NativePoseWorkoutScreenState
 
   void _resetSetup() {
     _channel?.invokeMethod<void>(NativePoseChannel.resetSetup);
-    setState(() => _setupStatus = null);
+    _lastPrepVoiceId = null;
+    setState(() {
+      _setupStatus = null;
+      _feedbackKey = null;
+      _feedbackCount = null;
+      if (widget.exerciseId == 'squat' && _isIOS) {
+        _spatialPrep = const NativeSpatialPrepStatus(
+          step: 1,
+          active: true,
+          progress: 0.08,
+          messageKey: 'prep_stand',
+          messageKo: '운동할 자리에 가만히 서 있어 줘!',
+          messageEn: 'Stand still in your workout spot!',
+        );
+      }
+    });
   }
 
   Future<void> _saveSetupReference() async {
@@ -319,6 +357,31 @@ class _NativePoseWorkoutScreenState
       if (_setupEnabled) {
         final setup = NativeSetupStatus.parse(args);
         if (setup != null && mounted) setState(() => _setupStatus = setup);
+      }
+      final spatialPrep = NativeSpatialPrepStatus.parse(args);
+      if (spatialPrep != null && mounted) {
+        final finishedPrepNow =
+            (_spatialPrep?.active == true) && !spatialPrep.active;
+        setState(() {
+          _spatialPrep = spatialPrep;
+          if (finishedPrepNow) {
+            _liveStartedAt = DateTime.now();
+            _setStartRep = rep;
+            _feedbackKey = null;
+            _feedbackCount = null;
+          }
+        });
+        final vid = spatialPrep.voiceId;
+        if (vid != null &&
+            vid != _lastPrepVoiceId &&
+            !_voiceMuted &&
+            !_isPaused) {
+          _lastPrepVoiceId = vid;
+          final msg = spatialPrep.message(isKo: _isKo);
+          if (msg.isNotEmpty) {
+            KoriVoiceService.speak(msg, isKo: _isKo, interrupt: false);
+          }
+        }
       }
       _onNativeUpdate(rep);
     } else if (call.method ==
@@ -618,9 +681,11 @@ class _NativePoseWorkoutScreenState
     }
 
     final exercise = findExercise(widget.exerciseId);
-    final elapsedSeconds = _liveStartedAt == null
-        ? 0
-        : DateTime.now().difference(_liveStartedAt!).inSeconds;
+    final elapsedSeconds = _elapsedSeconds > 0
+        ? _elapsedSeconds
+        : (_liveStartedAt == null
+            ? 0
+            : DateTime.now().difference(_liveStartedAt!).inSeconds);
 
     final totalBad = performedSets.fold<int>(0, (sum, r) => sum + r.badCount);
 
@@ -818,8 +883,10 @@ class _NativePoseWorkoutScreenState
                 isPaused: _isPaused,
                 onTogglePause: _togglePause,
                 onEnd: _confirmEnd,
+                onRecalibrate: _resetSetup,
                 voiceMuted: _voiceMuted,
                 onToggleVoice: _toggleVoiceMuted,
+                spatialPrep: _spatialPrep,
               ),
             ),
           ),
@@ -851,6 +918,7 @@ class _NativePoseWorkoutScreenState
           ),
         if (!_setComplete &&
             !_workoutComplete &&
+            _spatialPrep?.active != true &&
             _pose3d?.message(isKo: isKo) != null)
           Positioned(
             left: 16,
@@ -1057,8 +1125,10 @@ class _LiveHud extends StatelessWidget {
     required this.isPaused,
     required this.onTogglePause,
     required this.onEnd,
+    required this.onRecalibrate,
     required this.voiceMuted,
     required this.onToggleVoice,
+    this.spatialPrep,
   });
 
   final bool isKo;
@@ -1076,8 +1146,12 @@ class _LiveHud extends StatelessWidget {
   final bool isPaused;
   final VoidCallback onTogglePause;
   final VoidCallback onEnd;
+  final VoidCallback onRecalibrate;
   final bool voiceMuted;
   final VoidCallback onToggleVoice;
+  final NativeSpatialPrepStatus? spatialPrep;
+
+  bool get _isPrepActive => spatialPrep != null && spatialPrep!.active;
 
   String get _elapsedLabel {
     final m = (elapsedSeconds ~/ 60).toString().padLeft(2, '0');
@@ -1101,8 +1175,8 @@ class _LiveHud extends StatelessWidget {
           Container(
             width: 8,
             height: 8,
-            decoration: const BoxDecoration(
-              color: AppColors.red,
+            decoration: BoxDecoration(
+              color: _isPrepActive ? AppColors.green : AppColors.red,
               shape: BoxShape.circle,
             ),
           ),
@@ -1150,6 +1224,7 @@ class _LiveHud extends StatelessWidget {
         exerciseId: exerciseId,
         feedbackKey: feedbackKey,
         feedbackCount: feedbackCount,
+        spatialPrep: _isPrepActive ? spatialPrep : null,
       );
 
   Widget _actionButtons() => Row(
@@ -1174,41 +1249,85 @@ class _LiveHud extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _nameTimePill(),
-              _SoundToggleButton(muted: voiceMuted, onTap: onToggleVoice),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _SoundToggleButton(muted: voiceMuted, onTap: onToggleVoice),
+                  const SizedBox(width: 6),
+                  if (_isPrepActive)
+                    _TopIconActionButton(
+                      icon: Icons.refresh_rounded,
+                      backgroundColor: AppColors.grey,
+                      iconColor: Colors.white,
+                      onTap: onRecalibrate,
+                    )
+                  else
+                    _TopIconActionButton(
+                      icon: isPaused
+                          ? Icons.play_arrow_rounded
+                          : Icons.pause_rounded,
+                      backgroundColor:
+                          isPaused ? AppColors.green : AppColors.pink,
+                      iconColor: AppColors.black,
+                      onTap: onTogglePause,
+                    ),
+                  const SizedBox(width: 6),
+                  _TopIconActionButton(
+                    icon: Icons.stop_rounded,
+                    backgroundColor: AppColors.grey,
+                    iconColor: Colors.white,
+                    onTap: onEnd,
+                  ),
+                ],
+              ),
             ],
           ),
         ),
-        const SizedBox(height: 14),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _repsCard(),
-              const Spacer(),
-              _setCard(),
-            ],
-          ),
+        const SizedBox(height: 10),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 280),
+          switchInCurve: Curves.easeOut,
+          switchOutCurve: Curves.easeOut,
+          child: _isPrepActive
+              ? Opacity(
+                  key: const ValueKey('prep_4bar'),
+                  opacity: spatialPrep!.fadeOutAlpha.clamp(0.0, 1.0),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: _SpatialPrepProgressBar(
+                      step: spatialPrep!.step,
+                      progress: spatialPrep!.progress,
+                    ),
+                  ),
+                )
+              : Padding(
+                  key: const ValueKey('workout_counters'),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _repsCard(),
+                      const Spacer(),
+                      _setCard(),
+                    ],
+                  ),
+                ),
         ),
         const Spacer(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+          padding: EdgeInsets.fromLTRB(16, 0, 16, _isPrepActive ? 8 : 6),
           child: _feedbackRow(),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: _SetProgressBar(currentSet: currentSet, totalSets: totalSets),
-        ),
-        const SizedBox(height: 10),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-          child: _actionButtons(),
-        ),
+        if (!_isPrepActive)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: _SetProgressBar(currentSet: currentSet, totalSets: totalSets),
+          ),
       ],
     );
   }
@@ -1404,7 +1523,7 @@ class _StatCard extends StatelessWidget {
 /// 음소거 토글 버튼: 탭할 때마다 스피커 ↔ 음소거 아이콘으로 바뀐다.
 class _SoundToggleButton extends StatelessWidget {
   const _SoundToggleButton(
-      {required this.muted, required this.onTap, this.radius = 14});
+      {required this.muted, required this.onTap, this.radius = 12});
 
   final bool muted;
   final VoidCallback onTap;
@@ -1415,8 +1534,8 @@ class _SoundToggleButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 44,
-        height: 44,
+        width: 40,
+        height: 40,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: AppColors.grey,
@@ -1427,6 +1546,38 @@ class _SoundToggleButton extends StatelessWidget {
           color: Colors.white,
           size: 18,
         ),
+      ),
+    );
+  }
+}
+
+/// 상단 우측 컴팩트 아이콘 버튼 (소리 버튼과 동일한 크기·모서리로 쉬기/끝내기 배치).
+class _TopIconActionButton extends StatelessWidget {
+  const _TopIconActionButton({
+    required this.icon,
+    required this.backgroundColor,
+    required this.iconColor,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color backgroundColor;
+  final Color iconColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40,
+        height: 40,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(icon, color: iconColor, size: 19),
       ),
     );
   }
@@ -1455,11 +1606,13 @@ class _KoriFeedbackRow extends StatelessWidget {
     required this.exerciseId,
     required this.feedbackKey,
     required this.feedbackCount,
+    this.spatialPrep,
   });
   final bool isKo;
   final String exerciseId;
   final String? feedbackKey;
   final int? feedbackCount;
+  final NativeSpatialPrepStatus? spatialPrep;
 
   @override
   Widget build(BuildContext context) {
@@ -1469,101 +1622,140 @@ class _KoriFeedbackRow extends StatelessWidget {
     final String title;
     final String subtitle;
 
-    final line = koriFeedbackLines[feedbackKey];
-    if (line == null) {
-      characterAsset = 'assets/images/character/considering.png';
-      bubbleColor = AppColors.purple;
+    if (spatialPrep != null &&
+        spatialPrep!.active &&
+        spatialPrep!.message(isKo: isKo).isNotEmpty) {
+      final isReady = spatialPrep!.step == 4 ||
+          spatialPrep!.messageKey == 'prep_floor_ok' ||
+          spatialPrep!.messageKey == 'prep_heels_ok' ||
+          spatialPrep!.messageKey == 'prep_done';
+      characterAsset = isReady
+          ? 'assets/images/character/cheering.png'
+          : 'assets/images/character/advice.png';
+      bubbleColor = AppColors.green;
       textColor = AppColors.black;
-      title = isKo ? '준비되면 시작해보자!' : "Start whenever you're ready!";
-      subtitle = isKo
-          ? (_idleTipsKo[exerciseId] ?? _idleTipsKo['squat']!)
-          : (_idleTipsEn[exerciseId] ?? _idleTipsEn['squat']!);
-    } else {
-      switch (line.kind) {
-        case KoriFeedbackKind.praise:
-          characterAsset = 'assets/images/character/cheering.png';
-          bubbleColor = AppColors.green;
-          textColor = AppColors.black;
-        case KoriFeedbackKind.warning:
-          characterAsset = 'assets/images/character/worrying.png';
-          bubbleColor = AppColors.pink;
-          textColor = AppColors.black;
-        case KoriFeedbackKind.setup:
-          characterAsset = 'assets/images/character/considering.png';
-          bubbleColor = AppColors.purple;
-          textColor = AppColors.black;
-      }
-      final parts = splitKoriLine(line.render(isKo: isKo, n: feedbackCount));
+      final parts = splitKoriLine(spatialPrep!.message(isKo: isKo));
       title = parts.title;
       subtitle = parts.subtitle;
+    } else {
+      final line = koriFeedbackLines[feedbackKey];
+      if (line == null) {
+        characterAsset = 'assets/images/character/considering.png';
+        bubbleColor = AppColors.purple;
+        textColor = AppColors.black;
+        title = isKo
+            ? (_idleTipsKo[exerciseId] ?? '준비되면 시작해보자!')
+            : (_idleTipsEn[exerciseId] ?? "Start whenever you're ready!");
+        subtitle = '';
+      } else {
+        switch (line.kind) {
+          case KoriFeedbackKind.praise:
+            characterAsset = 'assets/images/character/cheering.png';
+            bubbleColor = AppColors.green;
+            textColor = AppColors.black;
+          case KoriFeedbackKind.warning:
+            characterAsset = 'assets/images/character/worrying.png';
+            bubbleColor = AppColors.pink;
+            textColor = AppColors.black;
+          case KoriFeedbackKind.setup:
+            characterAsset = 'assets/images/character/considering.png';
+            bubbleColor = AppColors.purple;
+            textColor = AppColors.black;
+        }
+        final parts = splitKoriLine(line.render(isKo: isKo, n: feedbackCount));
+        title = parts.title;
+        subtitle = parts.subtitle;
+      }
     }
 
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        SizedBox(
-          width: 90 - 16,
-          height: 90,
-          child: OverflowBox(
-            minWidth: 90,
-            maxWidth: 90,
-            alignment: Alignment.centerRight,
-            child: Transform.translate(
-              offset: const Offset(0, 10),
-              child: Image.asset(
-                characterAsset,
-                width: 90,
-                height: 90,
-              ),
-            ),
-          ),
+        Image.asset(
+          characterAsset,
+          width: 54,
+          height: 54,
         ),
         const SizedBox(width: 6),
         Expanded(
-          child: Transform.translate(
-            offset: const Offset(0, -10),
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-              decoration: BoxDecoration(
-                color: bubbleColor,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(22),
-                  topRight: Radius.circular(22),
-                  bottomRight: Radius.circular(22),
-                  bottomLeft: Radius.circular(3),
-                ),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: bubbleColor,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(18),
+                topRight: Radius.circular(18),
+                bottomRight: Radius.circular(18),
+                bottomLeft: Radius.circular(4),
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: textColor,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    height: 1.18,
+                  ),
+                ),
+                if (subtitle.isNotEmpty) ...[
+                  const SizedBox(height: 2),
                   Text(
-                    title,
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: textColor,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      height: 1.1,
+                      color: textColor.withValues(alpha: 0.78),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      height: 1.15,
                     ),
                   ),
-                  if (subtitle.isNotEmpty) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        color: textColor.withValues(alpha: 0.75),
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        height: 1.1,
-                      ),
-                    ),
-                  ],
                 ],
-              ),
+              ],
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// 상단 4단계 가로형 Progress Bar (신체 분석 화면의 기존 BPT 4-Segment 스타일 재사용).
+class _SpatialPrepProgressBar extends StatelessWidget {
+  const _SpatialPrepProgressBar({required this.step, required this.progress});
+  final int step; // 1..4
+  final double progress; // 0..1 within active step
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        for (var i = 0; i < 4; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(3),
+              child: LinearProgressIndicator(
+                value: (i + 1) < step
+                    ? 1.0
+                    : (i + 1) == step
+                        ? (step == 4 ? 1.0 : progress.clamp(0.12, 1.0))
+                        : 0.0,
+                minHeight: 5,
+                backgroundColor: Colors.white.withValues(alpha: 0.18),
+                valueColor: const AlwaysStoppedAnimation(AppColors.green),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

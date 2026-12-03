@@ -57,6 +57,46 @@ enum PoseOverlayRenderer {
         }
     }
 
+    /// Original neon style focused on the active exercise body segments:
+    /// stays clean glowing neon lime normally, and ONLY turns affected segments neon red when a strong fault occurs.
+    static func drawNeonWorkout(
+        _ k: [PoseKeypoint],
+        segments: [OverlaySegment],
+        redSegments: Set<OverlaySegment>,
+        in context: inout GraphicsContext,
+        point: (PoseKeypoint) -> CGPoint
+    ) {
+        guard k.count == 17 else { return }
+        let seen = k.map { $0.confidence >= minConfidence }
+        let limeColor = Color(red: green.x, green: green.y, blue: green.z)
+        let redColor = Color(red: red.x, green: red.y, blue: red.z)
+        var drawnJoints: [Int: Bool] = [:] // joint index -> isRed
+
+        for seg in segments {
+            guard case let .edge(a, b) = seg, seen[a], seen[b] else { continue }
+            var p = Path()
+            p.move(to: point(k[a]))
+            p.addLine(to: point(k[b]))
+            let isRed = redSegments.contains(seg)
+            glow(p, color: isRed ? redColor : limeColor, opacity: isRed ? 1.0 : 0.92, in: &context)
+            drawnJoints[a] = (drawnJoints[a] ?? false) || isRed
+            drawnJoints[b] = (drawnJoints[b] ?? false) || isRed
+        }
+
+        for (i, isRed) in drawnJoints {
+            let p = point(k[i])
+            let haloColor = isRed ? redColor : limeColor
+            context.fill(
+                Path(ellipseIn: CGRect(x: p.x - 6.0, y: p.y - 6.0, width: 12, height: 12)),
+                with: .color(haloColor.opacity(isRed ? 0.55 : 0.35))
+            )
+            context.fill(
+                Path(ellipseIn: CGRect(x: p.x - 3.5, y: p.y - 3.5, width: 7, height: 7)),
+                with: .color(.white.opacity(0.95))
+            )
+        }
+    }
+
     /// Neon look without blur filters (cheap at 30 fps): two wide faint strokes, the core line, a thin bright centre.
     private static func glow(_ path: Path, color: Color, opacity: Double, in context: inout GraphicsContext) {
         for (width, alpha) in [(16.0, 0.10), (9.0, 0.22)] {

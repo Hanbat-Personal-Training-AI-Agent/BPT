@@ -138,8 +138,9 @@ struct SquatFormConfig {
     var leanDriftDegrees = 8.0
     /// squat_depth_fade (참고): mean min knee angle of the last N reps − first N reps above this (deg). 임시값 — 테스트 영상으로 조정
     var depthFadeDegrees = 10.0
-    /// squat_knee_valgus (우선, front view): knee gap / ankle gap below this from the bottom through the ascent. 임시값 — 테스트 영상으로 조정
-    var valgusKneeAnkleGapRatio = 1.0
+    /// squat_knee_valgus (우선, front view): knee gap / ankle gap below this from the bottom through the ascent.
+    /// Tuned per exercise_form_reference.md §1.5 #1 (0.78 avoids false alarms on normal 0.90-0.96 oblique squats).
+    var valgusKneeAnkleGapRatio = 0.78
     /// squat_heel_rise (개선, Halpe26 only): (heel y − big-toe y) / shin drops by more than this vs the rep start. 임시값 — 테스트 영상으로 조정
     var heelRiseShinRatio = 0.05
     /// squat_heel_rise: off for now (not judged with either model; the metric is still logged).

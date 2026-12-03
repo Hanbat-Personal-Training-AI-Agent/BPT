@@ -216,8 +216,20 @@ const List<KoriFeedbackLine> _lines = [
   KoriFeedbackLine(
     key: 'squat_heel_rise',
     kind: KoriFeedbackKind.warning,
-    ko: '뒤꿈치 바닥에 붙여!',
+    ko: '뒤꿈치가 살짝 들렸어. 발 전체로 바닥을 눌러 줘!',
     en: 'Your heels lifted! Press the floor with your whole foot',
+  ),
+  KoriFeedbackLine(
+    key: 'squat_hip_shift',
+    kind: KoriFeedbackKind.warning,
+    ko: '골반이 한쪽으로 쏠렸어. 양발 중앙으로 무게를 맞춰 봐!',
+    en: 'Your hips shifted to one side. Center your weight between both feet!',
+  ),
+  KoriFeedbackLine(
+    key: 'squat_fast_descent',
+    kind: KoriFeedbackKind.warning,
+    ko: '조금만 천천히 제어하면서 내려가 봐!',
+    en: 'Lower a bit slower with control!',
   ),
   KoriFeedbackLine(
     key: 'squat_stance_width',
@@ -236,6 +248,12 @@ const List<KoriFeedbackLine> _lines = [
     kind: KoriFeedbackKind.warning,
     ko: '상체를 정강이랑 나란히!',
     en: 'Keep your back in line with your shins!',
+  ),
+  KoriFeedbackLine(
+    key: 'squat_excessive_lean',
+    kind: KoriFeedbackKind.warning,
+    ko: '상체가 너무 숙여졌어! 가슴을 살짝 세워 줘.',
+    en: 'Your torso leaned too far forward! Lift your chest.',
   ),
 
   // 바벨로우
@@ -363,7 +381,7 @@ final Map<String, KoriFeedbackLine> koriFeedbackLines = {
   for (final line in _lines) line.key: line,
 };
 
-/// 리포트 "자주 나온 실수"에 쓰는 경고 키별 짧은 이름 (한국어, 영어).
+/// 결과 화면·리포트 "자주 나온 실수"에 쓰는 경고 키별 짧은 이름 (한국어, 영어).
 const Map<String, (String, String)> koriMistakeLabels = {
   'bench_hips_up': ('엉덩이 높이 변화', 'Hip height change'),
   'bench_shallow': ('내리는 범위 감소', 'Lowering range reduced'),
@@ -371,6 +389,9 @@ const Map<String, (String, String)> koriMistakeLabels = {
   'deadlift_hips_first': ('엉덩이 선행 상승 후보', 'Possible early hip rise'),
   'deadlift_no_lockout': ('상단 엉덩이 폄 확인', 'Check top hip extension'),
   'deadlift_lean_back': ('상단 뒤 기울임 후보', 'Possible backward lean'),
+  'deadlift_stance_width': ('발 간격', 'Stance width'),
+  'deadlift_grip_width': ('그립 간격', 'Grip width'),
+  'deadlift_bar_path': ('바 경로 이탈', 'Bar path off mid-foot'),
 
   'pushup_hip_sag': ('엉덩이 처짐', 'Hips sagging'),
   'pushup_hip_pike': ('엉덩이 들림', 'Hips piking'),
@@ -380,6 +401,10 @@ const Map<String, (String, String)> koriMistakeLabels = {
   'pushup_head_up': ('고개 듦', 'Head lifted'),
   'pushup_hand_position': ('손 위치', 'Hand position'),
   'pushup_depth_fade': ('갈수록 얕아짐', 'Depth fading'),
+  'pushup_elbow_flare': ('팔꿈치 벌어짐', 'Elbows flaring'),
+  'pushup_hand_width': ('손 간격', 'Hand width'),
+  'pushup_hand_under_shoulder': ('손 위치(어깨 아래)', 'Hands under shoulders'),
+
   'squat_hips_first': ('엉덩이 먼저 올라옴', 'Hips rising first'),
   'squat_shallow': ('앉는 깊이 부족', 'Shallow depth'),
   'squat_no_lockout': ('덜 일어섬', 'No lockout'),
@@ -387,12 +412,44 @@ const Map<String, (String, String)> koriMistakeLabels = {
   'squat_depth_fade': ('갈수록 얕아짐', 'Depth fading'),
   'squat_knee_valgus': ('무릎 안쪽 모임', 'Knees caving in'),
   'squat_heel_rise': ('뒤꿈치 들림', 'Heels lifting'),
+  'squat_hip_shift': ('골반 좌우 쏠림', 'Lateral hip shift'),
+  'squat_stance_width': ('발 너비', 'Stance width'),
+  'squat_above_parallel': ('허벅지 수평 미달', 'Above parallel'),
+  'squat_torso_shin': ('상체·정강이 각도 차이', 'Torso-shin mismatch'),
+  'squat_fast_descent': ('너무 빠른 하강', 'Fast descent'),
+  'squat_excessive_lean': ('상체 과도한 숙임', 'Excessive forward lean'),
+
   'row_torso_swing': ('상체 반동', 'Torso swinging'),
   'row_standing_up': ('상체 일어섬', 'Standing up'),
   'row_short_pull': ('당기기 부족', 'Short pull'),
   'row_head_up': ('고개 듦', 'Head lifted'),
   'row_shrug': ('어깨 으쓱', 'Shoulder shrug'),
+  'row_setup_upright': ('상체 숙임 부족', 'Torso too upright'),
+  'row_leg_drive': ('다리 반동', 'Leg drive'),
+  'row_bar_path': ('바 경로 이탈', 'Bar path off mid-foot'),
+  'row_grip_width': ('그립 간격', 'Grip width'),
+  'row_stance_width': ('발 간격', 'Stance width'),
 };
+
+/// 결과·기록의 `feedbackCounts`에서 앱이 아는 자세 경고 키만 추려 횟수 내림차순으로 돌려준다.
+List<MapEntry<String, int>> sortedRecordedMistakes(Object? rawCounts) {
+  if (rawCounts is! Map) return const [];
+  final entries = <MapEntry<String, int>>[];
+  for (final e in rawCounts.entries) {
+    final key = e.key?.toString();
+    final value = e.value;
+    if (key == null || value is! num) continue;
+    final count = value.toInt();
+    if (count > 0 && koriMistakeLabels.containsKey(key)) {
+      entries.add(MapEntry(key, count));
+    }
+  }
+  entries.sort((a, b) {
+    final byCount = b.value.compareTo(a.value);
+    return byCount != 0 ? byCount : a.key.compareTo(b.key);
+  });
+  return entries;
+}
 
 /// 경고 키의 운동 id (키 앞부분 기준). 알 수 없으면 null.
 String? koriMistakeExerciseId(String key) {

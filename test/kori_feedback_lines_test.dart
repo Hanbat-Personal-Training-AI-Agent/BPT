@@ -14,7 +14,8 @@ void main() {
       'pushup_hand_under_shoulder',
       'squat_hips_first', 'squat_shallow', 'squat_no_lockout', 'squat_lean_drift',
       'squat_depth_fade', 'squat_knee_valgus', 'squat_heel_rise',
-      'squat_stance_width', 'squat_above_parallel', 'squat_torso_shin',
+      'squat_hip_shift', 'squat_stance_width', 'squat_above_parallel',
+      'squat_torso_shin', 'squat_fast_descent', 'squat_excessive_lean',
       'row_torso_swing', 'row_standing_up', 'row_short_pull', 'row_head_up',
       'row_shrug', 'row_setup_upright', 'row_leg_drive', 'row_bar_path',
       'row_grip_width', 'row_stance_width',
@@ -23,6 +24,32 @@ void main() {
       'set_summary',
     ];
     expect(koriFeedbackLines.keys.toSet(), keys.toSet());
+  });
+
+  test('모든 자세 경고 키는 결과/리포트용 라벨을 가진다', () {
+    final warningKeys = koriFeedbackLines.values
+        .where((line) => line.kind == KoriFeedbackKind.warning)
+        .map((line) => line.key)
+        .toSet();
+    expect(koriMistakeLabels.keys.toSet(), containsAll(warningKeys));
+  });
+
+  test('sortedRecordedMistakes는 알려진 양수 경고만 빈도순으로 정렬한다', () {
+    final sorted = sortedRecordedMistakes({
+      'squat_heel_rise': 1,
+      'squat_hip_shift': 3,
+      'squat_fast_descent': 2,
+      'squat_excessive_lean': 0,
+      'unknown_key': 9,
+    });
+    expect(
+      sorted.map((e) => (e.key, e.value)).toList(),
+      [
+        ('squat_hip_shift', 3),
+        ('squat_fast_descent', 2),
+        ('squat_heel_rise', 1),
+      ],
+    );
   });
 
   test('{reps} {k} 를 채운다', () {
