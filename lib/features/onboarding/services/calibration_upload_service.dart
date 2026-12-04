@@ -9,16 +9,29 @@ import '../../../core/network/api_client.dart';
 import '../../auth/providers/auth_provider.dart';
 import 'calibration_measurements.dart';
 
-/// Independent of the existing Spring API. No endpoint means no network request.
+/// Independent of the existing Spring API.
+/// Defaults point to the deployed Modal API & R2 storage host; override with
+/// `--dart-define=CALIBRATION_API_BASE_URL=...` and `--dart-define=CALIBRATION_STORAGE_HOSTS=...`.
 class CalibrationUploadConfig {
   const CalibrationUploadConfig({
     this.apiBaseUrl = '',
     this.storageHosts = const [],
   });
 
+  static const defaultApiBaseUrl =
+      'https://hqbfgym--bpt-calibration-api.modal.run/v1';
+  static const defaultStorageHosts =
+      '1de0e5ab10d7233b02491befb246f0ff.r2.cloudflarestorage.com';
+
   factory CalibrationUploadConfig.fromEnvironment() => CalibrationUploadConfig(
-        apiBaseUrl: const String.fromEnvironment('CALIBRATION_API_BASE_URL'),
-        storageHosts: const String.fromEnvironment('CALIBRATION_STORAGE_HOSTS')
+        apiBaseUrl: const String.fromEnvironment(
+          'CALIBRATION_API_BASE_URL',
+          defaultValue: defaultApiBaseUrl,
+        ),
+        storageHosts: const String.fromEnvironment(
+          'CALIBRATION_STORAGE_HOSTS',
+          defaultValue: defaultStorageHosts,
+        )
             .split(',')
             .map((host) => host.trim().toLowerCase())
             .where((host) => host.isNotEmpty)

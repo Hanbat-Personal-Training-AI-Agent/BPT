@@ -39,6 +39,7 @@ void main() {
       'DeviceOrientation.landscapeRight',
     ]);
     expect(find.text('폰은 가로로, 거치대에 고정해줘'), findsOneWidget);
+    expect(find.textContaining('120° 사선', findRichText: true), findsOneWidget);
     expect(find.text('도움말'), findsNothing);
     // 가로 배치: 그림은 왼쪽, 설명과 시작 버튼은 오른쪽.
     final image = find
@@ -54,13 +55,27 @@ void main() {
     ]);
   });
 
-  testWidgets('other exercises stay portrait with a vertical phone',
+  testWidgets('squat guide stays portrait with 45° oblique floor guide copy',
       (tester) async {
     await show(tester, 'squat', const Size(393, 852));
 
     expect(orientations, isEmpty);
+    expect(find.textContaining('45° 사선', findRichText: true), findsWidgets);
+    expect(find.textContaining('45° 사선 발 가이드', findRichText: true),
+        findsOneWidget);
+    expect(find.textContaining('120°', findRichText: true), findsNothing);
     expect(find.text('폰은 세로로, 거치대에 고정해줘'), findsOneWidget);
     expect(find.text('도움말'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('barbell-row guide matches squat 45° oblique angle',
+      (tester) async {
+    await show(tester, 'barbell-row', const Size(393, 852));
+
+    expect(orientations, isEmpty);
+    expect(find.textContaining('45° 사선', findRichText: true), findsOneWidget);
+    expect(find.textContaining('120°', findRichText: true), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

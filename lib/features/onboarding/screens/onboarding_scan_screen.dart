@@ -109,8 +109,15 @@ class _OnboardingScanScreenState extends ConsumerState<OnboardingScanScreen> {
       return;
     }
     _channel!.invokeMethod<void>('start', {
-      'userHeightCm': ref.read(onboardingProvider).heightCm,
+      'userHeightCm': _userHeightCm(),
     });
+  }
+
+  /// 계정에 저장된 키를 쓴다. 온보딩에서는 목표 화면이 이미 저장했고, 홈·프로필에서 다시 찍을 때
+  /// 온보딩 상태는 기본값(176)이라 그 값을 보내면 틀린 키로 체형을 맞춘다.
+  double _userHeightCm() {
+    final saved = ref.read(authNotifierProvider).currentUser?.heightCm ?? 0;
+    return saved > 0 ? saved : ref.read(onboardingProvider).heightCm;
   }
 
   Future<dynamic> _handleNativeCall(MethodCall call) async {
@@ -370,6 +377,20 @@ class CalibrationScanOverlay extends StatelessWidget {
                 ),
               ),
             IgnorePointer(
+              child: SafeArea(
+                child: Align(
+                  alignment: Alignment.topRight,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 136, right: 16),
+                    child: _PoseReferenceCard(
+                      view: view,
+                      isPassing: isPassing,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            IgnorePointer(
               child: AnimatedOpacity(
                 opacity: flash ? 0.85 : 0,
                 duration: Duration(milliseconds: flash ? 40 : 260),
@@ -571,6 +592,72 @@ class _DebugButton extends StatelessWidget {
 }
 
 enum _ChipState { done, active, waiting }
+
+/// 우측 상단에 작게 띄우는 현재 방향 코리 자세 참고 카드 (앞·뒤·좌·우 직관 구분).
+class _PoseReferenceCard extends StatelessWidget {
+  const _PoseReferenceCard({
+    required this.view,
+    required this.isPassing,
+  });
+
+  final String view;
+  final bool isPassing;
+
+  static (String asset, String caption) _specFor(String view) => switch (view) {
+        'rightfront' => ('assets/images/character/guide_left.png', '← 왼쪽으로'),
+        'back' => ('assets/images/character/guide_back.png', '등 보이기'),
+        'leftfront' => ('assets/images/character/guide_right.png', '오른쪽으로 →'),
+        _ => ('assets/images/character/guide_front.png', '정면 보기'),
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final (asset, caption) = _specFor(view);
+    final borderColor = isPassing
+        ? AppColors.green.withValues(alpha: 0.9)
+        : Colors.white.withValues(alpha: 0.22);
+
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 220),
+      child: Container(
+        key: ValueKey(view),
+        width: 78,
+        padding: const EdgeInsets.fromLTRB(6, 7, 6, 6),
+        decoration: BoxDecoration(
+          color: const Color(0xFF141414).withValues(alpha: 0.78),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: borderColor, width: 1.4),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              asset,
+              width: 58,
+              height: 62,
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+            ),
+            const SizedBox(height: 3),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                caption,
+                maxLines: 1,
+                style: TextStyle(
+                  color: isPassing ? AppColors.green : AppColors.white,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.3,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class _PoseChip extends StatelessWidget {
   const _PoseChip({required this.label, required this.state});

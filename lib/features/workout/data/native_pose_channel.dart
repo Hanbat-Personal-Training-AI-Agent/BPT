@@ -204,3 +204,57 @@ class NativeSetupStatus {
     );
   }
 }
+
+/// `onPoseUpdate` 의 `spatialPrep` — 바닥 캘리브레이션 + 4단계 운동 준비 상태 (STEP 01..04 → exercising).
+class NativeSpatialPrepStatus {
+  const NativeSpatialPrepStatus({
+    required this.step,
+    required this.active,
+    this.progress = 0,
+    this.fadeOutAlpha = 1,
+    this.messageKey = '',
+    this.messageKo = '',
+    this.messageEn = '',
+    this.voiceId,
+    this.showMinimap = false,
+    this.floorLocked = false,
+    this.pitchCalibrated = false,
+    this.calPitchDeg = 0,
+  });
+
+  /// 1: 공간 설정, 2: 뒤꿈치 정렬, 3: 발끝 방향 정렬, 4: 준비 완료, 0: 운동 중
+  final int step;
+  final bool active;
+  final double progress;
+  final double fadeOutAlpha;
+  final String messageKey;
+  final String messageKo;
+  final String messageEn;
+  final String? voiceId;
+  final bool showMinimap;
+  final bool floorLocked;
+  final bool pitchCalibrated;
+  final double calPitchDeg;
+
+  String message({required bool isKo}) => isKo ? messageKo : messageEn;
+
+  static NativeSpatialPrepStatus? parse(Object? arguments) {
+    if (arguments is! Map) return null;
+    final p = arguments['spatialPrep'];
+    if (p is! Map || p['step'] is! num) return null;
+    return NativeSpatialPrepStatus(
+      step: (p['step'] as num).toInt(),
+      active: p['active'] == true,
+      progress: (p['progress'] as num?)?.toDouble() ?? 0.0,
+      fadeOutAlpha: (p['fadeOutAlpha'] as num?)?.toDouble() ?? 1.0,
+      messageKey: p['messageKey'] as String? ?? '',
+      messageKo: p['messageKo'] as String? ?? '',
+      messageEn: p['messageEn'] as String? ?? '',
+      voiceId: p['voiceId'] as String?,
+      showMinimap: p['showMinimap'] == true,
+      floorLocked: p['floorLocked'] == true,
+      pitchCalibrated: p['pitchCalibrated'] == true,
+      calPitchDeg: (p['calPitchDeg'] as num?)?.toDouble() ?? 0.0,
+    );
+  }
+}

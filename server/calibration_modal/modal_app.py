@@ -15,7 +15,7 @@ import modal
 app = modal.App("bpt-calibration")
 secrets = [modal.Secret.from_name("bpt-r2"), modal.Secret.from_name("bpt-jwt")]
 weights = modal.Volume.from_name("bpt-weights", create_if_missing=True)
-SOURCES = ("body", "checks", "service", "storage", "worker", "deep_analysis", "deep_metrics", "deep_worker")
+SOURCES = ("body", "checks", "service", "storage", "worker", "deep_analysis", "deep_metrics", "smpl_kinematics", "deep_worker")
 
 image = (
     modal.Image.debian_slim(python_version="3.12")
@@ -84,7 +84,7 @@ deep_image = (
     .add_local_file(REPO / "scripts/deep_analysis/gvhmr_runner.py",
                     "/root/gvhmr_runner.py", copy=True)
     .add_local_file(Path(__file__).with_name("deep_rules.csv"), "/root/deep_rules.csv", copy=True)
-    .add_local_python_source("checks", "storage", "deep_analysis", "deep_metrics", "deep_worker")
+    .add_local_python_source("checks", "storage", "deep_analysis", "deep_metrics", "smpl_kinematics", "deep_worker")
 )
 
 # 팀 코칭 카탈로그는 BPT_DEEP_TEAM_CATALOG=1로 배포할 때만 이미지에 넣는다(deep_metrics.CATALOG_PATH와 같은 조건).

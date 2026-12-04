@@ -155,6 +155,17 @@ enum PoseCoordinateTransforms {
         )
     }
 
+    /// Halpe26 extra keypoints (17=head, 18=neck, 19=hip, 20..25=feet) through the same inverse affine.
+    static func applyInverseAffineToExtra(
+        decoded: SimCCDecodeResult,
+        inverseAffine: Affine2x3
+    ) -> [PoseKeypoint] {
+        zip(decoded.extraInputCoordinates, decoded.extraConfidences).map { point, confidence in
+            let imagePoint = inverseAffine.apply(point)
+            return PoseKeypoint(x: imagePoint.x, y: imagePoint.y, confidence: confidence)
+        }
+    }
+
     /// One frame of MotionAGFormer input ([17][x, y, confidence]). Call in frame order with the
     /// same `normalizer` for the whole session: `.personCrop` keeps a crop across frames.
     static func normalizedMotionAGFormerFrame(

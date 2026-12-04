@@ -754,6 +754,7 @@ class _RecentRecordTile extends StatelessWidget {
                       fontSize: 13,
                     ),
                   ),
+                  DeepAnalysisStatus(recordId: record.id),
                 ],
               ),
             ),

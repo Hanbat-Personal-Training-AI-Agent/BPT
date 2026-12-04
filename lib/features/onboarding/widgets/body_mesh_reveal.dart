@@ -3,8 +3,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Replaces the old result only with `--dart-define=BPT_MESH_REVEAL=true`.
-const kBodyMeshReveal = bool.fromEnvironment('BPT_MESH_REVEAL');
+/// 3D body mesh reveal after onboarding body scan (enabled by default; disable with `--dart-define=BPT_MESH_REVEAL=false`).
+const kBodyMeshReveal = bool.fromEnvironment('BPT_MESH_REVEAL', defaultValue: true);
 
 /// A prepared SceneKit mesh: short entrance, rotation only, no network work.
 class BodyMeshReveal extends StatefulWidget {

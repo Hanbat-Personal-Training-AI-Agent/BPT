@@ -71,6 +71,9 @@ enum FeedbackJoint {
         "squat_depth_fade": "knee",
         "squat_knee_valgus": "knee",
         "squat_heel_rise": "knee",
+        "squat_hip_shift": "hip",
+        "squat_fast_descent": "knee",
+        "squat_excessive_lean": "back",
         "row_torso_swing": "back",
         "row_standing_up": "back",
         "row_short_pull": "elbow",
@@ -82,6 +85,11 @@ enum FeedbackJoint {
         "deadlift_hips_first": "hip",
         "deadlift_no_lockout": "hip",
         "deadlift_lean_back": "back",
+        "squat_stance_width": "hip", "squat_above_parallel": "knee", "squat_torso_shin": "back",
+        "pushup_elbow_flare": "elbow", "pushup_hand_width": "shoulder", "pushup_hand_under_shoulder": "shoulder",
+        "row_setup_upright": "back", "row_leg_drive": "knee", "row_bar_path": "back", "row_grip_width": "shoulder",
+        "row_stance_width": "hip",
+        "deadlift_stance_width": "hip", "deadlift_grip_width": "shoulder", "deadlift_bar_path": "back",
     ]
 
     /// Joint of the set's most frequent warning key (reps it fired in), counting only keys that are
@@ -532,10 +540,12 @@ final class WorkoutChannel {
 
     /// `onReply` (test-only timing): called with Flutter's reply once its handler has completed.
     func sendUpdate(rep: Int, status: String, done: Bool, pose3d: [String: Any]? = nil, setup: [String: Any]? = nil,
+                    spatialPrep: [String: Any]? = nil,
                     onReply: ((Any?) -> Void)? = nil) {
         var arguments: [String: Any] = ["rep": rep, "status": status, "done": done]
         if let pose3d { arguments["pose3d"] = pose3d }
         if let setup { arguments["setup"] = setup }
+        if let spatialPrep { arguments["spatialPrep"] = spatialPrep }
         if let onReply {
             channel.invokeMethod("onPoseUpdate", arguments: arguments) { onReply($0) }
         } else {

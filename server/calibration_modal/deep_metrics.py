@@ -221,6 +221,292 @@ def assessment_evidence(reps, exercise, fps):
             "coordinateSystem": "h36m17_gravity_aligned_world_m",
             "referenceType": "estimated_geometry_not_ground_truth", "reps": output}
 
+def attach_exercise_biomechanics(report, joints, fps, confidence=None, joint_confidence=None, tracked_mask=None, contact_prob=None):
+    """Attach full-video exercise-specific 3D biomechanics findings to a report (non-breaking additive fields)."""
+    joints = np.asarray(joints, dtype=float)
+    exercise = report.get("exerciseId")
+    if (joints.ndim != 3 or joints.shape[1:] != (17, 3) or not np.isfinite(joints).all()
+            or not np.isfinite(fps) or fps <= 0):
+        return report
+    joint_support = None if joint_confidence is None else np.clip(np.asarray(joint_confidence, dtype=float), 0, 1)
+    tracked = None if tracked_mask is None else np.asarray(tracked_mask, dtype=bool)
+    support = (np.zeros(len(joints)) if joint_support is None else joint_support.mean(axis=1)) if confidence is None else np.clip(np.asarray(confidence, dtype=float), 0, 1)
+    all_angles = {s: frame_angles(joints, s) for s in ("left", "right")}
+    if exercise == "squat":
+        findings, rep_metrics = _evaluate_squat_biomechanics(
+            joints, fps, report["reps"], all_angles, joint_support, tracked, support, contact_prob=contact_prob
+        )
+        report["exerciseFindings"] = findings
+        report["squatRepMetrics"] = rep_metrics
+        report["analysisEngine"] = {"version": "deep-squat-v2", "model": "gvhmr-smplx-h36m17"}
+    else:
+        report["exerciseFindings"] = []
+        report["analysisEngine"] = {"version": "deep-base-v1", "model": "gvhmr-smplx-h36m17"}
+    return report
+
+
+def _evaluate_squat_biomechanics(joints, fps, reps, all_angles, joint_support, tracked, support, contact_prob=None):
+    """Full-video gravity-aligned H36M-17 (+ optional GVHMR contact_prob) squat biomechanics.
+
+    Produces structured, support-gated, translation-invariant observations aligned with
+    exercise_form_reference.md and kori_feedback_lines.dart without altering legacy rule contracts.
+    """
+    if contact_prob is not None:
+        contact_prob = np.asarray(contact_prob, dtype=float)
+        if contact_prob.shape != (len(joints), 6) or not np.isfinite(contact_prob).all():
+            contact_prob = None
+
+    findings = []
+    rep_metrics = []
+    rep_fault_ids = {}
+    rep_metric_avail = {}
+
+    for rep in reps:
+        start, end = [int(np.ceil(rep[key] * fps / 1000 - 1e-6)) for key in ("startMs", "endMs")]
+        seg = joints[start:end]
+        n = len(seg)
+        rep_idx = rep["repIndex"]
+        rep_fault_ids[rep_idx] = set()
+        avail = {}
+
+        def check_support(coco_indices):
+            s = metric_support(joint_support, tracked, support, start, end, coco_indices)
+            return s["assessment"] == "available", s
+
+        pelvis = (seg[:, 1] + seg[:, 4]) / 2.0
+        thorax = (seg[:, 11] + seg[:, 14]) / 2.0
+        l_hip, r_hip = seg[:, 4], seg[:, 1]
+        l_knee, r_knee = seg[:, 5], seg[:, 2]
+        l_ankle, r_ankle = seg[:, 6], seg[:, 3]
+
+        # Body coronal lateral axis (R_hip -> L_hip projected onto horizontal XZ plane)
+        lat_vec = (l_hip - r_hip).mean(axis=0)
+        lat_vec = np.array([lat_vec[0], 0.0, lat_vec[2]], dtype=float)
+        lat_norm = float(np.linalg.norm(lat_vec))
+        lat = lat_vec / lat_norm if lat_norm >= 0.05 else None
+
+        lk_deg = all_angles["left"]["knee"][start:end]
+        rk_deg = all_angles["right"]["knee"][start:end]
+        torso_deg = all_angles[rep["side"]]["torso"][start:end]
+        min_k_series = np.minimum(lk_deg, rk_deg)
+        knees_finite = bool(np.isfinite(min_k_series).all())
+        torso_finite = bool(np.isfinite(torso_deg).all())
+
+        bottom_local = int(np.argmin(min_k_series)) if knees_finite else 0
+        min_knee_deg = float(min_k_series[bottom_local]) if knees_finite else None
+        active = (min_k_series < 135.0) if knees_finite else np.zeros(n, dtype=bool)
+        if not active.any() and knees_finite:
+            lo = max(0, bottom_local - 1)
+            hi = min(n, bottom_local + 2)
+            active[lo:hi] = True
+
+        squat_metrics = {}
+
+        def add_finding(fault_id, body_part, side, severity, metric_name, value, threshold, unit,
+                        mask_or_idx, title, cue, conf_info):
+            if isinstance(mask_or_idx, np.ndarray) and mask_or_idx.dtype == np.bool_ and mask_or_idx.any():
+                idxs = np.flatnonzero(mask_or_idx)
+                s_idx, e_idx = int(idxs[0]), int(idxs[-1])
+                peak_idx = int(idxs[len(idxs) // 2])
+            else:
+                peak_idx = int(mask_or_idx)
+                s_idx = max(0, peak_idx - 1)
+                e_idx = min(n - 1, peak_idx + 1)
+            peak_frame = start + peak_idx
+            min_js = conf_info.get("minimumJointSupport")
+            conf_vals = [rep["confidence"], float(support[peak_frame])]
+            if min_js is not None:
+                conf_vals.append(float(min_js))
+            findings.append({
+                "faultId": fault_id,
+                "exerciseId": "squat",
+                "rep": rep_idx,
+                "bodyPart": body_part,
+                "side": side,
+                "severity": severity,
+                "metric": metric_name,
+                "value": rounded(value),
+                "threshold": threshold,
+                "unit": unit,
+                "startSec": rounded((start + s_idx) / fps),
+                "endSec": rounded((start + e_idx) / fps),
+                "durationSec": rounded(max(1, e_idx - s_idx + 1) / fps),
+                "peakSec": rounded(peak_frame / fps),
+                "peakFrame": peak_frame,
+                "confidence": rounded(min(conf_vals)),
+                "title": title,
+                "coachingCue": cue,
+                "improvedInNextRep": None,
+            })
+            rep_fault_ids[rep_idx].add(fault_id)
+
+        # 1. Knee Valgus (3D coronal knee-to-ankle width ratio & per-side medial collapse)
+        ok_valgus, sup_valgus = check_support([11, 12, 13, 14, 15, 16])
+        ok_valgus = ok_valgus and lat is not None and knees_finite
+        avail["squat_knee_valgus"] = ok_valgus
+        if ok_valgus:
+            ankle_gaps = np.abs(np.sum((l_ankle - r_ankle) * lat, axis=1))
+            base_ankle_gap = max(0.08, float(np.median(ankle_gaps)))
+            knee_gaps = np.abs(np.sum((l_knee - r_knee) * lat, axis=1))
+            ka_ratios = knee_gaps / base_ankle_gap
+            val_l_cm = np.maximum(0.0, np.sum((l_ankle - l_knee) * lat, axis=1)) * 100.0
+            val_r_cm = np.maximum(0.0, np.sum((r_knee - r_ankle) * lat, axis=1)) * 100.0
+            active_idxs = np.flatnonzero(active)
+            ka_min_local = int(active_idxs[int(np.argmin(ka_ratios[active_idxs]))])
+            ka_min = float(ka_ratios[ka_min_local])
+            val_l_max = float(val_l_cm[active_idxs].max())
+            val_r_max = float(val_r_cm[active_idxs].max())
+            squat_metrics["kneeAnkleRatioMin"] = rounded(ka_min)
+            squat_metrics["valgusLeftCmMax"] = rounded(val_l_max)
+            squat_metrics["valgusRightCmMax"] = rounded(val_r_max)
+            val_mask = active & (ka_ratios < 0.78) & (np.maximum(val_l_cm, val_r_cm) >= 3.5)
+            if min_knee_deg is not None and min_knee_deg < 135.0 and val_mask.any():
+                if val_l_max >= 3.5 and val_r_max >= 3.5:
+                    v_side = "bilateral"
+                elif val_l_max >= val_r_max:
+                    v_side = "left"
+                else:
+                    v_side = "right"
+                add_finding(
+                    "squat_knee_valgus", "knee", v_side, "warning", "kneeAnkleRatioMin",
+                    ka_min, 0.78, "ratio", val_mask, "무릎 안쪽 모임",
+                    "무릎 바깥으로 벌려! 발끝 방향으로 밀며 내려갔다 올라와 봐.", sup_valgus,
+                )
+
+        # 2. Heel Lift (world Y ankle rise vs rep-start + GVHMR foot contact probability)
+        ok_hl_l, sup_hl_l = check_support([15])
+        ok_hl_r, sup_hl_r = check_support([16])
+        avail["squat_heel_rise"] = (ok_hl_l or ok_hl_r) and knees_finite
+        if (ok_hl_l or ok_hl_r) and knees_finite:
+            base_n = min(3, n)
+            hl_l_series = (l_ankle[:, 1] - float(np.median(l_ankle[:base_n, 1]))) * 100.0
+            hl_r_series = (r_ankle[:, 1] - float(np.median(r_ankle[:base_n, 1]))) * 100.0
+            hl_l_max = float(hl_l_series[active].max()) if ok_hl_l else 0.0
+            hl_r_max = float(hl_r_series[active].max()) if ok_hl_r else 0.0
+            squat_metrics["heelRiseLeftCmMax"] = rounded(max(0.0, hl_l_max)) if ok_hl_l else None
+            squat_metrics["heelRiseRightCmMax"] = rounded(max(0.0, hl_r_max)) if ok_hl_r else None
+            c_l = float(contact_prob[start:end, 1][active].min()) if contact_prob is not None else None
+            c_r = float(contact_prob[start:end, 3][active].min()) if contact_prob is not None else None
+            if c_l is not None:
+                squat_metrics["leftFootContactMin"] = rounded(c_l)
+                squat_metrics["rightFootContactMin"] = rounded(c_r)
+            l_hit = ok_hl_l and (hl_l_max >= 3.8) and (c_l is None or c_l < 0.65 or hl_l_max >= 5.5)
+            r_hit = ok_hl_r and (hl_r_max >= 3.8) and (c_r is None or c_r < 0.65 or hl_r_max >= 5.5)
+            if min_knee_deg is not None and min_knee_deg < 135.0 and (l_hit or r_hit):
+                if l_hit and r_hit:
+                    h_side, h_val, h_sup = "bilateral", max(hl_l_max, hl_r_max), sup_hl_l
+                    h_mask = active & ((hl_l_series >= 3.8) | (hl_r_series >= 3.8))
+                elif l_hit:
+                    h_side, h_val, h_sup = "left", hl_l_max, sup_hl_l
+                    h_mask = active & (hl_l_series >= 3.8)
+                else:
+                    h_side, h_val, h_sup = "right", hl_r_max, sup_hl_r
+                    h_mask = active & (hl_r_series >= 3.8)
+                add_finding(
+                    "squat_heel_rise", "ankle", h_side, "warning", "heelRiseCmMax",
+                    h_val, 3.8, "cm", h_mask, "뒤꿈치 들림",
+                    "뒤꿈치가 살짝 들렸어. 발 전체로 바닥을 꾹 눌러 줘!", h_sup,
+                )
+
+        # 3. Lateral Hip Shift (relative to mid-ankle along coronal axis minus standing offset)
+        ok_shift, sup_shift = check_support([11, 12, 15, 16])
+        ok_shift = ok_shift and lat is not None and knees_finite
+        avail["squat_hip_shift"] = ok_shift
+        if ok_shift:
+            mid_ankle = 0.5 * (l_ankle + r_ankle)
+            shift_series = np.sum((pelvis - mid_ankle) * lat, axis=1) * 100.0
+            base_shift = float(np.median(shift_series[:min(3, n)]))
+            delta_shift = shift_series - base_shift
+            deep_mask = (min_k_series < 130.0)
+            eval_mask = deep_mask if deep_mask.any() else active
+            eval_idxs = np.flatnonzero(eval_mask)
+            peak_local = int(eval_idxs[int(np.argmax(np.abs(delta_shift[eval_idxs])))])
+            peak_shift = float(delta_shift[peak_local])
+            squat_metrics["hipShiftCmMax"] = rounded(abs(peak_shift))
+            shift_mask = eval_mask & (np.abs(delta_shift) >= 8.5)
+            if min_knee_deg is not None and min_knee_deg < 130.0 and shift_mask.any():
+                s_side = "left" if peak_shift > 0 else "right"
+                add_finding(
+                    "squat_hip_shift", "hip", s_side, "warning", "hipShiftCmMax",
+                    abs(peak_shift), 8.5, "cm", shift_mask, "골반 좌우 쏠림",
+                    "골반이 한쪽으로 쏠렸어. 양발 중앙으로 무게를 맞춰 봐!", sup_shift,
+                )
+
+        # 4. Hips-First / Good-Morning Ascent (early ascent after bottom)
+        ok_trunk, sup_trunk = check_support(TRUNK_JOINTS)
+        ok_hf = ok_trunk and knees_finite and torso_finite
+        avail["squat_hips_first"] = ok_hf
+        if ok_hf and min_knee_deg is not None and min_knee_deg < 115.0:
+            win_end = min(n, bottom_local + max(4, int(round(fps * 0.27))))
+            if win_end > bottom_local + 1:
+                hip_rise = (pelvis[bottom_local:win_end, 1] - pelvis[bottom_local, 1]) * 100.0
+                sh_rise = (thorax[bottom_local:win_end, 1] - thorax[bottom_local, 1]) * 100.0
+                t_jump = torso_deg[bottom_local:win_end] - torso_deg[bottom_local]
+                hf_cond = (hip_rise >= 4.0) & ((hip_rise - sh_rise) >= 3.5) & (t_jump >= 10.0)
+                squat_metrics["earlyAscentTorsoJumpDeg"] = rounded(float(t_jump.max()))
+                if hf_cond.any():
+                    hit_offset = int(np.flatnonzero(hf_cond)[0])
+                    add_finding(
+                        "squat_hips_first", "hip", "center", "warning", "earlyAscentTorsoJumpDeg",
+                        float(t_jump[hit_offset]), 10.0, "deg", bottom_local + hit_offset,
+                        "엉덩이 먼저 올라옴", "엉덩이만 먼저 올라와! 가슴이랑 골반을 같이 올려 줘!", sup_trunk,
+                    )
+
+        # 5. Excessive Forward Torso Lean
+        avail["squat_excessive_lean"] = ok_trunk and torso_finite and knees_finite
+        if ok_trunk and torso_finite and knees_finite:
+            torso_max_local = int(np.argmax(torso_deg))
+            torso_max = float(torso_deg[torso_max_local])
+            squat_metrics["torsoMaxDeg"] = rounded(torso_max)
+            lean_mask = torso_deg > 58.0
+            if min_knee_deg is not None and min_knee_deg < 130.0 and lean_mask.any():
+                add_finding(
+                    "squat_excessive_lean", "torso", "center", "warning", "torsoMaxDeg",
+                    torso_max, 58.0, "deg", lean_mask, "상체 과도한 숙임",
+                    "상체가 너무 앞으로 숙여졌어! 가슴을 살짝 세우고 발 중앙에 중심을 둬.", sup_trunk,
+                )
+
+        # 6. Fast Descent / Divebomb
+        ecc = rep["tempoSeconds"]["eccentric"]
+        ok_tempo = rep["metricValidity"]["tempoSeconds"]["assessment"] == "available" and finite_number(ecc)
+        avail["squat_fast_descent"] = ok_tempo
+        if ok_tempo and min_knee_deg is not None and min_knee_deg < 130.0:
+            if 0.05 < float(ecc) < 0.50:
+                add_finding(
+                    "squat_fast_descent", "tempo", "center", "info", "eccentricSeconds",
+                    float(ecc), 0.50, "s", bottom_local, "너무 빠른 하강",
+                    "조금만 천천히 내려가 봐! 1초 이상 제어하면서 앉으면 훨씬 안정적이야.",
+                    rep["metricValidity"]["tempoSeconds"],
+                )
+
+        # 7. Above Parallel Depth (hip height above knee height at bottom)
+        ok_depth, sup_depth = check_support([11, 12, 13, 14])
+        ok_depth = ok_depth and knees_finite
+        avail["squat_above_parallel"] = ok_depth
+        if ok_depth and min_knee_deg is not None:
+            mid_knee_y = 0.5 * (l_knee[bottom_local, 1] + r_knee[bottom_local, 1])
+            hip_minus_knee_cm = float((pelvis[bottom_local, 1] - mid_knee_y) * 100.0)
+            squat_metrics["hipMinusKneeBottomCm"] = rounded(hip_minus_knee_cm)
+            if hip_minus_knee_cm > 5.0 and min_knee_deg > 102.0:
+                add_finding(
+                    "squat_above_parallel", "knee", "center", "warning", "hipMinusKneeBottomCm",
+                    hip_minus_knee_cm, 5.0, "cm", bottom_local, "허벅지 수평 미달",
+                    "허벅지가 바닥과 수평이 될 때까지 조금만 더 깊게 앉아 봐!", sup_depth,
+                )
+
+        rep_metrics.append({"repIndex": rep_idx, **squat_metrics})
+        rep_metric_avail[rep_idx] = avail
+
+    # Track next-rep improvement for personalized coaching history
+    for f in findings:
+        next_rep = f["rep"] + 1
+        fid = f["faultId"]
+        if next_rep in rep_metric_avail and rep_metric_avail[next_rep].get(fid):
+            f["improvedInNextRep"] = fid not in rep_fault_ids[next_rep]
+
+    return findings, rep_metrics
+
+
 def metrics(joints, fps, manifest, confidence=None, joint_confidence=None, tracked_mask=None):
     """world(y 위), 미터. confidence는 프레임별 2D 검출 지지도로 정확도 확률이 아니다."""
     joints = np.asarray(joints, dtype=float)

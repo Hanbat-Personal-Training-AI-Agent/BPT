@@ -192,18 +192,47 @@ class DeepAnalysisService {
 
   Uri videoUri(Map<String, dynamic> result) => _storageUri(result['videoUrl']);
 
+  Uri? originalVideoUri(Map<String, dynamic> result) {
+    final raw = result['originalVideoUrl'];
+    if (raw is! String || raw.isEmpty) return null;
+    return _storageUri(raw);
+  }
+
+  Uri? meshVideoUri(Map<String, dynamic> result) {
+    final raw = result['meshVideoUrl'];
+    if (raw is! String || raw.isEmpty) return null;
+    return _storageUri(raw);
+  }
+
   Future<bool> canUpload(DeepAnalysisCapture capture) async {
-    if (!isCurrent) return false;
+    return (await uploadBlockReason(capture)) == null;
+  }
+
+  /// 사용자가 모바일 데이터 업로드를 직접 허용했을 때(32MB 이하, 오프라인 제외) 확인한다.
+  Future<bool> canUploadOverCellular(DeepAnalysisCapture capture) async {
+    return (await uploadBlockReason(capture, allowCellular: true)) == null;
+  }
+
+  /// 업로드를 보류해야 하는 사유(`'offline'` | `'wifi'` | `'session'`), 가능하면 null.
+  Future<String?> uploadBlockReason(
+    DeepAnalysisCapture capture, {
+    bool allowCellular = false,
+  }) async {
+    if (!isCurrent) return 'session';
     final size = await File(capture.videoPath).length();
-    if (!isCurrent) return false;
+    if (!isCurrent) return 'session';
     if (size <= 0 || size > 32 * 1024 * 1024) {
       throw const FormatException('영상 크기가 제한을 넘었어.');
     }
     final connections = await Connectivity().checkConnectivity();
-    if (!isCurrent) return false;
-    if (connections.contains(ConnectivityResult.none)) return false;
-    return connections.contains(ConnectivityResult.wifi) ||
-        size <= 8 * 1024 * 1024;
+    if (!isCurrent) return 'session';
+    if (connections.contains(ConnectivityResult.none)) return 'offline';
+    if (allowCellular ||
+        connections.contains(ConnectivityResult.wifi) ||
+        size <= 8 * 1024 * 1024) {
+      return null;
+    }
+    return 'wifi';
   }
 
   Future<String> upload(DeepAnalysisCapture capture, CancelToken cancel,

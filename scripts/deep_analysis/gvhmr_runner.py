@@ -37,8 +37,15 @@ class RunError(Exception):
 
 
 def _imports():
+    cwd = os.getcwd()
+    if cwd and cwd not in sys.path:
+        sys.path.append(cwd)
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.append(here)
     os.chdir(GVHMR_ROOT)  # GVHMR loads checkpoints and configs from relative paths
-    sys.path.insert(0, str(GVHMR_ROOT))
+    if str(GVHMR_ROOT) not in sys.path:
+        sys.path.insert(0, str(GVHMR_ROOT))
     import torch  # noqa: F401
 
 
@@ -248,32 +255,59 @@ class H36M:
         v = self.x2s @ self.smplx(**rest).vertices[0]
         return float(v[:, 1].max() - v[:, 1].min())
 
-    def _joints(self, params, batch):
+    def _joints(self, params, batch, return_verts=False):
         out = []
+        verts_out = [] if return_verts else None
         n = len(params['body_pose'])
         for s in range(0, n, batch):
             p = {k: v[s:s + batch].to(self.dev) for k, v in params.items()}
             v = self.smplx(**p).vertices                                   # (B, 10475, 3)
             v = self.t.stack([self.x2s @ x for x in v])                    # (B, 6890, 3) SMPL topology
             out.append(self.t.einsum('jv,bvc->bjc', self.reg, v).cpu())    # (B, 17, 3)
-        return self.t.cat(out).numpy().astype(np.float32)
+            if return_verts:
+                verts_out.append(v.cpu())
+        j_arr = self.t.cat(out).numpy().astype(np.float32)
+        if return_verts:
+            return j_arr, self.t.cat(verts_out).numpy().astype(np.float32)
+        return j_arr
 
-    def __call__(self, params, batch=512, fixed=True):
+    def rest_mesh_and_joints(self, betas_tensor):
+        with self.t.no_grad():
+            rest = {'betas': betas_tensor.to(self.dev), 'global_orient': self.t.zeros(1, 3, device=self.dev),
+                    'body_pose': self.t.zeros(1, 63, device=self.dev), 'transl': self.t.zeros(1, 3, device=self.dev)}
+            v = (self.x2s @ self.smplx(**rest).vertices[0]).cpu().numpy().astype(np.float32)
+            j = (self.reg.cpu().numpy() @ v).astype(np.float32)
+        return v, j
+
+    def __call__(self, params, batch=512, fixed=True, return_verts=False):
         with self.t.no_grad():
             own = self._joints(params, batch)
-            if not fixed or self.beta is None: return own
-            j = self._joints(params | {'betas': self.beta.cpu().expand(len(own), -1)}, batch)
+            if not fixed:
+                return (own, None) if return_verts else own
+            if self.beta is None:
+                # Even without prior calibration, freeze β to the video-wide median so body proportions never drift!
+                med_beta = params['betas'].median(dim=0, keepdim=True).values
+                locked_params = params | {'betas': med_beta.expand(len(own), -1)}
+                res = self._joints(locked_params, batch, return_verts=return_verts)
+                return res
+            j_res = self._joints(params | {'betas': self.beta.cpu().expand(len(own), -1)}, batch, return_verts=return_verts)
             ratio = self._height(self.beta) / self._height(params['betas'].mean(0, keepdim=True).to(self.dev))
+            if return_verts:
+                j, v = j_res
+                shift = (own[:, :1] * ratio - j[:, :1])
+                return j + shift, v + shift
+            j = j_res
         return j - j[:, :1] + own[:, :1] * ratio
 
 
-def save(path, pred, K, xyxy, kp2d, j_cam, j_world, meta, j_world_own=None, tracked_mask=None):
+def save(path, pred, K, xyxy, kp2d, j_cam, j_world, meta, j_world_own=None, tracked_mask=None, mesh_surface=None):
     """result.npz: h36m17_cam (N,17,3) metres, OpenCV camera (x right, y down, z forward), order = BPT H36M-17
     (0 pelvis, 1-3 right leg, 4-6 left leg, 7 spine, 8 thorax, 9 neck/nose, 10 head, 11-13 left arm,
     14-16 right arm); h36m17_world (N,17,3) metres, GVHMR gravity-aligned world (y up, starts facing +z);
     smplx_{incam,global}_{global_orient,body_pose,betas,transl} axis-angle (GVHMR SMPL-X, 10 betas — NOT the
     calibration server's SMPL beta); with a calibrated beta, h36m17_* use that body shape (H36M class, meta
     body_shape='calibration') and h36m17_world_gvhmr_beta keeps GVHMR's own-shape joints; contact_prob (N,6) sigmoid(static_conf_logits), order CONTACT_NAMES;
+    mesh_surface_* compact per-frame SMPL mesh surface geometry series in gravity-aligned world metres;
     vitpose_coco17 (N,17,3) px + conf; bbx_xyxy (N,4); K (3,3) the intrinsics GVHMR used."""
     import torch
     z = dict(h36m17_cam=j_cam, h36m17_world=j_world, K=K, bbx_xyxy=xyxy.numpy(), vitpose_coco17=kp2d.numpy())
@@ -283,6 +317,9 @@ def save(path, pred, K, xyxy, kp2d, j_cam, j_world, meta, j_world_own=None, trac
         for k, v in pred[f'smpl_params_{frame}'].items(): z[f'smplx_{frame}_{k}'] = v.numpy()
     logits = pred['net_outputs'].get('static_conf_logits')
     if logits is not None: z['contact_prob'] = torch.sigmoid(logits[0]).numpy()
+    if mesh_surface:
+        for k, v in mesh_surface.items():
+            z[f'mesh_surface_{k}'] = np.asarray(v, dtype=np.float32)
     np.savez_compressed(path, **z, meta=json.dumps(meta))
 
 
@@ -327,14 +364,45 @@ def run(video, out_dir, f_mm=None, half=False, max_seconds=None, keep_video=Fals
     pred, K = stage('network', network, n, w, h, bbx_xys, kp2d, feats, f_mm)
 
     def post():
-        j = H36M(beta=beta); jc = j(pred['smpl_params_incam']); jw = j(pred['smpl_params_global'])
+        j = H36M(beta=beta)
+        if keep_video:
+            jc, v_cam = j(pred['smpl_params_incam'], return_verts=True)
+        else:
+            jc, v_cam = j(pred['smpl_params_incam']), None
+        jw, v_world = j(pred['smpl_params_global'], return_verts=True)
         own = j(pred['smpl_params_global'], fixed=False) if beta is not None else None
-        del j; torch.cuda.empty_cache(); return jc, jw, own
-    j_cam, j_world, j_world_own = stage('postprocess', post)
+        mesh_surface = None
+        if v_world is not None:
+            try:
+                import smpl_kinematics as sk
+                rest_betas = j.beta if j.beta is not None else pred['smpl_params_global']['betas'].median(dim=0, keepdim=True).values
+                v_rest, j_rest = j.rest_mesh_and_joints(rest_betas)
+                regions = sk.build_smpl_surface_regions(v_rest, j_rest)
+                logits = pred['net_outputs'].get('static_conf_logits')
+                cprob = torch.sigmoid(logits[0]).numpy() if logits is not None else None
+                mesh_surface = sk.extract_mesh_surface_series(v_world, regions, contact_prob=cprob)
+            except Exception as err:
+                print(f"[warn] mesh surface extraction skipped: {err}", flush=True)
+        if keep_video and v_cam is not None:
+            try:
+                import smplx as _smplx
+                faces = np.asarray(_smplx.SMPL(model_path=str(SMPL_PKL), num_betas=10).faces, dtype=np.int32)
+                np.save(out_dir / 'smpl_incam_verts.npy', v_cam.astype(np.float32))
+                np.save(out_dir / 'smpl_faces.npy', faces)
+                rest_betas = j.beta if j.beta is not None else pred['smpl_params_global']['betas'].median(dim=0, keepdim=True).values
+                v_rest_save, j_rest_save = j.rest_mesh_and_joints(rest_betas)
+                np.save(out_dir / 'smpl_rest_verts.npy', v_rest_save.astype(np.float32))
+                np.save(out_dir / 'smpl_rest_joints.npy', j_rest_save.astype(np.float32))
+                if v_world is not None:
+                    np.save(out_dir / 'smpl_world_verts_sub.npy', v_world[:, ::24, :].astype(np.float32))
+            except Exception as err:
+                print(f"[warn] smpl incam mesh save skipped: {err}", flush=True)
+        del j, v_world, v_cam; torch.cuda.empty_cache(); return jc, jw, own, mesh_surface
+    j_cam, j_world, j_world_own, mesh_surface = stage('postprocess', post)
     meta = dict(frames=n, width=w, height=h, src_fps=src_fps, rotation_deg=deg, fps=FPS, f_mm=f_mm, half=half, other_people=others,
                 person_frames=seen, tracking_mask='observed' if tracked_mask is not None else 'unavailable_cached', gpu=torch.cuda.get_device_name(), timing_s=T, vram_peak_mib=V, device_used_peak_mib=absolute, vram_sampling_interval_ms=20,
-                body_shape='calibration' if beta is not None else 'gvhmr', gvhmr_commit='ee960bb', regressor='smplx2smpl_sparse + J_regressor_h36m (BPT L/R-fixed)')
-    save(out_dir / 'result.npz', pred, K, xyxy, kp2d, j_cam, j_world, meta, j_world_own, tracked_mask)
+                body_shape='calibration' if beta is not None else 'gvhmr_median_locked', beta_fixed_across_frames=True, gvhmr_commit='ee960bb', regressor='smplx2smpl_sparse + J_regressor_h36m (BPT L/R-fixed)')
+    save(out_dir / 'result.npz', pred, K, xyxy, kp2d, j_cam, j_world, meta, j_world_own, tracked_mask, mesh_surface=mesh_surface)
     if not keep_video:
         vid.unlink(missing_ok=True); cache.unlink()
     meta['elapsed_s'] = round(time.perf_counter() - run_started, 3)

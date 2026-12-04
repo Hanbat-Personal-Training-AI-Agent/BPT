@@ -147,7 +147,7 @@ final class FormWarningsTests: XCTestCase {
         // Default: every key with a Flutter line is sent (bench press / deadlift keys wait for theirs),
         // except the high-false-alarm keys (D-M-04).
         let delivered = FormWarningTracker.allKeys.subtracting(FormWarningTracker.keysWithoutFlutterLines)
-            .subtracting(FormWarningTracker.quietByDefault)
+            .subtracting(FormWarningTracker.quietByDefault).subtracting(FormWarningTracker.expansionOffKeys)
         XCTAssertEqual(FormWarningTracker.quietByDefault.subtracting(FormWarningTracker.allKeys), [], "real key names")
         XCTAssertTrue(delivered.isDisjoint(with: ["squat_no_lockout", "squat_knee_valgus", "pushup_no_lockout",
                                                   "pushup_hip_pike", "pushup_shallow", "pushup_head_up"]))
@@ -408,11 +408,13 @@ final class FormWarningsTests: XCTestCase {
         }
         let strict = FormWarningTracker(exercise: .pushUp)
         FormStrictness.strict.apply(to: strict)
-        XCTAssertEqual(strict.row.torsoSwingRangeDegrees, 7)
+        XCTAssertEqual(strict.row.torsoSwingRangeDegrees, 7.0, "2026-11-23 user: all warnings, old strict 7° back")
+        XCTAssertTrue(strict.common.enabledFeedbackKeys.isSuperset(of: ["squat_stance_width", "squat_torso_shin", "row_bar_path"]))
+        XCTAssertTrue(strict.common.enabledFeedbackKeys.isDisjoint(with: FormStrictness.strictExpansionWithheld))
         XCTAssertEqual(strict.squat.hipsFirstTorsoRiseDegrees, 4.4)
         XCTAssertTrue(strict.common.enabledFeedbackKeys.isDisjoint(with: ["squat_no_lockout", "pushup_no_lockout"]),
                       "lockout-window fix not ported: no_lockout stays quiet (D-M-04)")
-        XCTAssertFalse(strict.common.enabledFeedbackKeys.contains("squat_knee_valgus"), "valgus threshold not fixed yet")
+        XCTAssertTrue(strict.common.enabledFeedbackKeys.isSuperset(of: FormStrictness.strictExtraDeliveredKeys.union(["pushup_elbow_flare", "squat_above_parallel", "row_grip_width", "row_shrug", "squat_heel_rise"])), "2026-11-23 user: strict sends every squat/push-up/row key")
         let relaxed = FormWarningTracker(exercise: .barbellRow)
         FormStrictness.relaxed.apply(to: relaxed)
         XCTAssertEqual(relaxed.row.torsoSwingRangeDegrees, 34.153)
@@ -420,6 +422,46 @@ final class FormWarningsTests: XCTestCase {
         XCTAssertEqual(FormStrictness(flutterValue: nil), .standard)
         XCTAssertEqual(FormStrictness(flutterValue: "bogus"), .standard)
         XCTAssertEqual(FormStrictness(flutterValue: "strict"), .strict)
+    }
+
+    /// Candidate `tuned` (rules_tune_20261120): not selectable from Flutter; its view-free keys and lockout window are
+    /// off in every other mode.
+    func testTunedCandidateKnobs() {
+        XCTAssertEqual(FormStrictness(flutterValue: "tuned"), .standard, "candidate stays off in the app")
+        for mode in [FormStrictness.strict, .standard, .relaxed] {
+            let t = FormWarningTracker(exercise: .squat); mode.apply(to: t)
+            // strict: only the fault-expansion view-free keys (fault_expansion_20261120), all of them withheld.
+            XCTAssertEqual(t.common.viewFreeKeys, mode == .strict ? FormStrictness.strictViewFreeKeys : [])
+            XCTAssertEqual(t.common.lockoutTopWindowFrames, 0)
+        }
+        let tuned = FormWarningTracker(exercise: .squat); FormStrictness.tuned.apply(to: tuned)
+        XCTAssertEqual(tuned.common.viewFreeKeys, FormStrictness.tunedViewFreeKeys)
+        XCTAssertEqual(tuned.common.lockoutTopWindowFrames, FormStrictness.tunedLockoutTopWindowFrames)
+
+        // View-free: a side rule is judged on a front-view rep only when its key is listed.
+        for free in [false, true] {
+            let t = FormWarningTracker(exercise: .pushUp)
+            t.common.frontViewShoulderRatio = 0  // every frame front view
+            if free { t.common.viewFreeKeys = ["pushup_hip_sag"] }
+            let report = pushUpRep(t, hipDrop: 100, frame: 0)
+            XCTAssertEqual(report.warnings.contains("pushup_hip_sag"), free)
+        }
+
+        // Lockout window: the locked-out top just before beginRep counts, so a rep that starts slightly bent is not
+        // "no lockout"; the rep-only window (default) misses that top.
+        for window in [0, 30] {
+            let t = FormWarningTracker(exercise: .pushUp)
+            t.common.lockoutTopWindowFrames = window
+            for i in 0..<3 { _ = pushUpRep(t, hipDrop: 0, frame: i * 3) }
+            t.observe(frameIndex: 9, coco17: sidePushUp(hipDrop: 0), phase: "top")                  // locked out
+            t.observe(frameIndex: 10, coco17: sidePushUp(hipDrop: 0, elbowBend: 30), phase: "top")  // starts bent
+            t.beginRep()
+            t.observe(frameIndex: 11, coco17: sidePushUp(hipDrop: 0, elbowBend: 60), phase: "bottom")
+            t.recordCurrentFrame()
+            let report = t.finishRep(repIndex: 4)
+            XCTAssertEqual(report.warnings.contains("pushup_no_lockout"), window == 0)
+            XCTAssertEqual(report.metrics2D["lockout_elbow_max"] != nil, window > 0, "new metric only with the window")
+        }
     }
 
     func testAngleWrap() {
@@ -956,5 +998,41 @@ extension FormWarningsTests {
         XCTAssertEqual(evidence["spoken_key"] as? String, report.spoken)
         XCTAssertEqual(tracker.warningRepCounts, ["pushup_hip_sag": 1])
         XCTAssertEqual(tracker.drainEvents().map(\.key), ["pushup_hip_sag"])
+    }
+
+    /// Fault expansion (strict only): body-frame quantities, cm scale from the personal body, PT setup targets.
+    func testFaultExpansionGeometryAndTargets() {
+        // T-pose-like standing body, y down (up = -y), facing -z: L hip +x. Units = metres-ish.
+        var j = [SIMD3<Double>](repeating: .zero, count: 17)
+        j[0] = [0, 0, 0]; j[1] = [-0.1, 0, 0]; j[4] = [0.1, 0, 0]
+        j[2] = [-0.1, 0.45, 0]; j[5] = [0.1, 0.45, 0]; j[3] = [-0.15, 0.9, 0]; j[6] = [0.15, 0.9, 0]
+        j[7] = [0, -0.25, 0]; j[8] = [0, -0.5, 0]; j[9] = [0, -0.6, 0]; j[10] = [0, -0.7, 0]
+        j[11] = [0.18, -0.5, 0]; j[14] = [-0.18, -0.5, 0]
+        j[12] = [0.18, -0.2, 0]; j[13] = [0.18, 0.05, 0]; j[15] = [-0.18, -0.2, 0]; j[16] = [-0.18, 0.05, 0]
+        var s = FormFrameSample(frame: 0, phase: "top", side: .left)
+        FormWarningTracker.measureExpansion3D(j, up: FormGeometry.up3D, into: &s)
+        XCTAssertEqual(s.ankleGap!, 0.30, accuracy: 1e-9)
+        XCTAssertEqual(s.shoulderWidth3D!, 0.36, accuracy: 1e-9)
+        XCTAssertEqual(s.hipOverKnee!, 0.45, accuracy: 1e-9)
+        XCTAssertEqual(s.elbowFlare!, 0, accuracy: 1e-6, "arms hanging along the trunk: no abduction")
+        j[12] = [0.48, -0.5, 0]; j[15] = [-0.48, -0.5, 0]  // upper arms straight out sideways
+        FormWarningTracker.measureExpansion3D(j, up: FormGeometry.up3D, into: &s)
+        XCTAssertEqual(s.elbowFlare!, 90, accuracy: 1e-6)
+
+        // Judge: personal body widths (cm) + stance metric, squat side view (front fraction 0).
+        let t = FormWarningTracker(exercise: .squat)
+        var m: [String: Double] = ["front_view_fraction": 0, "shoulder_width_cm": 34, "hip_width_cm": 26]
+        XCTAssertEqual(t.judge(m.merging(["stance_cm": 20]) { $1 }, history: [], repIndex: 1), [], "standard: layer off")
+        FormStrictness.strict.apply(to: t)
+        XCTAssertTrue(t.common.faultExpansion)
+        XCTAssertTrue(t.judge(m.merging(["stance_cm": 20]) { $1 }, history: [], repIndex: 1).contains("squat_stance_width"))
+        XCTAssertFalse(t.judge(m.merging(["stance_cm": 38]) { $1 }, history: [], repIndex: 1).contains("squat_stance_width"))
+        XCTAssertFalse(t.judge(m.merging(["stance_cm": 20]) { $1 }, history: [m], repIndex: 2).contains("squat_stance_width"),
+                       "setup check: first rep only")
+        m["depth_cm"] = 3
+        XCTAssertTrue(t.judge(m, history: [], repIndex: 1).contains("squat_above_parallel"))
+        for mode in [FormStrictness.standard, .relaxed, .tuned] {
+            let u = FormWarningTracker(exercise: .squat); mode.apply(to: u); XCTAssertFalse(u.common.faultExpansion)
+        }
     }
 }

@@ -81,15 +81,26 @@ void main() {
       () {
     final data = buildReportAnalysis([
       _record('squat',
-          feedbackCounts: {'squat_knee_valgus': 2, 'squat_shallow': 1}),
+          feedbackCounts: {
+            'squat_knee_valgus': 2,
+            'squat_shallow': 1,
+            'squat_hip_shift': 4,
+            'squat_fast_descent': 2,
+            'squat_excessive_lean': 1,
+          }),
       _record('squat', feedbackCounts: {'squat_knee_valgus': 3}),
       _record('pushup',
           feedbackCounts: {'pushup_hip_sag': 2, 'unknown_key': 9}),
     ]);
-    expect(data.mistakes.map((m) => m.labelKo),
-        ['무릎 안쪽 모임 · 스쿼트', '엉덩이 처짐 · 푸쉬업', '앉는 깊이 부족 · 스쿼트']);
-    expect(data.mistakes.map((m) => m.count), [5, 2, 1]);
-    expect(data.totalMistakes, 8);
+    expect(data.mistakes.map((m) => m.labelKo), [
+      '무릎 안쪽 모임 · 스쿼트',
+      '골반 좌우 쏠림 · 스쿼트',
+      '엉덩이 처짐 · 푸쉬업',
+      '너무 빠른 하강 · 스쿼트',
+      '상체 과도한 숙임 · 스쿼트',
+    ]);
+    expect(data.mistakes.map((m) => m.count), [5, 4, 2, 2, 1]);
+    expect(data.totalMistakes, 14);
     expect(data.insight(true), contains('무릎 안쪽 모임이 가장 자주 보였어'));
   });
 

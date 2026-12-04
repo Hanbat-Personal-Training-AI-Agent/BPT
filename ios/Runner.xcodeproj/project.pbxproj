@@ -60,6 +60,10 @@
 		6A2C1B8D3E4F5A6B7C8D9E01 /* BoneLengthConstraint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A2C1B8D3E4F5A6B7C8D9E02 /* BoneLengthConstraint.swift */; };
 		7B3D2C9E4F5A6B7C8D9E0F01 /* MotionAGFormerLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B3D2C9E4F5A6B7C8D9E0F02 /* MotionAGFormerLive.swift */; };
 		7B3D2C9E4F5A6B7C8D9E0F03 /* Pose3DConstraints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B3D2C9E4F5A6B7C8D9E0F04 /* Pose3DConstraints.swift */; };
+		E31000000000000000000001 /* Step31PoseSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31000000000000000000002 /* Step31PoseSolver.swift */; };
+		E31000000000000000000007 /* Step31MultiExerciseSolvers.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31000000000000000000008 /* Step31MultiExerciseSolvers.swift */; };
+		E31000000000000000000003 /* SpatialPrepAndCoachingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31000000000000000000004 /* SpatialPrepAndCoachingEngine.swift */; };
+		E31000000000000000000005 /* SpatialCoachingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31000000000000000000006 /* SpatialCoachingOverlay.swift */; };
 		5C9A1E3B7D2F4A6C8E0B1D01 /* AdaptiveRelationConstraint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C9A1E3B7D2F4A6C8E0B1D02 /* AdaptiveRelationConstraint.swift */; };
 		5C9A1E3B7D2F4A6C8E0B1E01 /* WristFloorAnchor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C9A1E3B7D2F4A6C8E0B1E02 /* WristFloorAnchor.swift */; };
 		5C9A1E3B7D2F4A6C8E0B1D03 /* ExerciseSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C9A1E3B7D2F4A6C8E0B1D04 /* ExerciseSetup.swift */; };
@@ -182,6 +186,10 @@
 		6A2C1B8D3E4F5A6B7C8D9E02 /* BoneLengthConstraint.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BoneLengthConstraint.swift; sourceTree = "<group>"; };
 		7B3D2C9E4F5A6B7C8D9E0F02 /* MotionAGFormerLive.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MotionAGFormerLive.swift; sourceTree = "<group>"; };
 		7B3D2C9E4F5A6B7C8D9E0F04 /* Pose3DConstraints.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Pose3DConstraints.swift; sourceTree = "<group>"; };
+		E31000000000000000000002 /* Step31PoseSolver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Step31PoseSolver.swift; sourceTree = "<group>"; };
+		E31000000000000000000008 /* Step31MultiExerciseSolvers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Step31MultiExerciseSolvers.swift; sourceTree = "<group>"; };
+		E31000000000000000000004 /* SpatialPrepAndCoachingEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpatialPrepAndCoachingEngine.swift; sourceTree = "<group>"; };
+		E31000000000000000000006 /* SpatialCoachingOverlay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpatialCoachingOverlay.swift; sourceTree = "<group>"; };
 		5C9A1E3B7D2F4A6C8E0B1D02 /* AdaptiveRelationConstraint.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AdaptiveRelationConstraint.swift; sourceTree = "<group>"; };
 		5C9A1E3B7D2F4A6C8E0B1E02 /* WristFloorAnchor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WristFloorAnchor.swift; sourceTree = "<group>"; };
 		5C9A1E3B7D2F4A6C8E0B1D04 /* ExerciseSetup.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExerciseSetup.swift; sourceTree = "<group>"; };
@@ -339,6 +347,9 @@
 				7B3D2C9E4F5A6B7C8D9E0F02 /* MotionAGFormerLive.swift */,
 				B77E00000000000000000002 /* TerminalEvidence.swift */,
 				7B3D2C9E4F5A6B7C8D9E0F04 /* Pose3DConstraints.swift */,
+				E31000000000000000000002 /* Step31PoseSolver.swift */,
+				E31000000000000000000008 /* Step31MultiExerciseSolvers.swift */,
+				E31000000000000000000004 /* SpatialPrepAndCoachingEngine.swift */,
 				B03110300000000000000001 /* ExerciseMotionEstimator.swift */,
 				B03110300000000000000011 /* ExerciseMotionObserver.swift */,
 				B03110300000000000000991 /* MotionObserverAccountProfile.swift */,
@@ -415,6 +426,7 @@
 			isa = PBXGroup;
 			children = (
 				36C9903487E33B6D811F2A8D /* PoseOverlayRenderer.swift */,
+				E31000000000000000000006 /* SpatialCoachingOverlay.swift */,
 			);
 			path = Overlays;
 			sourceTree = "<group>";
@@ -710,6 +722,10 @@
 				6A2C1B8D3E4F5A6B7C8D9E01 /* BoneLengthConstraint.swift in Sources */,
 				7B3D2C9E4F5A6B7C8D9E0F01 /* MotionAGFormerLive.swift in Sources */,
 				7B3D2C9E4F5A6B7C8D9E0F03 /* Pose3DConstraints.swift in Sources */,
+				E31000000000000000000001 /* Step31PoseSolver.swift in Sources */,
+				E31000000000000000000007 /* Step31MultiExerciseSolvers.swift in Sources */,
+				E31000000000000000000003 /* SpatialPrepAndCoachingEngine.swift in Sources */,
+				E31000000000000000000005 /* SpatialCoachingOverlay.swift in Sources */,
 				B03110300000000000000002 /* ExerciseMotionEstimator.swift in Sources */,
 				B03110300000000000000012 /* ExerciseMotionObserver.swift in Sources */,
 				B03110300000000000000992 /* MotionObserverAccountProfile.swift in Sources */,

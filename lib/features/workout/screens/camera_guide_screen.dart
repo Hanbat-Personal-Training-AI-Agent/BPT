@@ -9,19 +9,24 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/workout_orientation.dart';
 
 // ── 운동별 카메라 각도 가이드 데이터 ───────────────────────────────────────
-// 모든 운동이 120° 사선 구도를 쓰기 때문에 각도 값은 고정이고, 운동마다
-// 다른 건 캐릭터 그림과 "{운동}는/은" 조사가 붙은 헤드라인 앞부분뿐이다.
-// 푸쉬업은 몸이 옆으로 길어서 폰을 가로로 두고, 이 화면부터 가로로 보여준다
-// ([isLandscapeWorkout]).
+// 스쿼트는 바닥 캘리브레이션 + 45° 사선 발 가이드를 쓰고, 나머지 운동은 120° 사선
+// 구도를 쓴다. 푸쉬업은 몸이 옆으로 길어서 폰을 가로로 두고, 이 화면부터 가로로
+// 보여준다 ([isLandscapeWorkout]).
 class _CameraGuideInfo {
   const _CameraGuideInfo({
     required this.imagePath,
     required this.topicKo,
     required this.nameEn,
+    this.angleKo = '120° 사선',
+    this.angleEn = '120° angle',
+    this.usesFloorGuide = false,
   });
   final String imagePath;
   final String topicKo;
   final String nameEn;
+  final String angleKo;
+  final String angleEn;
+  final bool usesFloorGuide;
 }
 
 const Map<String, _CameraGuideInfo> _kCameraGuides = {
@@ -29,6 +34,9 @@ const Map<String, _CameraGuideInfo> _kCameraGuides = {
     imagePath: 'assets/images/character/camera_squat.png',
     topicKo: '스쿼트는',
     nameEn: 'Squat',
+    angleKo: '45° 사선',
+    angleEn: '45° angle',
+    usesFloorGuide: true,
   ),
   'benchpress': _CameraGuideInfo(
     imagePath: 'assets/images/character/camera_benchpress.png',
@@ -44,6 +52,8 @@ const Map<String, _CameraGuideInfo> _kCameraGuides = {
     imagePath: 'assets/images/character/camera_barbellrow.png',
     topicKo: '바벨로우는',
     nameEn: 'Barbell row',
+    angleKo: '45° 사선',
+    angleEn: '45° angle',
   ),
   'pushup': _CameraGuideInfo(
     imagePath: 'assets/images/character/camera_pushup.png',
@@ -141,7 +151,11 @@ class _CameraGuideScreenState extends ConsumerState<CameraGuideScreen> {
                             const SizedBox(height: 16),
                             _IllustrationCard(imagePath: guide.imagePath),
                             const SizedBox(height: 16),
-                            _ChecklistCard(isKo: isKo, landscape: _landscape),
+                            _ChecklistCard(
+                              isKo: isKo,
+                              landscape: _landscape,
+                              usesFloorGuide: guide.usesFloorGuide,
+                            ),
                             const SizedBox(height: 16),
                             _KoriBanner(isKo: isKo),
                             const SizedBox(height: 28),
@@ -182,7 +196,11 @@ class _CameraGuideScreenState extends ConsumerState<CameraGuideScreen> {
                 children: [
                   _Headline(isKo: isKo, guide: guide),
                   const SizedBox(height: 12),
-                  _ChecklistCard(isKo: isKo, landscape: _landscape),
+                  _ChecklistCard(
+                    isKo: isKo,
+                    landscape: _landscape,
+                    usesFloorGuide: guide.usesFloorGuide,
+                  ),
                   const SizedBox(height: 12),
                   _KoriBanner(isKo: isKo),
                   const SizedBox(height: 16),
@@ -235,7 +253,7 @@ class _GuideHeader extends StatelessWidget {
   }
 }
 
-// ── 헤드라인: "{운동}는 / 120° 사선이 제일 잘 보여" ─────────────────────────
+// ── 헤드라인: "{운동}는 / {각도}이 제일 잘 보여" ─────────────────────────
 class _Headline extends StatelessWidget {
   const _Headline({required this.isKo, required this.guide});
   final bool isKo;
@@ -255,9 +273,9 @@ class _Headline extends StatelessWidget {
           style: baseStyle,
           children: [
             TextSpan(text: '${guide.nameEn}\n'),
-            const TextSpan(
-              text: '120° angle ',
-              style: TextStyle(color: AppColors.green),
+            TextSpan(
+              text: '${guide.angleEn} ',
+              style: const TextStyle(color: AppColors.green),
             ),
             const TextSpan(text: 'works best'),
           ],
@@ -269,9 +287,9 @@ class _Headline extends StatelessWidget {
         style: baseStyle,
         children: [
           TextSpan(text: '${guide.topicKo}\n'),
-          const TextSpan(
-            text: '120° 사선',
-            style: TextStyle(color: AppColors.green),
+          TextSpan(
+            text: guide.angleKo,
+            style: const TextStyle(color: AppColors.green),
           ),
           const TextSpan(text: '이 제일 잘 보여'),
         ],
@@ -304,11 +322,18 @@ class _IllustrationCard extends StatelessWidget {
 
 // ── 체크리스트 카드 ─────────────────────────────────────────────────────────
 class _ChecklistCard extends StatelessWidget {
-  const _ChecklistCard({required this.isKo, required this.landscape});
+  const _ChecklistCard({
+    required this.isKo,
+    required this.landscape,
+    required this.usesFloorGuide,
+  });
   final bool isKo;
 
   /// 폰을 가로로 두는 운동인지.
   final bool landscape;
+
+  /// 바닥 캘리브레이션 + 45° 사선 발 가이드를 쓰는 운동인지(스쿼트).
+  final bool usesFloorGuide;
 
   @override
   Widget build(BuildContext context) {
@@ -330,29 +355,51 @@ class _ChecklistCard extends StatelessWidget {
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
-                children: isKo
-                    ? const [
-                        TextSpan(text: '그림처럼 '),
-                        TextSpan(
-                          text: '비스듬한 사선 방향에',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                          ),
+                children: switch ((isKo, usesFloorGuide)) {
+                  (true, true) => const [
+                      TextSpan(text: '시작하면 바닥을 맞춘 뒤 '),
+                      TextSpan(
+                        text: '45° 사선 발 가이드',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
                         ),
-                        TextSpan(text: ' 폰을 세워 둬'),
-                      ]
-                    : const [
-                        TextSpan(text: 'Stand your phone at '),
-                        TextSpan(
-                          text: 'an angled diagonal',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                          ),
+                      ),
+                      TextSpan(text: '에 서 줘'),
+                    ],
+                  (false, true) => const [
+                      TextSpan(text: 'Lock the floor first, then step onto the '),
+                      TextSpan(
+                        text: '45° floor guides',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
                         ),
-                        TextSpan(text: ' like in the picture'),
-                      ],
+                      ),
+                    ],
+                  (true, false) => const [
+                      TextSpan(text: '그림처럼 '),
+                      TextSpan(
+                        text: '비스듬한 사선 방향에',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      TextSpan(text: ' 폰을 세워 둬'),
+                    ],
+                  (false, false) => const [
+                      TextSpan(text: 'Stand your phone at '),
+                      TextSpan(
+                        text: 'an angled diagonal',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      TextSpan(text: ' like in the picture'),
+                    ],
+                },
               ),
             ),
           ),
@@ -360,9 +407,13 @@ class _ChecklistCard extends StatelessWidget {
           _ChecklistRow(
             warning: false,
             child: Text(
-              isKo
-                  ? '몸이 카메라에 들어오게 맞춰줘'
-                  : 'Make sure your whole body is in frame',
+              switch ((isKo, usesFloorGuide)) {
+                (true, true) => '머리부터 발끝까지 다 들어오게 맞춰줘',
+                (false, true) =>
+                  'Make sure your whole body from head to toe is in frame',
+                (true, false) => '몸이 카메라에 들어오게 맞춰줘',
+                (false, false) => 'Make sure your whole body is in frame',
+              },
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 14,

@@ -1,4 +1,5 @@
 import 'package:bpt/features/onboarding/screens/onboarding_scan_screen.dart';
+import 'package:bpt/features/onboarding/widgets/calibration_silhouette.dart';
 import 'package:bpt/features/auth/providers/auth_provider.dart';
 import 'package:bpt/models/user_model.dart';
 import 'package:bpt/features/onboarding/models/calibration_capture.dart';
@@ -200,5 +201,56 @@ void main() {
       expect(find.text('$next 촬영 중'), findsOneWidget);
     }
     expect(tester.takeException(), isNull);
+  });
+
+  test('CalibrationViewOrientation distinguishes front, back, left, right cleanly', () {
+    final front = CalibrationViewOrientation.resolve('front');
+    final leftTurn = CalibrationViewOrientation.resolve('rightfront');
+    final back = CalibrationViewOrientation.resolve('back');
+    final rightTurn = CalibrationViewOrientation.resolve('leftfront');
+
+    expect(front.isFront, isTrue);
+    expect(front.isBack, isFalse);
+    expect(back.isBack, isTrue);
+    expect(back.isFront, isFalse);
+    // On mirrored front camera: turning left ("왼쪽" = rightfront) faces screen LEFT (-1),
+    // turning right ("오른쪽" = leftfront) faces screen RIGHT (+1).
+    expect(leftTurn.screenFacingSign, -1.0);
+    expect(rightTurn.screenFacingSign, 1.0);
+    expect(front.floorAngleRad, isNot(back.floorAngleRad));
+    expect(leftTurn.floorAngleRad, isNot(rightTurn.floorAngleRad));
+  });
+
+  testWidgets('renders directional silhouette and corner pose card for all 4 views',
+      (tester) async {
+    tester.view.physicalSize = const Size(1179, 2556);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    final silhouettes = (await tester.runAsync(CalibrationSilhouettes.load))!;
+    const cases = [
+      ('front', '정면 보기', 'assets/images/character/guide_front.png'),
+      ('rightfront', '← 왼쪽으로', 'assets/images/character/guide_left.png'),
+      ('back', '등 보이기', 'assets/images/character/guide_back.png'),
+      ('leftfront', '오른쪽으로 →', 'assets/images/character/guide_right.png'),
+    ];
+    for (final (view, caption, asset) in cases) {
+      await tester.pumpWidget(MaterialApp(
+        home: CalibrationScanOverlay(
+          preview: const ColoredBox(color: Color(0xFF222222)),
+          silhouettes: silhouettes,
+          guidance: '좋아! 그대로 잠깐만',
+          targetView: view,
+          capturedViews: const [],
+          holdProgress: 0.45,
+          isPassing: view == 'front',
+          flash: false,
+        ),
+      ));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.text(caption), findsOneWidget);
+      expect(find.image(AssetImage(asset)), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
   });
 }
