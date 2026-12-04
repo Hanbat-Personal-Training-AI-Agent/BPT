@@ -134,7 +134,9 @@ struct ContextualARSnapshot {
     let nUpCam: SIMD3<Double>
     let floorOriginCamM: SIMD3<Double>
     let floorHCamM: Double
-    let liveFeedbackKey: String?       // Optional immediate Cory text/voice cue key
+    let liveFeedbackKey: String?       // Verified high-confidence live Cory cue (NEVER unverified shadow rules)
+    var shadowFeedbackKeys: [String] = [] // Unverified Step 3.1 rep-end warnings logged in shadow mode only
+    var diagnosticSummary: String? = nil  // Structured Section-5 warning evidence log line
 }
 
 // MARK: - Engine Implementation
@@ -892,33 +894,32 @@ final class SpatialPrepAndCoachingEngine {
 
         // Evaluate candidate fault calibrated to exercise_form_reference.md (zero false alarms!)
         var detected: ContextualARCue? = nil
+        var shadowKeys: [String] = []
+        if let rk = repEndFeedbackKey {
+            // Unverified Step 3.1 rep-end rules (squat_hips_first / fast_descent / lean_drift / shallow) run in SHADOW MODE ONLY:
+            // logged for diagnostics without spamming TTS/AR (Legacy FormWarningTracker owns rep-level feedback!).
+            shadowKeys.append(rk)
+        }
         if step == .exercising && inSquat {
-            // Priority 1: Knee Valgus (§1.5 #1: real inward collapse >= 4.5cm inside own ankle & toe line during descent/bottom)
-            if minKnee < 138.0 && pose.rightLegConfidence >= 0.60 && pose.rightValgusCm >= 4.5 {
+            // Priority 1: Knee Valgus — require loaded squat depth (minKnee < 120°), high leg confidence, and >= 5.5cm collapse
+            if minKnee < 120.0 && pose.rightLegConfidence >= 0.65 && pose.rightValgusCm >= 5.5 {
                 detected = .kneeValgus(side: .right)
-            } else if minKnee < 138.0 && pose.leftLegConfidence >= 0.60 && pose.leftValgusCm >= 4.5 {
+            } else if minKnee < 120.0 && pose.leftLegConfidence >= 0.65 && pose.leftValgusCm >= 5.5 {
                 detected = .kneeValgus(side: .left)
             }
-            // Priority 2: Distance-invariant Locked-Z Heel Lift (§1.5 #3: >= 4.8cm AND visible foot-scaled rise)
-            else if minKnee < 142.0, let rF = pose.rightFoot, rF.confidence >= 0.50, rF.heelLiftCm >= 4.8 {
+            // Priority 2: Locked-Z Heel Lift — require loaded squat depth (minKnee < 130°), >= 22px rise + >= 6.5cm lift
+            else if minKnee < 130.0, let rF = pose.rightFoot, rF.confidence >= 0.55, rF.heelLiftCm >= 6.5 {
                 detected = .heelLift(side: .right)
-            } else if minKnee < 142.0, let lF = pose.leftFoot, lF.confidence >= 0.50, lF.heelLiftCm >= 4.8 {
+            } else if minKnee < 130.0, let lF = pose.leftFoot, lF.confidence >= 0.55, lF.heelLiftCm >= 6.5 {
                 detected = .heelLift(side: .left)
             }
-            // Priority 3: Hip Shift withheld in 45° oblique monocular view (§19: backward hip hinge confounds lateral shift
-            // in oblique views and loose clothing; keep telemetry logged without spamming false live coaching cues!)
-            // Priority 4: Brief Next-Rep Depth Target (§1.4 / §1.5 #6)
-            else if let targetY = pendingDepthCueHipYCm, pose.hipConfidence >= 0.65 {
-                if pose.hipHeightCm <= targetY + 1.5 {
-                    pendingDepthCueHipYCm = nil
-                } else {
-                    detected = .depthTarget(targetHipYCm: targetY)
-                }
-            }
+            // Priority 3 & 4: Hip Shift and Next-Rep Depth Target withheld to Shadow Mode (prevents false alarms when walking/finishing set)
+            pendingDepthCueHipYCm = nil
         }
 
-        // Lifecycle state machine: idle -> guiding (4-frame hysteresis) -> corrected (5 clean frames -> 0.75s Lime flash) -> idle
+        // Lifecycle state machine: idle -> guiding (5-frame hysteresis to reject 2-frame dorsiflexion blips) -> corrected -> idle
         var liveFeedbackKey: String? = nil
+        var diagSummary: String? = nil
         switch arPhase {
         case .idle:
             if let det = detected {
@@ -928,15 +929,24 @@ final class SpatialPrepAndCoachingEngine {
                     candidateCue = det
                     candidateStreak = 1
                 }
-                if candidateStreak >= 4 {
+                if candidateStreak >= 5 {
                     arPhase = .guiding(det)
                     arPhaseChangedAt = now
                     cleanStreak = 0
                     currentRepWarnings.insert(det.feedbackKey)
-                    if now - lastCoachFeedbackTime >= 3.2 {
+                    let spoken = (now - lastCoachFeedbackTime >= 3.2)
+                    if spoken {
                         liveFeedbackKey = det.feedbackKey
                         lastCoachFeedbackTime = now
                     }
+                    diagSummary = String(
+                        format: "eval=step31_ar key=%@ minK=%.1f val=(%.1f,%.1f) hl=(%.1f,%.1f) cLeg=(%.2f,%.2f) cFt=(%.2f,%.2f) streak=%d spoken=%@",
+                        det.feedbackKey, minKnee, pose.leftValgusCm, pose.rightValgusCm,
+                        pose.leftFoot?.heelLiftCm ?? 0, pose.rightFoot?.heelLiftCm ?? 0,
+                        pose.leftLegConfidence, pose.rightLegConfidence,
+                        pose.leftFoot?.confidence ?? 0, pose.rightFoot?.confidence ?? 0,
+                        candidateStreak, spoken ? "Y" : "N"
+                    )
                 }
             } else {
                 candidateCue = nil
@@ -969,10 +979,11 @@ final class SpatialPrepAndCoachingEngine {
             }
         }
 
-        // Deliver rep-end Cory-only feedback (Hips-First, Fast Descent, Excessive Forward Lean, Shallow) if no live AR cue fired
-        if liveFeedbackKey == nil, let rk = repEndFeedbackKey, now - lastCoachFeedbackTime >= 2.8 {
-            liveFeedbackKey = rk
-            lastCoachFeedbackTime = now
+        if diagSummary == nil && !shadowKeys.isEmpty {
+            diagSummary = String(
+                format: "eval=step31_shadow keys=%@ minK=%.1f drop=%.1f torso=%.1f spoken=N",
+                shadowKeys.joined(separator: ","), currentRepMinKneeDeg, repMaxDropCm, repMaxTorsoDeg
+            )
         }
 
         // Compute smooth fade alpha
@@ -1015,7 +1026,9 @@ final class SpatialPrepAndCoachingEngine {
             nUpCam: floor.nUp,
             floorOriginCamM: floor.originFloorCamM,
             floorHCamM: floor.hCamM,
-            liveFeedbackKey: liveFeedbackKey
+            liveFeedbackKey: liveFeedbackKey,
+            shadowFeedbackKeys: shadowKeys,
+            diagnosticSummary: diagSummary
         )
     }
 }

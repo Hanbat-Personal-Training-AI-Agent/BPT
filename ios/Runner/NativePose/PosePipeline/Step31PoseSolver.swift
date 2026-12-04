@@ -763,6 +763,25 @@ final class RigidFootTracker {
         let fittedToeCamM = toCamM(x, z, yaw, 0.155 * hScale, -0.024 * latSign, dBigM)
         let soleCenterCamM = toCamM(x, z, yaw, 0.025 * hScale, 0, 0.0)
 
+        // Temporal Foot Anchor (L_skate): unlock if BigToe moves > 28px; preserve real vertical heel lift!
+        // IMPORTANT: if the user repositions their foot (> 28px), ALSO clear the locked-Z heel baseline
+        // so standing depth from the old foot spot never fabricates fake heel lift at the new spot!
+        let refPx: SIMD2<Double> = {
+            if let bt = bigToe, bt.confidence >= 0.35 { return SIMD2(bt.x, bt.y) }
+            if let hl = heel, hl.confidence >= 0.35 { return SIMD2(hl.x, hl.y) }
+            return SIMD2(ankle.x, ankle.y)
+        }()
+        let footRelocated: Bool = {
+            guard let prevPx = state.anchorToePx else { return false }
+            return simd_length(refPx - prevPx) > 28.0
+        }()
+        if footRelocated {
+            state.baseHeelZSamples.removeAll()
+            state.baseHeelCmSamples.removeAll()
+            state.baseHeelYSamples.removeAll()
+            state.baseToeYSamples.removeAll()
+        }
+
         // Locked-Z real Heel Lift measurement: locks standing heel Z while upright so 4pt rigid fitting
         // CANNOT absorb real heel lift into fake +z depth, AND requires >= 22px visible heel rise vs planted big toe!
         var heelLiftCm = 0.0
@@ -784,36 +803,27 @@ final class RigidFootTracker {
                         state.baseToeYSamples.removeFirst()
                     }
                 }
-                if !state.baseHeelZSamples.isEmpty {
+                // Require at least 8 stable standing baseline frames before measuring heel lift
+                if state.baseHeelZSamples.count >= 8 {
                     let z0 = Self.med(state.baseHeelZSamples)
                     let cm0 = Self.med(state.baseHeelCmSamples)
                     let pNow = (z0 / rHeel.z) * rHeel
                     let cmNow = (simd_dot(floor.nUp, pNow) + floor.hCamM) * 100.0
                     let basePxDiff = Self.med(state.baseToeYSamples) - Self.med(state.baseHeelYSamples)
                     let pxLift = (bigToe.y - heel.y) - basePxDiff
-                    // Distance-invariant pixel guard: scales with camera distance (~10px at 3.3m, ~16px at 2m)
-                    let footPx = max(18.0, hypot(bigToe.x - heel.x, bigToe.y - heel.y))
-                    let minPxLift = max(10.0, min(18.0, footPx * 0.28))
-                    if pxLift >= minPxLift {
+                    // 09:38 완화(거리 비례 10~18px)를 되돌림: 실기기에서 오경보가 늘어 이전 고정값 22px로 복원.
+                    if pxLift >= 22.0 {
                         heelLiftCm = max(0.0, cmNow - cm0)
                     }
                 }
             }
         }
 
-        // Temporal Foot Anchor (L_skate): unlock if BigToe moves > 28px; preserve real vertical heel lift!
-        let refPx: SIMD2<Double> = {
-            if let bt = bigToe, bt.confidence >= 0.35 { return SIMD2(bt.x, bt.y) }
-            if let hl = heel, hl.confidence >= 0.35 { return SIMD2(hl.x, hl.y) }
-            return SIMD2(ankle.x, ankle.y)
-        }()
-
         var finalAnkCamM = fittedAnkCamM
-        if let prevAnchor = state.anchorCamM, let prevPx = state.anchorToePx,
-           simd_length(refPx - prevPx) <= 28.0 {
+        if let prevAnchor = state.anchorCamM, !footRelocated {
             if state.anchorCount < 20 {
                 state.anchorCamM = 0.85 * prevAnchor + 0.15 * fittedAnkCamM
-                state.anchorToePx = 0.85 * prevPx + 0.15 * refPx
+                state.anchorToePx = 0.85 * (state.anchorToePx ?? refPx) + 0.15 * refPx
                 state.anchorCount += 1
             }
             let liftM = (max(0.0, heelLiftCm - 2.2) / 100.0) * 0.78
@@ -1399,18 +1409,26 @@ final class Step31PoseSolver {
         let kaRatio = kneeGapH / max(ankleGapH, 10.0)
         let fwd2 = SIMD2<Double>(fwdW.x, fwdW.z)
         let lat2 = SIMD2<Double>(latW.x, latW.z)
+        // Net bilateral inward collapse (positive = knees narrowing toward midline; negative/zero = pure lateral sway/translation!)
+        let inAnkL = simd_dot(SIMD2<Double>(pWorldCm[5].x - pWorldCm[6].x, pWorldCm[5].z - pWorldCm[6].z), -lat2)
+        let inAnkR = simd_dot(SIMD2<Double>(pWorldCm[2].x - pWorldCm[3].x, pWorldCm[2].z - pWorldCm[3].z), lat2)
+        let netInwardCollapseCm = inAnkL + inAnkR
 
         func computeValgusCm(kneeW: SIMD3<Double>, ankleW: SIMD3<Double>, foot: RigidFootResult?, isLeft: Bool) -> Double {
+            // Require a valid standing stance width (>= 20cm) so walking/feet-together jitter never explodes kaRatio!
+            guard ankleGapH >= 20.0 else { return 0.0 }
             // Bilateral guard: if knees are nearly as wide as or wider than ankles, there is NO valgus collapse!
-            guard kaRatio < 0.92 else { return 0.0 }
+            guard kaRatio < 0.88 else { return 0.0 }
+            // Lateral-sway guard: if the opposite knee moved outward more than this knee moved inward (pure lateral shift), withhold!
+            guard netInwardCollapseCm >= 2.0 else { return 0.0 }
 
             let knRel = SIMD2<Double>(kneeW.x - ankleW.x, kneeW.z - ankleW.z)
             let outDir = lat2 * (isLeft ? 1.0 : -1.0) // points OUTWARD away from midline
             let midDir = -outDir                       // points INWARD toward midline
 
-            // Own-ankle guard: knee MUST genuinely cave INWARD inside its own ankle (> 1.8cm medial)
+            // Own-ankle guard: knee MUST genuinely cave INWARD inside its own ankle (> 2.5cm medial)
             let kneeInwardOfAnkleCm = simd_dot(knRel, midDir)
-            guard kneeInwardOfAnkleCm > 1.8 else { return 0.0 }
+            guard kneeInwardOfAnkleCm > 2.5 else { return 0.0 }
 
             // Clamp observed toe-out to anatomical [10°, 30°] so noisy 2D shoe yaw never fabricates valgus
             var toeOutRad = 18.0 * .pi / 180.0

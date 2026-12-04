@@ -486,7 +486,10 @@ final class CameraPoseViewModel: ObservableObject {
     nonisolated let macStreamer = MacSensorStreamer(endpoint: "http://172.25.1.21:8765/api/frame")
     // Standalone On-Device Step 3.1 Multi-Exercise Pose Engines & Spatial Prep / Contextual AR Coaching Engine
     private let floorCalibrator = LockedFloorCalibrator()
-    private let footTracker = RigidFootTracker()
+    /// Separate trackers prevent showFrame(t) from corrupting handleLifted(t-12) temporal anchors & heel baselines!
+    private let prepFootTracker = RigidFootTracker()
+    private let liftFootTracker = RigidFootTracker()
+    private var lastSpatialFaultAt: CFTimeInterval = 0
     private let step31Solver = Step31PoseSolver()
     private let pushUpStep31Solver = PushUpStep31Solver()
     private let barbellRowStep31Solver = BarbellRowStep31Solver()
@@ -831,16 +834,18 @@ final class CameraPoseViewModel: ObservableObject {
             }
         }
         let events = tracker.drainEvents()
-        // For Squat with Step 3.1 active, SpatialPrepAndCoachingEngine is the single calibrated source of live Cory warnings
-        // (avoids duplicate/conflicting legacy 2D false alarms & double-counted _badCountThisSet).
-        if exercise == .squat && latestStep31 != nil {
-            return
-        }
         // TRIAL BRANCH ONLY: BPT_DEBUG_CAPTION=0 (bpt_demo.json) hides the test-mode caption for demo recordings.
         if VideoCameraOptions.isActive, DemoConfig.environment["BPT_DEBUG_CAPTION"] != "0", let report = newReport {
             debugCaption = report.debugCaption(sent: events.map(\.key), enabled: tracker.common.enabledFeedbackKeys)
         }
+        let nowArb = CACurrentMediaTime()
         for event in events {
+            // Feedback arbitration: suppress contradictory praise_good right after a verified Step 3.1 spatial fault
+            if exercise == .squat && event.key == "praise_good" && (nowArb - lastSpatialFaultAt) < 2.8 {
+                print("[FormDiag] eval=legacy_form_tracker key=\(event.key) spoken=N reason=suppressed_by_spatial_fault")
+                continue
+            }
+            print("[FormDiag] eval=legacy_form_tracker key=\(event.key) scope=\(event.scope.rawValue) spoken=Y")
             markStrongFault(key: event.key)
             guard let log = VideoRunLog.shared else { bridge?.sendFeedback(event); continue }
             let frame = judgingFrame
@@ -1485,14 +1490,13 @@ final class CameraPoseViewModel: ObservableObject {
             imageHeight: result.imageHeight
         )
         let wasPrepping = (latestPrep?.step ?? .spaceCalibration) != .exercising
-        let isStandingForHeel = (spatialEngine.step == .exercising) && (latestStep31.map { 0.5 * ($0.leftKneeAngleDeg + $0.rightKneeAngleDeg) >= 158.0 } ?? true)
-        let (leftFoot, rightFoot) = footTracker.update(
+        let (leftFoot, rightFoot) = prepFootTracker.update(
             coco17: result.rawCoco17,
             feet: result.feet,
             K: K,
             floor: floor,
             smpl: smpl,
-            canSampleHeelBaseline: isStandingForHeel
+            canSampleHeelBaseline: false
         )
         let prep = spatialEngine.updatePrep(
             now: now,
@@ -1510,10 +1514,11 @@ final class CameraPoseViewModel: ObservableObject {
         )
         // Arm set recording & reset heel/evaluator baselines (keep standing shift baseline from STEP 02-03!)
         if wasPrepping && prep.step == .exercising {
-            footTracker.resetHeelBaseline()
+            liftFootTracker.resetHeelBaseline()
             squatEvaluator?.reset()
             spatialEngine.resetCoaching()
             strongRedUntil.removeAll()
+            lastSpatialFaultAt = 0
             captureManager.recordingArmed = true
             print("SpatialPrep -> .exercising: armed 60s set recording & reset heel/evaluator baselines!")
         }
@@ -1618,8 +1623,27 @@ final class CameraPoseViewModel: ObservableObject {
             let smpl = liveSMPLProfile
             switch exercise {
             case .squat:
-                // Preserved bit-for-bit Step 3.1 Squat pipeline (§1)
-                let (lFoot, rFoot) = footTracker.update(coco17: result.rawCoco17, feet: result.feet, K: K, floor: floor, smpl: smpl)
+                // Use dedicated liftFootTracker + SAME-frame 2D standing knee gate (zero 12-frame lag contamination!)
+                func knee2DDeg(_ a: PoseKeypoint, _ b: PoseKeypoint, _ c: PoseKeypoint) -> Double? {
+                    guard min(a.confidence, b.confidence, c.confidence) >= 0.35 else { return nil }
+                    let u = SIMD2<Double>(a.x - b.x, a.y - b.y)
+                    let v = SIMD2<Double>(c.x - b.x, c.y - b.y)
+                    let den = simd_length(u) * simd_length(v)
+                    guard den > 1e-4 else { return nil }
+                    return acos(max(-1.0, min(1.0, simd_dot(u, v) / den))) * 180.0 / .pi
+                }
+                let kL2D = result.rawCoco17.count == 17 ? knee2DDeg(result.rawCoco17[11], result.rawCoco17[13], result.rawCoco17[15]) : nil
+                let kR2D = result.rawCoco17.count == 17 ? knee2DDeg(result.rawCoco17[12], result.rawCoco17[14], result.rawCoco17[16]) : nil
+                let liftedStanding: Bool = {
+                    guard spatialEngine.step == .exercising else { return false }
+                    if let l = kL2D, let r = kR2D { return min(l, r) >= 158.0 }
+                    if let k = kL2D ?? kR2D { return k >= 158.0 }
+                    return false
+                }()
+                let (lFoot, rFoot) = liftFootTracker.update(
+                    coco17: result.rawCoco17, feet: result.feet, K: K, floor: floor, smpl: smpl,
+                    canSampleHeelBaseline: liftedStanding
+                )
                 let s31 = step31Solver.solve(
                     raw3D: raw,
                     coco17: result.rawCoco17,
@@ -1636,7 +1660,11 @@ final class CameraPoseViewModel: ObservableObject {
                 activePose3D = s31.h36mAssessment3D
                 let arSnap = spatialEngine.updateCoaching(now: t0, pose: s31, floor: floor)
                 latestContextualAR = arSnap
+                if let diag = arSnap.diagnosticSummary {
+                    print("[FormDiag] f=\(result.frameIndex) \(diag)")
+                }
                 if let liveKey = arSnap.liveFeedbackKey, spatialEngine.step == .exercising {
+                    lastSpatialFaultAt = t0
                     markStrongFault(key: liveKey, cue: arSnap.cue, step31: s31, now: t0)
                     bridge?.sendFeedback(FormFeedbackEvent(key: liveKey, n: nil, scope: .rep))
                 }
@@ -1676,7 +1704,7 @@ final class CameraPoseViewModel: ObservableObject {
 
             case .barbellRow:
                 // Barbell Row 4-pt Rigid Feet + Soft Huber Grip + Two-Sphere Elbows + Unconstrained Torso (§9–§16)
-                let (lFoot, rFoot) = footTracker.update(coco17: result.rawCoco17, feet: result.feet, K: K, floor: floor, smpl: smpl)
+                let (lFoot, rFoot) = liftFootTracker.update(coco17: result.rawCoco17, feet: result.feet, K: K, floor: floor, smpl: smpl)
                 let r31 = barbellRowStep31Solver.solve(
                     raw3D: raw,
                     coco17: result.rawCoco17,
@@ -2004,7 +2032,9 @@ final class CameraPoseViewModel: ObservableObject {
     /// Flutter "다시 설정": measure the setup again and drop the relations it seeded.
     private func resetSetup() {
         floorCalibrator.reset()
-        footTracker.reset()
+        prepFootTracker.reset()
+        liftFootTracker.reset()
+        lastSpatialFaultAt = 0
         step31Solver.reset()
         pushUpStep31Solver.reset()
         barbellRowStep31Solver.reset()

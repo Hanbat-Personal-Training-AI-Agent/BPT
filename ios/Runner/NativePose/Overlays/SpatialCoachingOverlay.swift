@@ -712,8 +712,8 @@ struct TopDownFootMinimapView: View {
                 Spacer()
 
                 HStack(spacing: 6) {
-                    statusChip(label: "왼발", aligned: leftAligned)
                     statusChip(label: "오른발", aligned: rightAligned)
+                    statusChip(label: "왼발", aligned: leftAligned)
                 }
             }
             .padding(.horizontal, 18)
@@ -728,8 +728,9 @@ struct TopDownFootMinimapView: View {
 
                 func toMini(_ worldXZ: SIMD2<Double>) -> CGPoint {
                     let rel = worldXZ - prep.sessionOriginWorldXZ
-                    let mx = -simd_dot(rel, latRtoL) // left foot -> -x, right foot -> +x
-                    let my = simd_dot(rel, fwd)      // forward -> up (-y)
+                    // Left-right mirrored top-down guide (matches user's screen orientation)
+                    let mx = simd_dot(rel, latRtoL) // right foot -> -x (left), left foot -> +x (right)
+                    let my = simd_dot(rel, fwd)     // forward -> up (-y)
                     return CGPoint(
                         x: center.x + CGFloat(mx) * pxPerMeter,
                         y: center.y - CGFloat(my) * pxPerMeter
@@ -738,7 +739,7 @@ struct TopDownFootMinimapView: View {
 
                 func miniAngle(_ yawRad: Double) -> CGFloat {
                     let v = SIMD2<Double>(cos(yawRad), sin(yawRad))
-                    let mx = -simd_dot(v, latRtoL)
+                    let mx = simd_dot(v, latRtoL)
                     let my = simd_dot(v, fwd)
                     return CGFloat(atan2(mx, my))
                 }
